@@ -20,6 +20,8 @@ interface Props {
   description?: string;
   ogImage?: string | undefined;
   ogType?: string | undefined;
+  /** 帶有簽章 token 的頁面(例如退訂)不該被搜尋引擎收錄 */
+  noindex?: boolean | undefined;
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   description = "",
   ogImage = "/images/banners/slide-1.jpg",
   ogType = "website",
+  noindex = false,
 } = Astro.props;
 const currentLocale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const siteUrl = Astro.url.origin || "https://cnamber.ccwu.cc";
@@ -93,6 +96,7 @@ const nav: Array<{
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     {
       hreflangUrls.map(({ lang, href }) => (

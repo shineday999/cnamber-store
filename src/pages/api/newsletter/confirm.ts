@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 import { getDB, genId } from "../../../lib/db";
 import {
   sendEmail,
@@ -10,6 +11,7 @@ import {
   ensureNewsletterPending,
   localeHome,
   siteNameFor,
+  unsubscribeLinkFor,
 } from "../../../lib/newsletter";
 
 const TOKEN_RE = /^[a-f0-9]{64}$/;
@@ -84,7 +86,17 @@ export const GET: APIRoute = async (ctx) => {
     if (!sub?.welcome_sent_at) {
       try {
         const siteName = await siteNameFor(db, row.locale);
-        const t = welcomeNewsletterEmail(row.email, row.locale, siteName);
+        const unsubUrl = await unsubscribeLinkFor(
+          env?.SESSION_SECRET,
+          row.email,
+          row.locale,
+        );
+        const t = welcomeNewsletterEmail(
+          row.email,
+          row.locale,
+          siteName,
+          unsubUrl,
+        );
         const r = await sendEmail(emailEnvFromContext(), {
           to: row.email,
           subject: t.subject,

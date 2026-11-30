@@ -1,0 +1,205 @@
+---
+// 電子報取消訂閱頁。連結由 HMAC 簽章保護(見 lib/unsubscribe.ts),不需登入。
+// GET 只顯示確認畫面、不改資料(避免郵件掃描器預先點擊連結就把人退訂);
+// 按下按鈕 POST 後才真正退訂。
+import Layout from "@layouts/Layout.astro";
+import { env } from "cloudflare:workers";
+import { getDB } from "../lib/db";
+import { ensureNewsletterPending, unsubscribe } from "../lib/newsletter";
+import { verifyUnsubscribe } from "../lib/unsubscribe";
+import { defaultLocale, localizedPath, type Locale } from "../i18n/config";
+
+const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
+const home = localizedPath(locale, "/");
+
+const copy: Record<
+  string,
+  {
+    title: string;
+    confirmH: string;
+    confirmP: string;
+    confirmBtn: string;
+    keep: string;
+    doneH: string;
+    doneP: string;
+    invalidH: string;
+    invalidP: string;
+    errorH: string;
+    errorP: string;
+    back: string;
+  }
+> = {
+  "zh-Hans": {
+    title: "取消订阅电子报",
+    confirmH: "要取消订阅吗?",
+    confirmP: "按下确认后,{email} 将不会再收到我们的电子报。",
+    confirmBtn: "确认取消订阅",
+    keep: "先不要,回首页",
+    doneH: "已取消订阅",
+    doneP:
+      "{email} 不会再收到我们的电子报。如果改变心意,随时可以在网站页尾重新订阅。",
+    invalidH: "链接无效或已过期",
+    invalidP: "请直接回复我们寄给你的邮件,我们会立即为你取消订阅。",
+    errorH: "暂时无法处理",
+    errorP: "系统暂时出了问题,请稍后再试一次,或直接回复我们的邮件。",
+    back: "回首页",
+  },
+  en: {
+    title: "Unsubscribe from our newsletter",
+    confirmH: "Unsubscribe?",
+    confirmP:
+      "After you confirm, {email} will no longer receive our newsletter.",
+    confirmBtn: "Confirm unsubscribe",
+    keep: "Not now, back to home",
+    doneH: "You've been unsubscribed",
+    doneP:
+      "{email} will no longer receive our newsletter. You can subscribe again anytime from the site footer.",
+    invalidH: "This link is invalid or has expired",
+    invalidP:
+      "Please reply to the email we sent you and we'll unsubscribe you right away.",
+    errorH: "Something went wrong",
+    errorP:
+      "We couldn't process this right now. Please try again later, or reply to our email.",
+    back: "Back to home",
+  },
+  "ms-MY": {
+    title: "Berhenti melanggan surat berita",
+    confirmH: "Berhenti melanggan?",
+    confirmP:
+      "Selepas anda mengesahkan, {email} tidak akan menerima surat berita kami lagi.",
+    confirmBtn: "Sahkan berhenti melanggan",
+    keep: "Tidak sekarang, kembali ke laman utama",
+    doneH: "Anda telah berhenti melanggan",
+    doneP:
+      "{email} tidak akan menerima surat berita kami lagi. Anda boleh melanggan semula bila-bila masa di bahagian bawah laman.",
+    invalidH: "Pautan tidak sah atau telah tamat tempoh",
+    invalidP:
+      "Sila balas e-mel yang kami hantar dan kami akan segera memberhentikan langganan anda.",
+    errorH: "Sesuatu tidak kena",
+    errorP:
+      "Kami tidak dapat memprosesnya sekarang. Sila cuba lagi nanti, atau balas e-mel kami.",
+    back: "Kembali ke laman utama",
+  },
+  "id-ID": {
+    title: "Berhenti berlangganan buletin",
+    confirmH: "Berhenti berlangganan?",
+    confirmP:
+      "Setelah Anda konfirmasi, {email} tidak akan menerima buletin kami lagi.",
+    confirmBtn: "Konfirmasi berhenti berlangganan",
+    keep: "Jangan dulu, kembali ke beranda",
+    doneH: "Anda telah berhenti berlangganan",
+    doneP:
+      "{email} tidak akan menerima buletin kami lagi. Anda dapat berlangganan lagi kapan saja dari bagian bawah situs.",
+    invalidH: "Tautan tidak valid atau sudah kedaluwarsa",
+    invalidP:
+      "Silakan balas email yang kami kirim dan kami akan segera menghentikan langganan Anda.",
+    errorH: "Terjadi kesalahan",
+    errorP:
+      "Kami belum dapat memprosesnya. Silakan coba lagi nanti, atau balas email kami.",
+    back: "Kembali ke beranda",
+  },
+};
+const c = copy[locale] ?? copy["en"]!;
+const fill = (s: string) => s.replace("{email}", email);
+
+const url = new URL(Astro.request.url);
+const form =
+  Astro.request.method === "POST" ? await Astro.request.formData() : null;
+const email = String(form?.get("e") ?? url.searchParams.get("e") ?? "")
+  .trim()
+  .toLowerCase();
+const token = String(form?.get("t") ?? url.searchParams.get("t") ?? "");
+const secret =
+  typeof env?.SESSION_SECRET === "string" ? env.SESSION_SECRET : "";
+const valid =
+  email.length > 0 &&
+  email.length <= 254 &&
+  (await verifyUnsubscribe(secret, email, token));
+
+let state: "confirm" | "done" | "invalid" | "error" = valid
+  ? "confirm"
+  : "invalid";
+if (valid && Astro.request.method === "POST") {
+  try {
+    const db = getDB();
+    await ensureNewsletterPending(db);
+    await unsubscribe(db, email, Math.floor(Date.now() / 1000));
+    state = "done";
+  } catch (e) {
+    console.error("[newsletter] unsubscribe failed", e);
+    state = "error";
+  }
+}
+---
+
+<Layout title={c.title} noindex>
+  <div class="max-w-xl mx-auto px-6 py-section text-center">
+    {
+      state === "confirm" && (
+        <>
+          <h1 class="text-display-sm font-serif text-text-primary mb-4">
+            {c.confirmH}
+          </h1>
+          <p class="text-text-secondary mb-8">{fill(c.confirmP)}</p>
+          <form method="POST" action={localizedPath(locale, "/unsubscribe")}>
+            <input type="hidden" name="e" value={email} />
+            <input type="hidden" name="t" value={token} />
+            <button
+              type="submit"
+              class="px-8 py-3 bg-forest-700 text-bg-base rounded-md font-medium hover:bg-forest-900 transition-colors"
+            >
+              {c.confirmBtn}
+            </button>
+          </form>
+          <p class="mt-6 text-sm">
+            <a href={home} class="text-accent-700 underline">
+              {c.keep}
+            </a>
+          </p>
+        </>
+      )
+    }
+    {
+      state === "done" && (
+        <>
+          <div class="text-5xl mb-4" aria-hidden="true">
+            ✓
+          </div>
+          <h1 class="text-display-sm font-serif text-text-primary mb-4">
+            {c.doneH}
+          </h1>
+          <p class="text-text-secondary mb-8">{fill(c.doneP)}</p>
+          <a href={home} class="text-accent-700 underline">
+            {c.back}
+          </a>
+        </>
+      )
+    }
+    {
+      state === "invalid" && (
+        <>
+          <h1 class="text-display-sm font-serif text-text-primary mb-4">
+            {c.invalidH}
+          </h1>
+          <p class="text-text-secondary mb-8">{c.invalidP}</p>
+          <a href={home} class="text-accent-700 underline">
+            {c.back}
+          </a>
+        </>
+      )
+    }
+    {
+      state === "error" && (
+        <>
+          <h1 class="text-display-sm font-serif text-text-primary mb-4">
+            {c.errorH}
+          </h1>
+          <p class="text-text-secondary mb-8">{c.errorP}</p>
+          <a href={home} class="text-accent-700 underline">
+            {c.back}
+          </a>
+        </>
+      )
+    }
+  </div>
+</Layout>

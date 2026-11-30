@@ -186,10 +186,45 @@ export function contactNotificationEmail(
   return { subject, html, text };
 }
 
+// 信末的退訂說明。有簽章連結就給連結;沒有(未設定 SESSION_SECRET)則請對方直接回信。
+const UNSUBSCRIBE_COPY: Record<
+  string,
+  { link: (u: string) => string; label: string; reply: string }
+> = {
+  "zh-Hans": {
+    link: (u) =>
+      `不想再收到?<a href="${u}" style="color: #4A5748; text-decoration: underline;">`,
+    label: "點此取消訂閱",
+    reply: "不想再收到?直接回覆此信即可取消訂閱。",
+  },
+  en: {
+    link: (u) =>
+      `Don't want these emails? <a href="${u}" style="color: #4A5748; text-decoration: underline;">`,
+    label: "Unsubscribe",
+    reply:
+      "Don't want these emails? Just reply to this message to unsubscribe.",
+  },
+  "ms-MY": {
+    link: (u) =>
+      `Tidak mahu lagi menerimanya? <a href="${u}" style="color: #4A5748; text-decoration: underline;">`,
+    label: "Berhenti melanggan",
+    reply:
+      "Tidak mahu lagi menerimanya? Balas e-mel ini untuk berhenti melanggan.",
+  },
+  "id-ID": {
+    link: (u) =>
+      `Tidak ingin menerima lagi? <a href="${u}" style="color: #4A5748; text-decoration: underline;">`,
+    label: "Berhenti berlangganan",
+    reply:
+      "Tidak ingin menerima lagi? Balas email ini untuk berhenti berlangganan.",
+  },
+};
+
 export function welcomeNewsletterEmail(
   email: string,
   locale: string,
   siteName: string,
+  unsubscribeUrl?: string,
 ): { subject: string; html: string; text: string } {
   // Wave 30.3: siteName 從 siteSettings 拿(4-tier fallback 在 caller 端算好傳入)
   const safeName = safe(siteName);
@@ -230,6 +265,11 @@ export function welcomeNewsletterEmail(
   };
   const subject = subjects[locale] ?? subjects["en"] ?? "";
   const body = bodies[locale] ?? bodies["en"] ?? { html: "", text: "" };
+  const u = UNSUBSCRIBE_COPY[locale] ?? UNSUBSCRIBE_COPY["en"]!;
+  const unsubHtml = unsubscribeUrl
+    ? `${u.link(safe(unsubscribeUrl))}${u.label}</a>。`
+    : safe(u.reply);
+  const unsubText = unsubscribeUrl ? `${u.label}: ${unsubscribeUrl}` : u.reply;
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
       <h2 style="color: #1A2E1A; font-family: Georgia, serif;">${safeName}</h2>
@@ -238,9 +278,10 @@ export function welcomeNewsletterEmail(
       <p style="color: #8A938A; font-size: 12px;">
         ${safeName} · 森林系琥珀 + 香品 · oxsupport@0061qwen.cc.cd
       </p>
+      <p style="color: #8A938A; font-size: 12px;">${unsubHtml}</p>
     </div>
   `;
-  return { subject, html, text: body.text };
+  return { subject, html, text: `${body.text}\n\n${unsubText}` };
 }
 
 export function confirmNewsletterEmail(

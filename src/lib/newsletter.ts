@@ -1,5 +1,6 @@
 // 電子報雙重確認訂閱的共用 helper
-import { getDB } from "./db";
+import type { getDB } from "./db";
+import { buildUnsubscribeUrl } from "./unsubscribe";
 
 type DB = ReturnType<typeof getDB>;
 
@@ -51,4 +52,42 @@ export async function siteNameFor(db: DB, locale: string): Promise<string> {
 // 該語系的首頁路徑(預設語系 zh-Hans 不帶前綴)
 export function localeHome(locale: string): string {
   return locale === "zh-Hans" ? "/" : `/${locale}`;
+}
+
+// 取消訂閱連結(HMAC 簽章,不需要登入)。連結帶語系前綴,退訂頁才會顯示對應語言。
+// secret 太短(未設定 SESSION_SECRET)時回傳 undefined,呼叫端改用「回信即可退訂」的文字。
+export async function unsubscribeLinkFor(
+  secret: string | undefined,
+  email: string,
+  locale: string,
+): Promise<string | undefined> {
+  if (!secret || secret.length < 32) return undefined;
+  const origin =
+    locale === "zh-Hans" ? SITE_ORIGIN : `${SITE_ORIGIN}/${locale}`;
+  return buildUnsubscribeUrl(origin, secret, email);
+}
+
+/**
+ * 取消訂閱:狀態改為 unsubscribed,並作廢該信箱尚未點擊的確認連結
+ * (否則舊的確認信一點就會悄悄重新訂閱)。回傳是否真的改到(已退訂過則為 false)。
+ * 之後想再訂閱,走原本的雙重確認流程即可(訂閱 API 只擋 status = active)。
+ */
+export async function unsubscribe(
+  db: D1Database,
+  email: string,
+  now: number,
+): Promise<boolean> {
+  const r = await db
+    .prepare(
+      "UPDATE newsletter_subscribers SET status = 'unsubscribed', updated_at = ? WHERE email = ? AND status != 'unsubscribed'",
+    )
+    .bind(now, email)
+    .run();
+  await db
+    .prepare(
+      "DELETE FROM newsletter_pending WHERE email = ? AND confirmed_at IS NULL",
+    )
+    .bind(email)
+    .run();
+  return (r.meta?.changes ?? 0) > 0;
 }
