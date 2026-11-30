@@ -22,8 +22,11 @@
       "binding": "I18N",
       "id": "4c8f1d2d42c040a9958d3c133426d896",
     },
+    // 限流計數(登入、改密碼)。
+    // 不能叫 SESSION:建置後處理(scripts/postbuild-fix-assets-binding.cjs)會刪除所有名為
+    // SESSION 的綁定(Astro 轉接器自動加的空綁定),導致限流從未生效。
     {
-      "binding": "SESSION",
+      "binding": "RATE_LIMIT",
       "id": "17d4d35864084de1a9ee85c46505ec7e",
     },
   ],

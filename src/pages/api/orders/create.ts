@@ -1,10 +1,13 @@
 import type { APIRoute } from "astro";
 import { getDB, genId } from "../../../lib/db";
 import { readCart } from "../../../lib/cart";
+import { formatPrice } from "../../../lib/format";
 import {
-  sendEmail,
+  safe,
+  sendEmailSafely,
   emailEnvFromContext,
   orderConfirmationEmail,
+  type OrderEmailRow,
 } from "../../../lib/email";
 
 export const POST: APIRoute = async (ctx) => {
@@ -54,6 +57,90 @@ export const POST: APIRoute = async (ctx) => {
       (priceRows.results ?? []).map((r) => [r.sku, r.price_cents]),
     );
   }
+  if (skuList.length > 0) {
+    const ph = skuList.map(() => "?").join(",");
+    const st = await db
+      .prepare(`SELECT sku, stock FROM product_variants WHERE sku IN (${ph})`)
+      .bind(...skuList)
+      .all<{ sku: string; stock: number }>();
+    const stockMap = new Map((st.results ?? []).map((r) => [r.sku, r.stock]));
+    const totals = new Map<string, number>();
+    for (const i of items)
+      if (i.sku) totals.set(i.sku, (totals.get(i.sku) ?? 0) + i.qty);
+    for (const [sku, q] of totals)
+      if (q > (stockMap.get(sku) ?? 0))
+        return new Response(`Insufficient stock for ${sku}.`, { status: 400 });
+  }
+  // 商品名稱 / 圖片(email 用)
+  const detailMap = new Map<
+    string,
+    { name: string | null; slug: string; image?: string | undefined }
+  >();
+  if (skuList.length > 0) {
+    const ph2 = skuList.map(() => "?").join(",");
+    const origin = new URL(ctx.request.url).origin;
+    const toAbs = (u?: string) =>
+      u ? (u.startsWith("/") ? origin + u : u) : undefined;
+    const firstImg = (j: unknown) => {
+      if (typeof j !== "string" || !j) return undefined;
+      try {
+        const a = JSON.parse(j) as string[];
+        return Array.isArray(a) && a.length > 0 ? a[0] : undefined;
+      } catch {
+        return undefined;
+      }
+    };
+    const det = await db
+      .prepare(
+        `SELECT pv.sku, p.slug, pt.name, pv.image_urls AS vimg,
+                (SELECT pv2.image_urls FROM product_variants pv2 WHERE pv2.product_id = p.id LIMIT 1) AS pimg
+         FROM product_variants pv
+         JOIN products p ON p.id = pv.product_id
+         LEFT JOIN product_translations pt ON pt.product_id = p.id AND pt.locale = ?
+         WHERE pv.sku IN (${ph2})`,
+      )
+      .bind(locale, ...skuList)
+      .all<{
+        sku: string;
+        slug: string;
+        name: string | null;
+        vimg: string | null;
+        pimg: string | null;
+      }>();
+    for (const r of det.results ?? []) {
+      detailMap.set(r.sku, {
+        name: r.name,
+        slug: r.slug,
+        image: toAbs(firstImg(r.vimg) ?? firstImg(r.pimg)),
+      });
+    }
+  }
+
+  // 扣庫存:只在 stock >= 數量 時才扣(原子更新,避免超賣);任一項失敗就整張退回
+  const need = new Map<string, number>();
+  for (const i of items)
+    if (i.sku) need.set(i.sku, (need.get(i.sku) ?? 0) + i.qty);
+  const decremented: Array<[string, number]> = [];
+  for (const [sku, q] of need) {
+    const r = await db
+      .prepare(
+        "UPDATE product_variants SET stock = stock - ? WHERE sku = ? AND stock >= ?",
+      )
+      .bind(q, sku, q)
+      .run();
+    if (!r.meta?.changes) {
+      for (const [s2, n2] of decremented)
+        await db
+          .prepare(
+            "UPDATE product_variants SET stock = stock + ? WHERE sku = ?",
+          )
+          .bind(n2, s2)
+          .run();
+      return new Response(`Insufficient stock for ${sku}.`, { status: 400 });
+    }
+    decremented.push([sku, q]);
+  }
+
   const enrichedItems = items.map((i) => ({
     ...i,
     priceCents: i.sku ? (priceMap.get(i.sku) ?? null) : null,
@@ -69,49 +156,89 @@ export const POST: APIRoute = async (ctx) => {
   const shippingAddress = JSON.stringify({ country, city, address, postal });
   const itemsJson = JSON.stringify(enrichedItems);
 
-  await db
-    .prepare(
-      `INSERT INTO orders (id, customer_email, customer_name, customer_phone, shipping_address, locale, items, subtotal, currency, shipping_fee, total, notes, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    )
-    .bind(
-      orderId,
-      email,
-      name,
-      phone,
-      shippingAddress,
-      locale,
-      itemsJson,
-      subtotal,
-      "CNY",
-      shippingFee,
-      total,
-      notes,
-      now,
-      now,
-    )
-    .run();
+  try {
+    await db
+      .prepare(
+        `INSERT INTO orders (id, customer_email, customer_name, customer_phone, shipping_address, locale, items, subtotal, currency, shipping_fee, total, notes, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        orderId,
+        email,
+        name,
+        phone,
+        shippingAddress,
+        locale,
+        itemsJson,
+        subtotal,
+        "CNY",
+        shippingFee,
+        total,
+        notes,
+        now,
+        now,
+      )
+      .run();
+  } catch (e) {
+    // 訂單沒寫成功:把剛扣掉的庫存加回去,避免庫存憑空消失
+    for (const [sku, q] of decremented)
+      await db
+        .prepare("UPDATE product_variants SET stock = stock + ? WHERE sku = ?")
+        .bind(q, sku)
+        .run()
+        .catch(() => undefined);
+    throw e;
+  }
 
   // 清空 cart cookie
   ctx.cookies.set("cnamber_cart", "", { path: "/", maxAge: 0 });
 
-  // 寄確認信(非阻塞失敗)
+  // 寄確認信、通知管理員。兩封一起「等」:Cloudflare 在回應送出後不會保證背景工作完成;
+  // 寄信失敗只記錄,不讓訂單失敗(訂單已寫入資料庫)
   const itemsSummary = items.map((i) => `${i.slug} × ${i.qty}`).join(", ");
-  const template = orderConfirmationEmail(orderId, name, itemsSummary);
-  void sendEmail(emailEnvFromContext(), {
-    to: email,
-    subject: template.subject,
-    html: template.html,
-    text: template.text,
-    replyTo: "oxsupport@0061qwen.cc.cd",
-  }).catch((e) => console.error("[orders/create] email failed", e));
-
-  // 同時寄通知給管理員(若有 email setting)
-  void sendEmail(emailEnvFromContext(), {
-    to: "oxsupport@0061qwen.cc.cd",
-    subject: `[New Order] ${orderId} from ${name}`,
-    html: `<p>${name} (${email}) placed a new order.</p><pre>${JSON.stringify(items, null, 2)}</pre><p>Notes: ${notes ?? "(none)"}</p>`,
-  }).catch(() => {});
+  const emailRows: OrderEmailRow[] = enrichedItems.map((i) => {
+    const d = i.sku ? detailMap.get(i.sku) : undefined;
+    const unit = i.priceCents ?? 0;
+    return {
+      name: d?.name ?? d?.slug ?? i.slug,
+      sku: i.sku,
+      qty: i.qty,
+      unit: formatPrice(unit, "CNY", locale),
+      line: formatPrice(unit * i.qty, "CNY", locale),
+      image: d?.image,
+    };
+  });
+  const template = orderConfirmationEmail(
+    orderId,
+    name,
+    itemsSummary,
+    emailRows,
+    formatPrice(total, "CNY", locale),
+  );
+  await Promise.all([
+    sendEmailSafely(
+      emailEnvFromContext(),
+      {
+        to: email,
+        subject: template.subject,
+        html: template.html,
+        text: template.text,
+        replyTo: "oxsupport@0061qwen.cc.cd",
+      },
+      "order confirmation",
+    ),
+    sendEmailSafely(
+      emailEnvFromContext(),
+      {
+        to: "oxsupport@0061qwen.cc.cd",
+        subject: `[New Order] ${orderId} from ${name}`,
+        // 顧客輸入的內容一律先跳脫,避免 HTML 注入到管理員的信件
+        html: `<p>${safe(name)} (${safe(email)}${phone ? ", " + safe(phone) : ""}) placed a new order.</p><p>${safe(country)} ${safe(city)} ${safe(address)} ${safe(postal)}</p>${template.html}<p>Notes: ${safe(notes ?? "(none)")}</p>`,
+        replyTo: email,
+      },
+      "order admin notification",
+    ),
+  ]);
 
   return ctx.redirect(`/checkout/success?id=${orderId}`, 303);
 };

@@ -6,6 +6,7 @@ import "../styles/global.css";
 import LocaleSwitcher from "@components/LocaleSwitcher.astro";
 import Footer from "@components/Footer.astro";
 import { createT } from "../i18n/t";
+import { readCart } from "../lib/cart";
 import {
   defaultLocale,
   locales,
@@ -59,13 +60,29 @@ const subThemeLabel =
   siteSettings?.subTheme?.["zh-Hans"] ??
   "";
 
+const cartCount = readCart(Astro.request.headers.get("cookie")).reduce(
+  (n, i) => n + (Number(i.qty) || 0),
+  0,
+);
+
 // Main nav (locale-aware)
-const nav = [
+const nav: Array<{
+  label: string;
+  href: string;
+  cart?: boolean;
+  count?: number;
+}> = [
   { label: t("nav.products"), href: localizedPath(currentLocale, "/products") },
   { label: t("nav.story"), href: localizedPath(currentLocale, "/story") },
   { label: t("nav.quiz"), href: localizedPath(currentLocale, "/quiz") },
   { label: t("nav.contact"), href: localizedPath(currentLocale, "/contact") },
   { label: t("nav.about"), href: localizedPath(currentLocale, "/about") },
+  {
+    label: t("nav.cart"),
+    href: localizedPath(currentLocale, "/cart"),
+    cart: true,
+    count: cartCount,
+  },
 ];
 ---
 
@@ -395,7 +412,34 @@ const nav = [
                       : "text-text-secondary hover:text-forest-700 transition-colors duration-300 link-underline"
                   }
                 >
-                  {item.label}
+                  {item.cart ? (
+                    <span class="relative inline-flex items-center">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="9" cy="20" r="1.4" />
+                        <circle cx="18" cy="20" r="1.4" />
+                        <path d="M2 3h3l2.4 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6" />
+                      </svg>
+                      <span class="sr-only">{item.label}</span>
+                      {(item.count ?? 0) > 0 ? (
+                        <span class="absolute -top-2.5 -right-3.5 min-w-[20px] h-[20px] px-1 rounded-full bg-white border-2 border-[#e60012] text-[#e60012] text-[12px] leading-[16px] text-center font-bold">
+                          {item.count}
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : (
+                    item.label
+                  )}
                 </a>
               );
             })
@@ -488,6 +532,7 @@ const nav = [
                 data-mobile-menu-link
               >
                 {item.label}
+                {item.cart && (item.count ?? 0) > 0 ? ` (${item.count})` : ""}
               </a>
             );
           })

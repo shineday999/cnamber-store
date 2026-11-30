@@ -1,8 +1,9 @@
-// Email integration — Resend HTTPS API(與 Cloud Mail 同一種寄信方式)
+// Email integration — Resend HTTPS API(實際寄送在 ./resend.ts)
 // 寄件網域 0061qwen.cc.cd 需已在 Resend 驗證;Worker 內走 HTTPS,不需要 SMTP
 // F-05: universal safe() HTML escape for email templates
 
 import { env } from "cloudflare:workers";
+import { sendViaResend } from "./resend";
 
 interface EmailEnv {
   RESEND_API_KEY?: string;
@@ -34,64 +35,132 @@ export function safe(value: unknown): string {
   return String(value).replace(/[&<>"']/g, (ch) => HTML_ESCAPE_MAP[ch] ?? ch);
 }
 
+export type EmailResult = {
+  ok: boolean;
+  id?: string | undefined;
+  error?: string | undefined;
+};
+
 export async function sendEmail(
   env: EmailEnv,
   params: EmailParams,
-): Promise<{ ok: boolean; id?: string; error?: string }> {
+): Promise<EmailResult> {
   if (!env.RESEND_API_KEY) {
     console.warn("[email] RESEND_API_KEY not set, skipping send");
+    console.log(`[email] To: ${params.to}`);
+    console.log(`[email] Subject: ${params.subject}`);
     return { ok: false, error: "no_credentials" };
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-    },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM ?? DEFAULT_FROM,
-      to: [params.to],
-      subject: params.subject,
-      html: params.html,
-      text: params.text,
-      reply_to: params.replyTo ?? env.EMAIL_REPLY_TO ?? DEFAULT_REPLY_TO,
-    }),
+  // 實際寄送交給 sendViaResend:驗證收件人/寄件人、清除標頭換行(防標頭注入)、
+  // 遇到 429(Resend 每秒 2 次上限)自動重試一次
+  return sendViaResend(env, {
+    from: env.EMAIL_FROM ?? DEFAULT_FROM,
+    to: params.to,
+    subject: params.subject,
+    html: params.html,
+    text: params.text,
+    replyTo: params.replyTo ?? env.EMAIL_REPLY_TO ?? DEFAULT_REPLY_TO,
   });
+}
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    console.error(`[email] Resend error ${res.status}: ${body}`);
-    return { ok: false, error: `resend_${res.status}` };
+/**
+ * 寄信並「等到結果」(最多 timeoutMs 毫秒),任何錯誤都只記錄、絕不拋出:
+ * 寄信失敗不能讓表單或訂單失敗。
+ *
+ * 為什麼不用 `void sendEmail(...)` 背景送出:Cloudflare 在回應送出後,
+ * 沒有被等待的工作可能被中斷,信就寄不出去,而且完全沒有錯誤訊息。
+ */
+export async function sendEmailSafely(
+  env: EmailEnv,
+  params: EmailParams,
+  label: string,
+  timeoutMs = 8000,
+): Promise<EmailResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const timeout = new Promise<EmailResult>((resolve) => {
+      timer = setTimeout(
+        () => resolve({ ok: false, error: "timeout" }),
+        timeoutMs,
+      );
+    });
+    const result = await Promise.race([sendEmail(env, params), timeout]);
+    if (!result.ok) {
+      console.error(`[email] ${label} 寄送失敗: ${result.error}`);
+    }
+    return result;
+  } catch (e) {
+    console.error(`[email] ${label} 發生例外`, e);
+    return { ok: false, error: "exception" };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
-  const data = (await res.json()) as { id?: string };
-  return data.id ? { ok: true, id: data.id } : { ok: true };
 }
 
 export function emailEnvFromContext(): EmailEnv {
   return env ?? {};
 }
 
+export interface OrderEmailRow {
+  name: string;
+  sku?: string | undefined;
+  qty: number;
+  unit: string;
+  line: string;
+  image?: string | undefined;
+}
+
 export function orderConfirmationEmail(
   orderId: string,
   customerName: string,
   itemsSummary: string,
+  rows: OrderEmailRow[] = [],
+  total = "",
 ): { subject: string; html: string; text: string } {
   const subject = `預訂單確認 #${safe(orderId)}`;
+  const rowsHtml = rows
+    .map(
+      (r) => `
+      <tr>
+        <td style="padding:12px 12px 12px 0;border-bottom:1px solid #DCE5DC;width:84px;vertical-align:top;">
+          ${r.image ? `<img src="${safe(r.image)}" width="72" height="72" alt="${safe(r.name)}" style="display:block;width:72px;height:72px;object-fit:cover;border-radius:8px;" />` : ""}
+        </td>
+        <td style="padding:12px 0;border-bottom:1px solid #DCE5DC;vertical-align:top;">
+          <div style="font-weight:600;color:#1A2E1A;">${safe(r.name)}</div>
+          ${r.sku ? `<div style="font-size:12px;color:#8A938A;margin-top:2px;">${safe(r.sku)}</div>` : ""}
+          <div style="font-size:13px;color:#4A5748;margin-top:4px;">${safe(r.unit)} × ${r.qty}</div>
+        </td>
+        <td style="padding:12px 0;border-bottom:1px solid #DCE5DC;text-align:right;vertical-align:top;white-space:nowrap;color:#1A2E1A;">${safe(r.line)}</td>
+      </tr>`,
+    )
+    .join("");
+  const table = rows.length
+    ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:16px 0;">${rowsHtml}
+        <tr>
+          <td colspan="2" style="padding:12px 0;text-align:right;color:#4A5748;">小計</td>
+          <td style="padding:12px 0;text-align:right;font-weight:600;color:#1A2E1A;white-space:nowrap;">${safe(total)}</td>
+        </tr>
+      </table>`
+    : `<p>${safe(itemsSummary)}</p>`;
   const html = `
-    <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-      <h2 style="color: #1A2E1A; font-family: Georgia, serif;">感謝您的預訂</h2>
+    <div style="font-family: -apple-system,'Segoe UI','Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif; line-height: 1.8; max-width: 600px; margin: 0 auto; padding: 20px;">
+      <h2 style="margin:0 0 14px;color:#1A2E1A;font-family:Georgia,'Noto Serif TC','Songti TC',serif;font-size:26px;line-height:1.35;font-weight:600;">感謝您的預訂</h2>
       <p>${safe(customerName)} 您好,</p>
-      <p>我們已收到您的預訂單 <strong>${safe(orderId)}</strong>。</p>
-      <p>${safe(itemsSummary)}</p>
-      <p>客服將在 1-2 個工作天內與您聯繫,確認運費與付款方式。</p>
+      <p>我們已收到您的預訂單 <strong>${safe(orderId)}</strong>,內容如下:</p>
+      ${table}
+      <p>運費將於確認後另行通知。客服將在 1-2 個工作天內與您聯繫,確認運費與付款方式。</p>
       <hr style="border: none; border-top: 1px solid #DCE5DC; margin: 24px 0;" />
       <p style="color: #8A938A; font-size: 12px;">
         OxHorseCraft · 森林系手作品牌 · oxsupport@0061qwen.cc.cd
       </p>
     </div>
   `;
-  const text = `感謝您的預訂 #${orderId}。${customerName} 您好,我們已收到您的預訂單。客服將在 1-2 個工作天內與您聯繫。`;
+  const lines = rows.length
+    ? rows.map((r) => `- ${r.name} × ${r.qty}  ${r.line}`).join("\n") +
+      `\n小計 ${total}`
+    : itemsSummary;
+  const text = `感謝您的預訂 #${orderId}。${customerName} 您好,我們已收到您的預訂單:\n${lines}\n客服將在 1-2 個工作天內與您聯繫。`;
   return { subject, html, text };
 }
 

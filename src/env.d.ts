@@ -36,7 +36,7 @@ declare namespace Cloudflare {
     DB: D1Database;
     PRODUCT_IMAGES: R2Bucket;
     I18N: KVNamespace;
-    SESSION: KVNamespace;
+    RATE_LIMIT: KVNamespace;
     EMAIL_FROM: string;
     EMAIL_REPLY_TO: string;
     SESSION_SECRET?: string;
