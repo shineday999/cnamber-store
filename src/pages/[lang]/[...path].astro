@@ -50,5 +50,5 @@ if (!isKnownSubPath) {
 // 內部 rewrite 到根路徑,保留 URL 但 render 對應 page。
 // Astro.locals.locale 由 middleware 從 URL path 設成正確值,rewrite 後
 // render 的 page 透過 context.locals.messages 拿到對應 locale 的 i18n。
-return Astro.rewrite(subPath);
+return Astro.rewrite(subPath + Astro.url.search);
 ---
