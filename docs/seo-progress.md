@@ -70,3 +70,8 @@
 - 備註：貼上指令時，雙引號內不可出現 !!（bash 歷史展開會替換內容，造成腳本亂掉）。先前歸咎 stdin 為誤判。
 - 待辦：sitemap 靜態頁 lastmod 每次都是當天日期，之後改為實際更新日期。
 - 待辦（4c）：正式站商品 slug 為 20261122-750 類；後台可改 slug，但需先有舊 slug 301 機制才能改。
+- 2026-12-01：4a 已提交 d78220e；4b 開始（盤點 /zh-Hans 前綴使用處與 middleware 後半段）。
+- 2026-12-01：4b 盤點：站內無寫死 /zh-Hans 連結、無 _redirects、middleware 無轉址邏輯。待查：LocaleSwitcher.tsx 是否產生 /zh-Hans；無前綴網址（/）的語言是否受 cookie / Accept-Language 影響（風險：同一網址依標頭換語言）。
+- 2026-12-02：步驟 4b 完成：middleware 對 /zh-Hans/... 回 301 到無前綴網址；無前綴頁面若 cookie 或 Accept-Language 判定為非中文則 302 到有前綴版本（cart/checkout/unsubscribe/api/admin/靜態檔不受影響）。每個網址只對應一種語言。
+- 行為變更備註：英文／馬來文／印尼文瀏覽器進入 / 會看到網址變成 /en 等；中文瀏覽器與 Googlebot（無語言標頭）留在 /。
+- 待辦：中文版站名為「牛马得饰」，外語版為 OxHorseCraft，品牌是否統一待決定。

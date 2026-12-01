@@ -5,6 +5,7 @@ import {
   isLocale,
   locales,
   localeFromPath,
+  localizedPath,
   type Locale,
 } from "./i18n/config";
 import { loadMessages } from "./i18n/loader";
@@ -98,6 +99,41 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   if (!locale) {
     locale = defaultLocale;
+  }
+
+  // SEO：每個網址只對應一種語言。
+  // (1) /zh-Hans/... 是預設語言的重複網址，301 到無前綴版本
+  // (2) 無前綴網址若依 cookie / Accept-Language 判定為非預設語言，302 到有前綴版本
+  // 第一次進入時 locals.locale 尚未設定；rewrite 重跑 middleware 時已設定，會略過此區塊
+  if (
+    context.locals.locale === undefined &&
+    (context.request.method === "GET" || context.request.method === "HEAD")
+  ) {
+    const pathLocale = localeFromPath(url.pathname);
+    if (pathLocale === defaultLocale) {
+      const stripped = url.pathname.slice(("/" + defaultLocale).length) || "/";
+      return withSecurityHeaders(
+        new Response(null, {
+          status: 301,
+          headers: { Location: stripped + url.search },
+        }),
+      );
+    }
+    if (
+      pathLocale === null &&
+      locale !== defaultLocale &&
+      isLangRedirectPage(url.pathname)
+    ) {
+      return withSecurityHeaders(
+        new Response(null, {
+          status: 302,
+          headers: {
+            Location: localizedPath(locale, url.pathname) + url.search,
+            Vary: "Accept-Language, Cookie",
+          },
+        }),
+      );
+    }
   }
 
   // F-16: locale cookie maxAge 縮到 30 天,只在首次 set(cookie 不存在時)
@@ -205,6 +241,26 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   return withSecurityHeaders(await next());
 });
+
+// 可依語言 redirect 的前台頁面（不含 cart / checkout / unsubscribe / api / admin / 靜態檔）
+const LANG_REDIRECT_TOP = new Set([
+  "products",
+  "story",
+  "vision",
+  "craft",
+  "materials",
+  "amber",
+  "incense",
+  "blog",
+  "quiz",
+  "contact",
+  "about",
+  "more",
+]);
+function isLangRedirectPage(pathname: string): boolean {
+  if (pathname === "/") return true;
+  return LANG_REDIRECT_TOP.has(pathname.split("/")[1] ?? "");
+}
 
 function detectLocaleFromHeader(header: string): Locale | null {
   const parts = header
