@@ -64,6 +64,26 @@ export const GET: APIRoute = async (ctx) => {
     }
   }
 
+  // (A2) 分類篩選頁（只收有上架商品的分類）× 4 locales
+  try {
+    const catsRes = await getDB()
+      .prepare(
+        "SELECT DISTINCT category FROM products WHERE status = 'active' AND category IS NOT NULL",
+      )
+      .all<{ category: string }>();
+    for (const c of catsRes.results) {
+      for (const locale of locales) {
+        urls.push({
+          loc: `${SITE_URL}${localizedPath(locale, "/products")}?cat=${encodeURIComponent(c.category)}`,
+          lastmod: today,
+          changefreq: "weekly",
+          priority: "0.8",
+        });
+      }
+    }
+  } catch {
+    // DB 不可用時略過分類頁
+  }
   // (B) Wave 37: D1 products (active) × 4 locales
   try {
     const db = getDB();

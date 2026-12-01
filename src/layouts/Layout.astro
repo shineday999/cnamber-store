@@ -24,6 +24,8 @@ interface Props {
   ogType?: string | undefined;
   /** 帶有簽章 token 的頁面(例如退訂)不該被搜尋引擎收錄 */
   noindex?: boolean | undefined;
+  /** 分類篩選頁用：附加在 canonical / hreflang / og:url 後的 query，如 ?cat=jewelry */
+  canonicalSearch?: string | undefined;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   ogImage = "/images/banners/slide-1.jpg",
   ogType = "website",
   noindex = false,
+  canonicalSearch = "",
 } = Astro.props;
 const currentLocale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const siteUrl = SITE_ORIGIN;
@@ -43,7 +46,7 @@ const cleanPath =
 
 const hreflangUrls = locales.map((l) => ({
   lang: localeHreflang[l],
-  href: `${siteUrl}${localizedPath(l, cleanPath)}`,
+  href: `${siteUrl}${localizedPath(l, cleanPath)}${canonicalSearch}`,
 }));
 
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
@@ -107,13 +110,13 @@ const nav: Array<{
     <link
       rel="alternate"
       hreflang="x-default"
-      href={`${siteUrl}${localizedPath(defaultLocale, cleanPath)}`}
+      href={`${siteUrl}${localizedPath(defaultLocale, cleanPath)}${canonicalSearch}`}
     />
 
     <!-- Wave 32 SEO: self-referential canonical (x-default hreflang points to default-locale version) -->
     <link
       rel="canonical"
-      href={`${siteUrl}${localizedPath(currentLocale, cleanPath)}`}
+      href={`${siteUrl}${localizedPath(currentLocale, cleanPath)}${canonicalSearch}`}
     />
 
     <!-- Wave 32.2 Phase 2.1: JSON-LD structured data (Organization + WebSite) for AI / SEO / rich results -->
@@ -148,7 +151,7 @@ const nav: Array<{
     />
     <meta
       property="og:url"
-      content={`${siteUrl}${localizedPath(currentLocale, cleanPath)}`}
+      content={`${siteUrl}${localizedPath(currentLocale, cleanPath)}${canonicalSearch}`}
     />
     <meta property="og:locale" content={localeOg[currentLocale]} />
     {

@@ -60,10 +60,13 @@
 - 2026-12-01：步驟 2b 完成：/products?cat=jewelry 四語言專屬 title/description。
 - 待辦（步驟 4）：?cat=jewelry 的 canonical 仍為 /products（含語言版本），需改用乾淨路徑才能被獨立收錄。
 - 2026-12-01：2c 中文首頁驗證通過；en/ms-MY/id-ID 首頁未生效（疑似走 src/pages/[lang]/index.astro）。2c 程式未提交，待查明。
-- 備註：背景執行 dev server 須加 < /dev/null，否則會吃掉貼上的後續指令。
 - 2026-12-01：步驟 2c 完成：首頁四語言 title/description（home.meta_title、home.meta_description；需同時改 src/pages/index.astro 與 src/pages/[lang]/index.astro）。步驟 2 全部完成。
 - 待辦：en/ms-MY/id-ID 站名為 OxHorseCraft，與中文站名「牛马得饰」不同，品牌是否統一待決定。
 - 待辦：/zh-Hans 與 / 內容相同，確認 canonical 是否指向 / 以避免重複。
 - 2026-12-01：步驟 2 已提交 4361439；步驟 3 開始，範圍 3a og:locale、3b /zh-Hans canonical。
 - 2026-12-01：步驟 3 完成並提交：localeOg；Layout cleanPath 對所有語言去掉前綴。
 - 2026-12-01：步驟 4 開始（盤點）。待辦：/zh-Hans 仍渲染與 / 相同頁面，canonical 已指回 /，可考慮 301。
+- 2026-12-01：步驟 4a 完成：Layout 新增 canonicalSearch；/products?cat=X 自我 canonical，hreflang 與 og:url 同步帶 ?cat=；sitemap 新增有上架商品的分類頁（4 語言）。
+- 備註：貼上指令時，雙引號內不可出現 !!（bash 歷史展開會替換內容，造成腳本亂掉）。先前歸咎 stdin 為誤判。
+- 待辦：sitemap 靜態頁 lastmod 每次都是當天日期，之後改為實際更新日期。
+- 待辦（4c）：正式站商品 slug 為 20261122-750 類；後台可改 slug，但需先有舊 slug 301 機制才能改。
