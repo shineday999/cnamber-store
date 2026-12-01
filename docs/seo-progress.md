@@ -54,3 +54,8 @@
 - 2026-12-01：步驟 2a 完成：/amber 頁四語言 meta_title / meta_description（i18n 新增 amber.meta_title、amber.meta_description）。
 - 待辦：ms-MY amber.p3 有錯字（"ours"、"empoh"）、id-ID amber.p3 語句不通順；og:locale 目前輸出 zh_Hans（步驟 3 改為 zh_CN）。
 - 備註：commit 訊息需符合 commitlint（type(scope): subject）；dev server 需 Cloudflare 登入有效（npx wrangler login）。
+- 2026-12-01：確認販售品類：手鏈、吊墜、戒指、項鏈（2b 文案使用）。
+- 2026-12-01：2b 中文版驗證通過；en/ms-MY/id-ID 失敗：非預設語言 rewrite 疑似丟失 ?cat 參數；且 /en/products canonical 指向 /products（中文版）。2b 程式未提交，待查明。
+- 2026-12-01：修正 [...path].astro rewrite 保留 query string（en/ms-MY/id-ID 篩選恢復）；Layout canonical 與 og:url 改為各語言自己的網址。
+- 2026-12-01：步驟 2b 完成：/products?cat=jewelry 四語言專屬 title/description。
+- 待辦（步驟 4）：?cat=jewelry 的 canonical 仍為 /products（含語言版本），需改用乾淨路徑才能被獨立收錄。

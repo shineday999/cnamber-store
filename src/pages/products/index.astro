@@ -71,7 +71,13 @@ if (siteCats.length === 0) {
   ];
 }
 const headingText = siteCats.map((c) => c.label).join(" · ");
-const pageTitle = `${headingText} — ${t("common.site_name")}`;
+const isJewelry = filter === "jewelry";
+const pageTitle = isJewelry
+  ? `${t("products.meta_title_jewelry")} — ${t("common.site_name")}`
+  : `${headingText} — ${t("common.site_name")}`;
+const pageDescription = isJewelry
+  ? String(t("products.meta_description_jewelry"))
+  : String(t("home.story_p1") ?? "");
 
 const products = env?.DB
   ? await env.DB.prepare(
@@ -105,7 +111,7 @@ function firstImage(json: string | null | undefined): string | undefined {
 }
 ---
 
-<Layout title={pageTitle} description={t("home.story_p1") ?? ""}>
+<Layout title={pageTitle} description={pageDescription}>
   <div class="max-w-6xl mx-auto px-6 py-section">
     <header data-products-head class="mb-12 text-center">
       <p
