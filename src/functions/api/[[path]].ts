@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "../../lib/site";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 
@@ -16,10 +17,7 @@ app.use(
     origin: (origin, c) => {
       if (!origin) return "*";
       if (c.env?.ASSETS) {
-        const allowed = [
-          "https://cnamber.ccwu.cc",
-          "https://cnamber-store.pages.dev",
-        ];
+        const allowed = [SITE_ORIGIN, "https://cnamber-store.pages.dev"];
         return allowed.includes(origin) ? origin : null;
       }
       return origin;

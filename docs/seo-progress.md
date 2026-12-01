@@ -1,0 +1,52 @@
+# 牛马得饰 SEO 進度紀錄
+
+- 目標市場：中國大陸／馬來西亞／印尼
+- 優先品類：**琥珀飾品**（之後再做線香、茶葉）
+- 原則：換網域前，只做「不綁網域」的事
+- 建立日期：2026-12-01
+
+## 狀態說明
+
+⬜ 未開始　🔄 進行中　✅ 完成
+
+## 進度總表
+
+| #   | 步驟                                 | 狀態    | 完成日期   | 備註                                                                                                          |
+| --- | ------------------------------------ | ------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
+| 1   | 網域改為單一設定值                   | ✅ 完成 | 2026-12-01 | 單一來源 src/lib/site.ts；canonical/og/sitemap/robots 皆已驗證；換網域須手動改：site.ts、public/llms-full.txt |
+| 2   | 琥珀飾品：四語言 Title / Description | ⬜      | —          |                                                                                                               |
+| 3   | hreflang 與 og:locale                | ⬜      | —          |                                                                                                               |
+| 4   | URL 結構定案（slug、分類路徑、301）  | ⬜      | —          |                                                                                                               |
+| 5   | 商品頁內容與結構化資料               | ⬜      | —          |                                                                                                               |
+| 6   | 圖片與頁面體驗                       | ⬜      | —          |                                                                                                               |
+| 7   | 內鏈與錨文字                         | ⬜      | —          |                                                                                                               |
+| 8   | 部落格內容（持續）                   | ⬜      | —          |                                                                                                               |
+| 9   | 平台店鋪與社群                       | ⬜      | —          |                                                                                                               |
+
+## 等換網域後再做
+
+- [ ] 外部連結建設
+- [ ] 百度搜索資源平台／ICP 備案
+- [ ] 整站 301 轉址、提交新 sitemap
+- [ ] 深度使用 Search Console
+
+---
+
+## 步驟 1 詳細檢查清單：網域改為單一設定值
+
+- [ ] `astro.config` 已設定 `site`（建議由環境變數 `SITE_URL` 帶入）
+- [ ] 全專案搜尋 `ccwu.cc`，結果為 0（或僅剩設定檔）
+- [ ] canonical 由 `Astro.site` 產生
+- [ ] `og:url`、`og:image`、`twitter:image` 由 `Astro.site` 產生
+- [ ] sitemap 使用 `@astrojs/sitemap`，網址來自 `site`
+- [ ] `robots.txt` 的 Sitemap 行不寫死網域
+- [ ] 部署後實際檢查首頁原始碼，確認各網址正確
+
+## 更新紀錄
+
+- 2026-12-01：建立紀錄；步驟 1 開始。
+- 2026-12-01：步驟 1 程式修改完成（site.ts 單一來源、robots.txt 改動態）；待 build 驗證。
+- 換網域時需手動更新：src/lib/site.ts、public/llms-full.txt、src/lib/**tests**/*.test.ts
+- 2026-12-01：測試檔改引用 site.ts；vitest 67 通過、astro check 0 errors；dev server 啟動失敗，待排查。
+- 2026-12-01：canonical/og 改為一律使用 SITE_ORIGIN（修正 Astro.url.origin 造成 localhost/pages.dev）；步驟 1 完成。
+- 2026-12-01：步驟 1 已提交 git；hreflang 已存在；開始步驟 2（盤點現有 title/description）。

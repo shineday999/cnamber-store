@@ -1,10 +1,11 @@
+import { SITE_ORIGIN } from "../site";
 import { describe, it, expect, vi } from "vitest";
 
 // email.ts 會匯入 cloudflare:workers(只有在 Worker 執行環境才存在),測試中以空物件取代
 vi.mock("cloudflare:workers", () => ({ env: {} }));
 const { welcomeNewsletterEmail } = await import("../email");
 
-const URL_ = "https://cnamber.ccwu.cc/en/unsubscribe?e=a%40b.com&t=abc123";
+const URL_ = `${SITE_ORIGIN}/en/unsubscribe?e=a%40b.com&t=abc123`;
 
 describe("歡迎信的退訂說明", () => {
   it("有連結:HTML 與純文字都含退訂網址", () => {

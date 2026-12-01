@@ -3,6 +3,7 @@
 // F-05: universal safe() HTML escape for email templates
 
 import { env } from "cloudflare:workers";
+import { SITE_ORIGIN } from "./site";
 import { sendViaResend } from "./resend";
 
 interface EmailEnv {
@@ -239,14 +240,14 @@ export function welcomeNewsletterEmail(
     "zh-Hans": {
       html: `<p>${safeEmail} 您好,</p>
         <p>感謝訂閱 ${safeName}。我們每季會寄一封慢信,分享新作、調香實驗,以及森林系手作工作室的日常。</p>
-        <p>若您願意,也可以從 <a href="https://cnamber.ccwu.cc/quiz">風格測驗</a> 開始,讓我們更了解您喜歡的氣味。</p>
+        <p>若您願意,也可以從 <a href="${SITE_ORIGIN}/quiz">風格測驗</a> 開始,讓我們更了解您喜歡的氣味。</p>
         <p>—— ${safeName} · 森林系手作</p>`,
       text: `${email} 您好,感謝訂閱 ${safeName}。我們每季會寄一封慢信,分享新作、調香實驗,以及森林系手作工作室的日常。`,
     },
     en: {
       html: `<p>Hello ${safeEmail},</p>
         <p>Thanks for subscribing to ${safeName}. We send one slow letter each season — new work, scent experiments, and quiet notes from the studio.</p>
-        <p>If you'd like, you can also start with our <a href="https://cnamber.ccwu.cc/quiz">style quiz</a> so we can learn the scents you love.</p>
+        <p>If you'd like, you can also start with our <a href="${SITE_ORIGIN}/quiz">style quiz</a> so we can learn the scents you love.</p>
         <p>— ${safeName} · forest handcraft</p>`,
       text: `Hello ${email}, thanks for subscribing to ${safeName}. We send one slow letter each season — new work, scent experiments, and quiet notes from the studio.`,
     },

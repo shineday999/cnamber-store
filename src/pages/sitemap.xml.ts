@@ -6,7 +6,7 @@ import type { APIRoute } from "astro";
 import { locales, localizedPath } from "../i18n/config";
 import { getDB } from "../lib/db";
 
-const SITE_URL = "https://cnamber.ccwu.cc";
+import { SITE_ORIGIN as SITE_URL } from "../lib/site";
 
 // Static pages included in sitemap (no /admin/*, /api/*, /checkout/*, /cart — session-gated or low-value)
 const STATIC_PATHS = [

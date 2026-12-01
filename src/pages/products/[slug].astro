@@ -1,4 +1,5 @@
 ---
+import { SITE_ORIGIN } from "../../lib/site";
 import { env } from "cloudflare:workers";
 
 // /products/[slug] — 2 區塊:大圖 + info。Editorial still-life feel.
@@ -150,7 +151,7 @@ const priceMap = new Map(
 );
 const cnyPrice = priceMap.get("CNY");
 // Wave 33 Phase 2.2 fix: siteUrl + siteName defined in page frontmatter (Layout scoped vars not accessible here)
-const siteUrl = Astro.url.origin || "https://cnamber.ccwu.cc";
+const siteUrl = SITE_ORIGIN;
 const siteSettings = Astro.locals.siteSettings;
 const siteName =
   siteSettings?.siteName?.[locale] ??

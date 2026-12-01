@@ -1,4 +1,5 @@
 ---
+import { SITE_ORIGIN } from "../lib/site";
 import MobileNav from "../components/MobileNav.astro";
 import "../styles/mobile.css";
 // Layout — 全站共用 layout (2026-10-01: Awwwards-tier header with main nav)
@@ -32,7 +33,7 @@ const {
   noindex = false,
 } = Astro.props;
 const currentLocale = (Astro.locals.locale ?? defaultLocale) as Locale;
-const siteUrl = Astro.url.origin || "https://cnamber.ccwu.cc";
+const siteUrl = SITE_ORIGIN;
 const cleanPath =
   currentLocale === defaultLocale
     ? Astro.url.pathname

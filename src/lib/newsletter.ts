@@ -5,7 +5,8 @@ import { buildUnsubscribeUrl } from "./unsubscribe";
 type DB = ReturnType<typeof getDB>;
 
 // 確認連結一律用正式網域,不吃 request Host
-export const SITE_ORIGIN = "https://cnamber.ccwu.cc";
+import { SITE_ORIGIN } from "./site";
+export { SITE_ORIGIN };
 // 同一個 email 重複送出訂閱,10 分鐘內只寄一封確認信(避免被拿來洗別人的信箱)
 export const CONFIRM_COOLDOWN_SEC = 10 * 60;
 // 確認連結 7 天內有效

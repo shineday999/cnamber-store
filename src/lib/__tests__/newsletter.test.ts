@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "../site";
 import { describe, it, expect, beforeEach } from "vitest";
 import { unsubscribe, unsubscribeLinkFor } from "../newsletter";
 import { createTestDb } from "../repo/__tests__/_d1";
@@ -8,9 +9,9 @@ const SECRET = "x".repeat(32);
 describe("取消訂閱連結", () => {
   it("預設語系不帶前綴,其他語系帶前綴", async () => {
     const zh = await unsubscribeLinkFor(SECRET, "A@b.com", "zh-Hans");
-    expect(zh).toContain("https://cnamber.ccwu.cc/unsubscribe?e=a%40b.com&t=");
+    expect(zh).toContain(`${SITE_ORIGIN}/unsubscribe?e=a%40b.com&t=`);
     const en = await unsubscribeLinkFor(SECRET, "a@b.com", "en");
-    expect(en).toContain("https://cnamber.ccwu.cc/en/unsubscribe?e=");
+    expect(en).toContain(`${SITE_ORIGIN}/en/unsubscribe?e=`);
   });
   it("沒有金鑰或金鑰太短 → 不產生連結", async () => {
     expect(

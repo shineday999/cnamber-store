@@ -1,4 +1,5 @@
 ---
+import { SITE_ORIGIN } from "../lib/site";
 // BreadcrumbSchema.astro — JSON-LD BreadcrumbList for SEO / AEO / GEO
 // Wave 33 Phase 2.3: per-page breadcrumb structured data
 import type { Locale } from "../i18n/config";
@@ -15,7 +16,7 @@ interface Props {
 
 const { items } = Astro.props as Props;
 const currentLocale = (Astro.locals.locale ?? defaultLocale) as Locale;
-const siteUrl = Astro.url.origin || "https://cnamber.ccwu.cc";
+const siteUrl = SITE_ORIGIN;
 
 const listItems = items.map((c, i) => ({
   "@type": "ListItem",
