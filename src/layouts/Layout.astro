@@ -12,6 +12,7 @@ import {
   defaultLocale,
   locales,
   localeHreflang,
+  localeOg,
   type Locale,
   localizedPath,
 } from "../i18n/config";
@@ -35,9 +36,8 @@ const {
 const currentLocale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const siteUrl = SITE_ORIGIN;
 const cleanPath =
-  currentLocale === defaultLocale
-    ? Astro.url.pathname
-    : Astro.url.pathname.replace(new RegExp(`^/${currentLocale}`), "") || "/";
+  Astro.url.pathname.replace(new RegExp(`^/${currentLocale}(?=/|$)`), "") ||
+  "/";
 
 // Wave 28.7: site_name + theme + sub_theme from D1 site_settings via middleware.
 
@@ -150,18 +150,12 @@ const nav: Array<{
       property="og:url"
       content={`${siteUrl}${localizedPath(currentLocale, cleanPath)}`}
     />
-    <meta
-      property="og:locale"
-      content={localeHreflang[currentLocale].replace("-", "_")}
-    />
+    <meta property="og:locale" content={localeOg[currentLocale]} />
     {
       locales
         .filter((l) => l !== currentLocale)
         .map((l) => (
-          <meta
-            property="og:locale:alternate"
-            content={localeHreflang[l].replace("-", "_")}
-          />
+          <meta property="og:locale:alternate" content={localeOg[l]} />
         ))
     }
 

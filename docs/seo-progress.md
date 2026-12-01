@@ -64,3 +64,4 @@
 - 2026-12-01：步驟 2c 完成：首頁四語言 title/description（home.meta_title、home.meta_description；需同時改 src/pages/index.astro 與 src/pages/[lang]/index.astro）。步驟 2 全部完成。
 - 待辦：en/ms-MY/id-ID 站名為 OxHorseCraft，與中文站名「牛马得饰」不同，品牌是否統一待決定。
 - 待辦：/zh-Hans 與 / 內容相同，確認 canonical 是否指向 / 以避免重複。
+- 2026-12-01：步驟 2 已提交 4361439；步驟 3 開始，範圍 3a og:locale、3b /zh-Hans canonical。

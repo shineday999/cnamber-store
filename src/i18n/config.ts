@@ -9,6 +9,14 @@ export const localeHreflang: Record<Locale, string> = {
   "id-ID": "id-ID",
 };
 
+// Open Graph og:locale 需用 language_TERRITORY 格式
+export const localeOg: Record<Locale, string> = {
+  "zh-Hans": "zh_CN",
+  en: "en_US",
+  "ms-MY": "ms_MY",
+  "id-ID": "id_ID",
+};
+
 export const localeNames: Record<Locale, string> = {
   "zh-Hans": "简体中文",
   en: "English",
