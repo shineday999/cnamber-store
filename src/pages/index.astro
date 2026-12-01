@@ -7,8 +7,8 @@ import { createT } from "../i18n/t";
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
 
-const pageTitle = `${t("common.site_name")} — ${t("common.tagline")}`;
-const pageDescription = t("home.hero_p3") ?? "";
+const pageTitle = `${t("common.site_name")} — ${t("home.meta_title")}`;
+const pageDescription = String(t("home.meta_description"));
 // Wave 62: SSR inject 動態 LCP preload (zh-Hans default)
 // try/catch 包 D1 query 防 SSR fail → 15 bytes partial HTML
 let lcpImageUrl: string | null = null;

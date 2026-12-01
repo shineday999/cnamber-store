@@ -17,8 +17,8 @@ const locale = lang as Locale;
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
 
-const pageTitle = `${t("common.site_name")} — ${t("common.tagline")}`;
-const pageDescription = t("home.hero_p3") ?? "";
+const pageTitle = `${t("common.site_name")} — ${t("home.meta_title")}`;
+const pageDescription = String(t("home.meta_description"));
 void locale;
 // Wave 62: SSR inject 動態 LCP preload (per-locale)
 // try/catch 包 D1 query 防 SSR fail → 15 bytes partial HTML
