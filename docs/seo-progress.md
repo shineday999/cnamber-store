@@ -50,3 +50,7 @@
 - 2026-12-01：測試檔改引用 site.ts；vitest 67 通過、astro check 0 errors；dev server 啟動失敗，待排查。
 - 2026-12-01：canonical/og 改為一律使用 SITE_ORIGIN（修正 Astro.url.origin 造成 localhost/pages.dev）；步驟 1 完成。
 - 2026-12-01：步驟 1 已提交 git；hreflang 已存在；開始步驟 2（盤點現有 title/description）。
+- 2026-12-01：步驟 1 commit 33d8826；補提交 public/robots.txt 刪除。
+- 2026-12-01：步驟 2a 完成：/amber 頁四語言 meta_title / meta_description（i18n 新增 amber.meta_title、amber.meta_description）。
+- 待辦：ms-MY amber.p3 有錯字（"ours"、"empoh"）、id-ID amber.p3 語句不通順；og:locale 目前輸出 zh_Hans（步驟 3 改為 zh_CN）。
+- 備註：commit 訊息需符合 commitlint（type(scope): subject）；dev server 需 Cloudflare 登入有效（npx wrangler login）。
