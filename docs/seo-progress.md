@@ -65,3 +65,5 @@
 - 待辦：en/ms-MY/id-ID 站名為 OxHorseCraft，與中文站名「牛马得饰」不同，品牌是否統一待決定。
 - 待辦：/zh-Hans 與 / 內容相同，確認 canonical 是否指向 / 以避免重複。
 - 2026-12-01：步驟 2 已提交 4361439；步驟 3 開始，範圍 3a og:locale、3b /zh-Hans canonical。
+- 2026-12-01：步驟 3 完成並提交：localeOg；Layout cleanPath 對所有語言去掉前綴。
+- 2026-12-01：步驟 4 開始（盤點）。待辦：/zh-Hans 仍渲染與 / 相同頁面，canonical 已指回 /，可考慮 301。
