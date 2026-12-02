@@ -140,3 +140,5 @@
 - 2026-12-02：6b 正式站結果：pageTotal 中位 1,697→371ms；TTFB 中位 zh 2,171→1,095ms、en 2,209→843ms；快取命中時 pageTotal 約 365–385ms。16 次中仍有 2 次冷啟動 categoryLabels 約 950ms（未達預期的約 120ms），原因未明：可能是快路徑未被走到（listCategories 拋錯退回完整流程）、冷啟動時 import 四份語言 JSON 的成本、或其他；下一步拆開量測。variantImages 約 250ms（單次往返預期約 120ms），平行查詢互相排隊的可能，暫不處理。TTFB 與 pageTotal 差約 700ms 屬商品頁之外。
 - 2026-12-02：6b 殘餘：冷啟動時 categoryLabels 約 950ms 未解（資料僅 3 筆，非資料量問題；wrangler 外部量測含啟動時間，不能用）。需在 Worker 內部分段計時才能查，暫列待辦，不再猜測修改。6c 開始（盤點）。
 - 2026-12-02：6c 盤點：首頁輪播（absolute 填滿 88vh 容器）、首頁分類卡片（aspect-[4/5]）、商品卡片（aspect-[3/4]/[5/4]/[1/1]）皆有固定版面，補寬高不影響版面位移；先前「圖片缺寬高造成 CLS」的推論正式撤回。真正的缺口：商品頁相簿縮圖 alt 為空（6 張）。6c 範圍：縮圖 alt 改為「品名 第 N 張」；補寬高於首頁分類卡片、商品卡片、相簿縮圖；輪播與商品頁主圖不加（尺寸隨圖片不同，亂填反而不準）。
+- 2026-12-02：6c 完成並部署：商品頁相簿縮圖 alt 改為「品名 序號」（四語言皆適用）；首頁分類卡片、商品卡片、相簿縮圖補 width/height；本機 7 頁改前改後除 alt/width/height 外完全相同。部署前版本清單：~/backups/pages-deployments-before-6c-2026-12-02.txt。步驟 6 完成。
+- 待辦：冷啟動 categoryLabels 約 950ms（需 Worker 內部分段計時才能查）；圖片體積（抽查 16 張皆 JPEG，8 張超過 300KB，上傳無縮圖；Cloudflare 圖片轉換需 Pro）；JSON-LD availability 固定 PreOrder；外語商品頁 meta_title/meta_description 未填；玄珀棱光外語名稱為手鍊；Google Sheet slug 欄需手動同步。
