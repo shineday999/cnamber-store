@@ -101,3 +101,7 @@
 - 2026-12-02：4c-2a 部署完成（Pages 部署 b47c0463）；轉址 13 項通過、10 個商品頁 200；sitemap 分類頁正式站為 4 筆（只有 jewelry 上架），先前預期 8 筆是本機資料造成的測試誤判。正在以逐項輸出重驗標題、canonical、HSTS。
 - 2026-12-02：4c-2a 完成：正式站重驗通過（四語言首頁與 /amber 的 title/canonical/og:locale、飾品篩選頁、sitemap、robots.txt、HSTS）。部署前版本清單：~/backups/pages-deployments-before-2026-12-02.txt（回滾用）。
 - 待辦：正式站購物車與結帳需用瀏覽器手動驗證；改 slug 前須先在 Google Sheet 同步 slug 欄。
+- 2026-12-02：使用者手動驗證正式站購物車、語言切換、結帳：OK。4c-2c 開始：改正式站 slug（10 個商品）。
+- 2026-12-02：4c-2c 完成：正式站 10 個商品 slug 已改為語意化；歷史表 10 筆；舊網址 301（中文與英文版抽測全數通過）；sitemap 已換新；舊 slug 購物車 cookie 實測正常。步驟 4 全部完成。
+- 備份與還原：~/backups/cnamber-store-before-slug-rename-2026-12-02.sql；還原 SQL ~/backups/slug-rollback-2026-12-02.sql（還原後新 slug 會自動轉址回舊 slug）。
+- 待辦：Google Sheet 的 slug 欄需手動改成新 slug（對照表見下）；封存的 tea 測試商品 slug 未改。
