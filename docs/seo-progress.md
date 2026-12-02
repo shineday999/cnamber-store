@@ -75,3 +75,15 @@
 - 2026-12-02：步驟 4b 完成：middleware 對 /zh-Hans/... 回 301 到無前綴網址；無前綴頁面若 cookie 或 Accept-Language 判定為非中文則 302 到有前綴版本（cart/checkout/unsubscribe/api/admin/靜態檔不受影響）。每個網址只對應一種語言。
 - 行為變更備註：英文／馬來文／印尼文瀏覽器進入 / 會看到網址變成 /en 等；中文瀏覽器與 Googlebot（無語言標頭）留在 /。
 - 待辦：中文版站名為「牛马得饰」，外語版為 OxHorseCraft，品牌是否統一待決定。
+- 2026-12-02：4b 已提交 9ddb57d；4c 開始（盤點正式站商品 slug、舊 slug 轉址機制）。
+- 2026-12-02：4c 盤點：正式站 11 個商品，7 個 slug 含日期/數字（疑似價格），無舊 slug 轉址機制（改名前必須先做）。
+- 待決定：正式站目前無上架線香/茶葉，但首頁 title 含「线香·茶叶」，是否收斂為以琥珀為主。
+- 2026-12-02：4c：確認材質 — 玄珀棱光、凝曜＝琥珀；云岫、碧野生花、野渚拾玉、墨屿听风＝碧玉。待確認品類（手鏈/吊墜/戒指/項鏈）。
+- 4c 前置：需先做舊 slug 轉址機制（migration + 商品頁 301 + updateProduct 寫入歷史 + 購物車 slug 解析），再改 slug。
+- 2026-12-02：4c：確認碧玉統一用 jade；新 slug 清單定案（見上方擬定清單）。進入 4c-2 前置檢查（唯讀）。
+- 2026-12-02：4c：品類確認 — 云岫=吊墜、玄珀棱光=項鍊、凝曜=戒指、碧野生花=手鍊、野渚拾玉=項鍊、墨屿听风=手鍊；碧玉統一用 jade。
+- 2026-12-02：正式站備份 ~/backups/cnamber-store-2026-12-02.sql；發現正式站 0019、0020 migration 尚未套用。
+- 4c-1 開始：建立舊 slug 轉址機制（migration 0021 trigger + 商品頁 301）。尚未改任何 slug。
+- 2026-12-02：4c-1 完成（本機驗證）：migration 0021 建立 product_slug_history 與 trigger（任何方式改 slug 自動記錄）；商品頁舊 slug 301 到新 slug（保留語言與 query）。
+- 4c-2 注意：正式站 0019、0020 未套用，套用 0021 時會一併套用，需先確認內容；Google Sheet 以 slug 比對商品，改名後需處理；cookie 購物車內舊 slug 會失效；SKU 獨立存放不受影響。
+- 新 slug 清單（定案）：云岫→jade-pendant-yun-xiu；玄珀棱光→amber-necklace-xuan-po-leng-guang；凝曜→amber-ring-ning-yao；碧野生花→jade-bracelet-bi-ye-sheng-hua；野渚拾玉→jade-necklace-ye-zhu-shi-yu；墨屿听风→jade-bracelet-mo-yu-ting-feng；20261116-russian-jade→russian-jade；20261116-amber-old-mountain-sandalwood→amber-old-mountain-sandalwood；20261116-fushun-amber-925-silver-ring-setting→fushun-amber-925-silver-ring-setting；fushun-amber01→fushun-amber。

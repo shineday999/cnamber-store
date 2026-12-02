@@ -1,4 +1,5 @@
 ---
+import { localizedPath as __localizedPath } from "../../i18n/config";
 import { SITE_ORIGIN } from "../../lib/site";
 import { env } from "cloudflare:workers";
 
@@ -57,6 +58,27 @@ const product = env?.DB
   : null;
 
 if (!product) {
+  // 舊 slug → 301 到目前的 slug（歷史表由 trigger 維護；表不存在時略過）
+  if (env?.DB) {
+    try {
+      const moved = await env.DB.prepare(
+        "SELECT p.slug AS slug FROM product_slug_history h JOIN products p ON p.id = h.product_id WHERE h.old_slug = ? AND p.status = 'active' LIMIT 1",
+      )
+        .bind(slug)
+        .first<{ slug: string }>();
+      if (moved?.slug && moved.slug !== slug) {
+        return Astro.redirect(
+          __localizedPath(
+            locale,
+            `/products/${encodeURIComponent(moved.slug)}`,
+          ) + Astro.url.search,
+          301,
+        );
+      }
+    } catch {
+      // 歷史表尚未建立
+    }
+  }
   Astro.response.status = 404;
   return Astro.rewrite("/404");
 }
