@@ -142,3 +142,6 @@
 - 2026-12-02：6c 盤點：首頁輪播（absolute 填滿 88vh 容器）、首頁分類卡片（aspect-[4/5]）、商品卡片（aspect-[3/4]/[5/4]/[1/1]）皆有固定版面，補寬高不影響版面位移；先前「圖片缺寬高造成 CLS」的推論正式撤回。真正的缺口：商品頁相簿縮圖 alt 為空（6 張）。6c 範圍：縮圖 alt 改為「品名 第 N 張」；補寬高於首頁分類卡片、商品卡片、相簿縮圖；輪播與商品頁主圖不加（尺寸隨圖片不同，亂填反而不準）。
 - 2026-12-02：6c 完成並部署：商品頁相簿縮圖 alt 改為「品名 序號」（四語言皆適用）；首頁分類卡片、商品卡片、相簿縮圖補 width/height；本機 7 頁改前改後除 alt/width/height 外完全相同。部署前版本清單：~/backups/pages-deployments-before-6c-2026-12-02.txt。步驟 6 完成。
 - 待辦：冷啟動 categoryLabels 約 950ms（需 Worker 內部分段計時才能查）；圖片體積（抽查 16 張皆 JPEG，8 張超過 300KB，上傳無縮圖；Cloudflare 圖片轉換需 Pro）；JSON-LD availability 固定 PreOrder；外語商品頁 meta_title/meta_description 未填；玄珀棱光外語名稱為手鍊；Google Sheet slug 欄需手動同步。
+- 2026-12-02：步驟 6 已提交（4a6b7fb、464e44a）並於正式站驗證。步驟 7 開始（盤點）：不描述目標的錨文字。
+- 2026-12-02：步驟 7 盤點：站上多數錨文字已具描述性（導覽、商品卡含品名與價格）；真正籠統的只有 common.view_more（再看看）、home.hero_cta_shop（慢慢看）、home.featured_view_all（再看看）、nav.more（更多）；home.cat_explore（走进去）所在卡片錨文字含分類名稱，可接受。計畫只改語言檔的值（不動 key），先確認四語言現值與各使用處的語境。nav.more 因影響導覽列寬度，暫不動，待使用者決定。
+- 2026-12-02：步驟 7 確認語境：common.view_more、home.hero_cta_shop、home.featured_view_all 皆連到 /products；7a 只改這三個 key 的四語言值（加「所有作品」/ all pieces / semua karya）；home.cat_explore 與 nav.more 維持原樣（nav.more 待使用者決定）。英文暫用 "Browse all pieces"（原 "Look again"），馬來/印尼文用 "karya"，請使用者把關語感。
