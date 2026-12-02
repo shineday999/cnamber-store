@@ -1,6 +1,11 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { readCart, writeCart, addToCart } from "../../../lib/cart";
+import {
+  readCart,
+  writeCart,
+  addToCart,
+  resolveCartSlugs,
+} from "../../../lib/cart";
 
 export const POST: APIRoute = async (ctx) => {
   const form = await ctx.request.formData();
@@ -28,7 +33,7 @@ export const POST: APIRoute = async (ctx) => {
       return new Response("Invalid sku", { status: 400 });
     }
     const cookieHeader = ctx.request.headers.get("cookie");
-    const items = readCart(cookieHeader);
+    const items = await resolveCartSlugs(readCart(cookieHeader));
     const existingQty =
       items.find((i) => i.slug === slug && i.sku === sku)?.qty ?? 0;
     if (existingQty + qty > variant.stock) {
@@ -40,7 +45,7 @@ export const POST: APIRoute = async (ctx) => {
   }
 
   const cookieHeader = ctx.request.headers.get("cookie");
-  const items = readCart(cookieHeader);
+  const items = await resolveCartSlugs(readCart(cookieHeader));
   const next = addToCart(items, { slug, sku, qty, addedAt: Date.now() });
 
   ctx.cookies.set("cnamber_cart", writeCart(next), {

@@ -4,7 +4,7 @@ import CheckoutWizard from "@components/CheckoutWizard.astro";
 import { env } from "cloudflare:workers";
 import { createT } from "../i18n/t";
 import { defaultLocale, localizedPath, type Locale } from "../i18n/config";
-import { readCart } from "../lib/cart";
+import { readCart, resolveCartSlugs } from "../lib/cart";
 import { formatPrice } from "../lib/format";
 
 const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
@@ -12,7 +12,9 @@ const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
 const productsPath = localizedPath(locale, "/products");
 
-const items = readCart(Astro.request.headers.get("cookie"));
+const items = await resolveCartSlugs(
+  readCart(Astro.request.headers.get("cookie")),
+);
 
 // 跟 cart.astro 同一個聚合 SQL (GROUP BY slug,sku),確保 checkout total = cart subtotal + 顯示 SKU。
 const enriched =

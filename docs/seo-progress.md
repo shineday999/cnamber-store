@@ -91,3 +91,9 @@
 - 4c-2 檢查：訂單表無 slug 欄位、圖片 key 用商品 id，皆不受改名影響；Google Sheet 拉取以 slug 找列（sheet.ts:91），改名前需處理；正式站電子報兩張表已存在但 0019/0020 未登記。
 - 2026-12-02：正式站 migration 0019、0020、0021 已套用（先檢查欄位與重複 email 通過）；product_slug_history 與 trigger 已建立；商品數 11 不變；備份 ~/backups/cnamber-store-2026-12-02.sql。
 - 下一步：4c-2a 建置並部署（會一併上線步驟 1 至 4c-1 的全部修改）、正式站驗證；4c-2b 處理 Google Sheet 後再改 slug。
+- 2026-12-02：4c-2b 開始：購物車讀取時把舊 slug 對照為現行 slug（避免改名後購物車商品消失）；Google Sheet 的 slug 欄需在改名時手動同步（對照表於改名前提供）。
+- 2026-12-02：4c-2b 開始：新增 resolveCartSlugs（舊 slug → 現行 slug），套用於 cart.astro、checkout.astro、api/cart/add、update、remove。orders/create 以 SKU 查，不需改。
+- 2026-12-02：4c-2b 第一次驗證失敗：改名前基準檢查即失敗，且移除檢查為空洞通過（cookie 解析失敗也會得到空陣列）。程式已還原，判定為測試腳本問題，診斷中。
+- 2026-12-02：4c-2b 診斷：本機資料已復原；亂碼 cookie 移除也得 []（確認原移除檢查為空洞）；帶 cookie 的 /cart 沒有商品連結，改名前基準即失敗，非新程式造成，查明原因中。
+- 2026-12-02：4c-2b 診斷結果：購物車頁正常渲染；失敗原因為測試比對方式錯（商品連結僅在有縮圖時輸出，應比對隱藏欄位 name="slug" value=...）；移除檢查改為雙項目、移除其一、確認剩下另一項。程式重送。
+- 2026-12-02：4c-2b 完成（本機驗證，雙項目測試）：resolveCartSlugs 套用於購物車頁、結帳頁、加入/更新/移除 API；改名後舊 cookie 的購物車仍顯示兩項、可用新 slug 移除其一與更新數量；checkout 回應 200 且含 SKU。

@@ -1,5 +1,10 @@
 import type { APIRoute } from "astro";
-import { readCart, writeCart, removeFromCart } from "../../../lib/cart";
+import {
+  readCart,
+  writeCart,
+  removeFromCart,
+  resolveCartSlugs,
+} from "../../../lib/cart";
 
 export const POST: APIRoute = async (ctx) => {
   const form = await ctx.request.formData();
@@ -8,7 +13,7 @@ export const POST: APIRoute = async (ctx) => {
   const sku = String(form.get("sku") ?? "") || undefined;
 
   const cookieHeader = ctx.request.headers.get("cookie");
-  const items = readCart(cookieHeader);
+  const items = await resolveCartSlugs(readCart(cookieHeader));
   const next = removeFromCart(items, slug, sku);
 
   ctx.cookies.set("cnamber_cart", writeCart(next), {

@@ -58,3 +58,32 @@ export function removeFromCart(
 export function clearCart(): CartItem[] {
   return [];
 }
+
+// 舊 slug → 現行 slug（商品改名後，cookie 裡的舊 slug 仍可對應；歷史表由 DB trigger 維護）
+// 查詢失敗或表不存在時原樣回傳
+export async function resolveCartSlugs(items: CartItem[]): Promise<CartItem[]> {
+  if (items.length === 0) return items;
+  try {
+    const { getDB } = await import("./db");
+    const slugs = [...new Set(items.map((i) => i.slug))];
+    const ph = slugs.map(() => "?").join(",");
+    const res = await getDB()
+      .prepare(
+        `SELECT h.old_slug AS old_slug, p.slug AS slug FROM product_slug_history h JOIN products p ON p.id = h.product_id WHERE h.old_slug IN (${ph})`,
+      )
+      .bind(...slugs)
+      .all<{ old_slug: string; slug: string }>();
+    const map = new Map((res.results ?? []).map((r) => [r.old_slug, r.slug]));
+    if (map.size === 0) return items;
+    const merged: CartItem[] = [];
+    for (const it of items) {
+      const next: CartItem = { ...it, slug: map.get(it.slug) ?? it.slug };
+      const ex = merged.find((m) => m.slug === next.slug && m.sku === next.sku);
+      if (ex) ex.qty += next.qty;
+      else merged.push(next);
+    }
+    return merged;
+  } catch {
+    return items;
+  }
+}
