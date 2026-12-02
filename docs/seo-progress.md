@@ -105,3 +105,9 @@
 - 2026-12-02：4c-2c 完成：正式站 10 個商品 slug 已改為語意化；歷史表 10 筆；舊網址 301（中文與英文版抽測全數通過）；sitemap 已換新；舊 slug 購物車 cookie 實測正常。步驟 4 全部完成。
 - 備份與還原：~/backups/cnamber-store-before-slug-rename-2026-12-02.sql；還原 SQL ~/backups/slug-rollback-2026-12-02.sql（還原後新 slug 會自動轉址回舊 slug）。
 - 待辦：Google Sheet 的 slug 欄需手動改成新 slug（對照表見下）；封存的 tea 測試商品 slug 未改。
+- 2026-12-02：步驟 4 已提交 a21232d。步驟 5 開始：盤點商品頁 title/description、Product JSON-LD、正式站 meta 欄位與商品名稱。
+- 2026-12-02：步驟 5 盤點：商品頁已有 Product/Offer/Brand/Breadcrumb/FAQPage JSON-LD；meta_title、meta_description 全空且程式未讀取；中文 short_description 有 8 個商品僅 2–4 字（meta description 等於品名）。待確認：玄珀棱光英文名為 Bracelet 但 slug 為 amber-necklace-xuan-po-leng-guang。
+- 2026-12-02：步驟 5 盤點：商品頁已有 Product/Offer/Brand/Breadcrumb/FAQPage JSON-LD；meta_title、meta_description 全空且程式未讀取；中文 short_description 有 8 個商品僅 2–4 字。使用者確認玄珀棱光＝項鍊。5a 開始：讀取 meta 欄位、短描述太短改用長描述、Offer url 帶語言前綴、JSON-LD description 修正。
+- 待處理（資料，由使用者在後台更正）：玄珀棱光的英文/馬來/印尼名稱為手鍊（Bracelet/Gelang），中文長描述寫「腕间」，與品類（項鍊）和 slug 不一致。
+- 待決定：JSON-LD availability 目前固定 PreOrder，不論庫存。
+- 2026-12-02：5a 完成（本機驗證）：商品頁優先使用 meta_title/meta_description；短描述少於 20 字改用長描述前段（中文 110 字、其他 155 字）；JSON-LD description 改用長描述；Offer url 帶語言前綴。尚未部署。

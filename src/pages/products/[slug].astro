@@ -34,6 +34,8 @@ interface Translation {
   description: string;
   short_description: string | null;
   story: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
 }
 
 interface Variant {
@@ -94,7 +96,7 @@ const categoryName =
 
 const translation = env?.DB
   ? await env.DB.prepare(
-      "SELECT name, description, short_description, story FROM product_translations WHERE product_id = ? AND locale = ?",
+      "SELECT name, description, short_description, story, meta_title, meta_description FROM product_translations WHERE product_id = ? AND locale = ?",
     )
       .bind(product.id, locale)
       .first<Translation>()
@@ -102,7 +104,7 @@ const translation = env?.DB
 
 const fallback = env?.DB
   ? await env.DB.prepare(
-      "SELECT name, description, short_description, story FROM product_translations WHERE product_id = ? AND locale = ?",
+      "SELECT name, description, short_description, story, meta_title, meta_description FROM product_translations WHERE product_id = ? AND locale = ?",
     )
       .bind(product.id, "en")
       .first<Translation>()
@@ -114,6 +116,8 @@ const tr = translation ??
     description: "",
     short_description: null,
     story: null,
+    meta_title: null,
+    meta_description: null,
   };
 
 // 商品描述：逐行拆成段落；內容只是商品名稱的（舊資料或自動帶入）不顯示
@@ -180,12 +184,27 @@ const siteName =
   siteSettings?.siteName?.["zh-Hans"] ??
   t("common.site_name");
 
+// 步驟 5：meta description 優先用後台填的；短描述太短（例如只是品名）時改用長描述
+const __clean = (s: string | null | undefined) =>
+  (s ?? "").replace(/\s+/g, " ").trim();
+const __clip = (s: string, n: number) =>
+  s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
+const shortDesc = __clean(tr.short_description);
+const longDesc = __clean(tr.description);
+const metaTitle = __clean(tr.meta_title);
+const metaDescription =
+  __clean(tr.meta_description) ||
+  __clip(
+    shortDesc.length >= 20 ? shortDesc : longDesc || shortDesc,
+    locale === "zh-Hans" ? 110 : 155,
+  );
+
 // Wave 33 Phase 2.2: Product JSON-LD (per-product structured data)
 const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: tr.name,
-  description: (tr.short_description ?? tr.description ?? "").slice(0, 500),
+  description: __clip(longDesc || shortDesc, 500),
   image:
     images.length > 0
       ? images.map((u) => (u.startsWith("http") ? u : `${siteUrl}${u}`))
@@ -197,7 +216,7 @@ const productJsonLd = {
     priceCurrency: "CNY",
     price: cnyPrice ?? undefined,
     availability: "https://schema.org/PreOrder",
-    url: `${siteUrl}${Astro.url.pathname}`,
+    url: `${siteUrl}${__localizedPath(locale, `/products/${product.slug}`)}`,
   },
 };
 
@@ -208,13 +227,13 @@ const breadcrumbItems = [
   { name: tr.name, url: Astro.url.pathname },
 ];
 
-const pageTitle = `${tr.name} — ${t("common.site_name")}`;
+const pageTitle = `${metaTitle || tr.name} — ${t("common.site_name")}`;
 void locale;
 ---
 
 <Layout
   title={pageTitle}
-  description={tr.short_description ?? tr.description.slice(0, 160)}
+  description={metaDescription}
   ogImage={heroImage || undefined}
   ogType="product"
 >
