@@ -136,3 +136,4 @@
 - 2026-12-02：6b 診斷確認：getCategoryLabels 快取未命中時經 ensureCategoryTable 依序跑約 8 次 D1 往返（CREATE、COUNT、多個 UPDATE 補資料、backfill×3）再 SELECT，故約 980ms；顯示用讀取路徑不需要這些。作法：getCategoryLabels 先直接 SELECT，失敗才退回 ensureCategoryTable；後台頁面維持原樣呼叫。風險：自動補回預設描述的行為在顯示路徑不再觸發。商品頁查詢同時改平行。
 - 2026-12-02：6b 本機驗證：/products、/en/products、/ 改前改後內容相同；404 行為正常；三個商品頁在第 8636 行 <header> 有差異（與先前診斷同位置），疑為 astro-island 開發屬性，待逐字元確認。未提交、未部署，檔案已還原。
 - 2026-12-02：6b 本機驗證差異查明：僅為開發模式的 data-astro-source-loc 行號屬性（程式多一行造成整體位移 1 行）與 server-render-time；其餘結構、文字、價格、庫存、SKU 完全相同；比對改為排除這兩種開發屬性後重送。
+- 2026-12-02：6b 完成並部署：getCategoryLabels 先單次查詢、失敗才退回 ensureCategoryTable（後台 6 處仍照舊呼叫）；商品頁查詢平行化（product∥分類名稱 → translation∥fallbackEn∥variants∥prices → variantImages）；本機 7 頁改前改後內容相同（排除開發專用屬性）。正式站（8 次）：zh：TTFB 中位 1095ms／pageTotal 中位 371ms；en：TTFB 中位 843ms／pageTotal 中位 371ms。部署前版本清單：~/backups/pages-deployments-before-6b-2026-12-02.txt。
