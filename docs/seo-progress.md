@@ -87,3 +87,7 @@
 - 2026-12-02：4c-1 完成（本機驗證）：migration 0021 建立 product_slug_history 與 trigger（任何方式改 slug 自動記錄）；商品頁舊 slug 301 到新 slug（保留語言與 query）。
 - 4c-2 注意：正式站 0019、0020 未套用，套用 0021 時會一併套用，需先確認內容；Google Sheet 以 slug 比對商品，改名後需處理；cookie 購物車內舊 slug 會失效；SKU 獨立存放不受影響。
 - 新 slug 清單（定案）：云岫→jade-pendant-yun-xiu；玄珀棱光→amber-necklace-xuan-po-leng-guang；凝曜→amber-ring-ning-yao；碧野生花→jade-bracelet-bi-ye-sheng-hua；野渚拾玉→jade-necklace-ye-zhu-shi-yu；墨屿听风→jade-bracelet-mo-yu-ting-feng；20261116-russian-jade→russian-jade；20261116-amber-old-mountain-sandalwood→amber-old-mountain-sandalwood；20261116-fushun-amber-925-silver-ring-setting→fushun-amber-925-silver-ring-setting；fushun-amber01→fushun-amber。
+- 2026-12-02：4c-1 已提交 918f768（本機 8 項轉址測試通過）。
+- 4c-2 檢查：訂單表無 slug 欄位、圖片 key 用商品 id，皆不受改名影響；Google Sheet 拉取以 slug 找列（sheet.ts:91），改名前需處理；正式站電子報兩張表已存在但 0019/0020 未登記。
+- 2026-12-02：正式站 migration 0019、0020、0021 已套用（先檢查欄位與重複 email 通過）；product_slug_history 與 trigger 已建立；商品數 11 不變；備份 ~/backups/cnamber-store-2026-12-02.sql。
+- 下一步：4c-2a 建置並部署（會一併上線步驟 1 至 4c-1 的全部修改）、正式站驗證；4c-2b 處理 Google Sheet 後再改 slug。
