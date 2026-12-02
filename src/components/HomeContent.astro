@@ -594,6 +594,8 @@ const slides = bannerRows.results.map((b) => ({
                     src={c.src}
                     srcset={`${c.small ?? c.src} 480w, ${c.src} 800w`}
                     sizes="(max-width: 767px) 50vw, 700px"
+                    width="800"
+                    height="1000"
                     alt={c.alt}
                     class="w-full h-full object-cover cinematic group-hover:scale-[1.06] transition-transform duration-[1400ms] ease-out"
                     loading="lazy"

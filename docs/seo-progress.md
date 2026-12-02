@@ -137,3 +137,6 @@
 - 2026-12-02：6b 本機驗證：/products、/en/products、/ 改前改後內容相同；404 行為正常；三個商品頁在第 8636 行 <header> 有差異（與先前診斷同位置），疑為 astro-island 開發屬性，待逐字元確認。未提交、未部署，檔案已還原。
 - 2026-12-02：6b 本機驗證差異查明：僅為開發模式的 data-astro-source-loc 行號屬性（程式多一行造成整體位移 1 行）與 server-render-time；其餘結構、文字、價格、庫存、SKU 完全相同；比對改為排除這兩種開發屬性後重送。
 - 2026-12-02：6b 完成並部署：getCategoryLabels 先單次查詢、失敗才退回 ensureCategoryTable（後台 6 處仍照舊呼叫）；商品頁查詢平行化（product∥分類名稱 → translation∥fallbackEn∥variants∥prices → variantImages）；本機 7 頁改前改後內容相同（排除開發專用屬性）。正式站（8 次）：zh：TTFB 中位 1095ms／pageTotal 中位 371ms；en：TTFB 中位 843ms／pageTotal 中位 371ms。部署前版本清單：~/backups/pages-deployments-before-6b-2026-12-02.txt。
+- 2026-12-02：6b 正式站結果：pageTotal 中位 1,697→371ms；TTFB 中位 zh 2,171→1,095ms、en 2,209→843ms；快取命中時 pageTotal 約 365–385ms。16 次中仍有 2 次冷啟動 categoryLabels 約 950ms（未達預期的約 120ms），原因未明：可能是快路徑未被走到（listCategories 拋錯退回完整流程）、冷啟動時 import 四份語言 JSON 的成本、或其他；下一步拆開量測。variantImages 約 250ms（單次往返預期約 120ms），平行查詢互相排隊的可能，暫不處理。TTFB 與 pageTotal 差約 700ms 屬商品頁之外。
+- 2026-12-02：6b 殘餘：冷啟動時 categoryLabels 約 950ms 未解（資料僅 3 筆，非資料量問題；wrangler 外部量測含啟動時間，不能用）。需在 Worker 內部分段計時才能查，暫列待辦，不再猜測修改。6c 開始（盤點）。
+- 2026-12-02：6c 盤點：首頁輪播（absolute 填滿 88vh 容器）、首頁分類卡片（aspect-[4/5]）、商品卡片（aspect-[3/4]/[5/4]/[1/1]）皆有固定版面，補寬高不影響版面位移；先前「圖片缺寬高造成 CLS」的推論正式撤回。真正的缺口：商品頁相簿縮圖 alt 為空（6 張）。6c 範圍：縮圖 alt 改為「品名 第 N 張」；補寬高於首頁分類卡片、商品卡片、相簿縮圖；輪播與商品頁主圖不加（尺寸隨圖片不同，亂填反而不準）。
