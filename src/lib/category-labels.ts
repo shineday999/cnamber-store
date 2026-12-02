@@ -17,8 +17,16 @@ export async function getCategoryLabels(
   if (hit && now - hit.at < TTL_MS) return hit.labels;
   const labels: Record<string, string> = {};
   try {
-    await ensureCategoryTable(db);
-    for (const c of await listCategories(db)) {
+    // 顯示用讀取：表通常已存在，只查一次（省下 ensureCategoryTable 的多次 D1 往返）；
+    // 查詢失敗（例如表尚未建立）才退回建表與補資料的完整流程。
+    let list;
+    try {
+      list = await listCategories(db); // fastRead
+    } catch {
+      await ensureCategoryTable(db);
+      list = await listCategories(db);
+    }
+    for (const c of list) {
       const title = c.titles[locale] || c.titles["zh-Hans"];
       if (title) labels[c.code] = title;
     }

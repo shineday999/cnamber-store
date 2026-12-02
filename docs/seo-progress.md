@@ -130,3 +130,9 @@
 - 2026-12-02：6a 診斷：不帶參數連續兩次請求，商品頁 HTML 就有 1 行不同（第 8636 行 <header>），與 ?__timing=1 無關；計時碼不影響頁面。待查該行差異內容，驗證改為排除該行再比對。
 - 2026-12-02：6a 診斷結果：商品頁每次請求的唯一差異是開發模式的 astro-island 屬性 server-render-time="N"（Astro 開發用除錯屬性），與計時碼無關；驗證改為比對前移除該屬性。重送 6a。
 - 2026-12-02：6a 完成：已部署商品頁選擇性 Server-Timing（?__timing=1，一般請求不輸出）。正式站量測（8 次，中英文交錯）：商品頁zh：TTFB 中位 2171ms／pageTotal 中位 1697ms；商品頁en：TTFB 中位 2209ms／pageTotal 中位 1700ms。部署前版本清單：~/backups/pages-deployments-before-6a-2026-12-02.txt。
+- 2026-12-02：6a 正式站分段量測結論：每條 D1 查詢固定約 120ms（Worker 到 D1 往返；本機 <1ms），商品頁 6 條依序共約 730ms；categoryLabels 快取未命中時約 980ms（8 次中 4 次），命中為 0ms，造成 pageTotal 740ms vs 1,700ms；中英文商品頁差異是量測時撞到快取過期，非英文版本身較慢（先前說法撤回）；TTFB 減 pageTotal 另有約 470–510ms（網路、啟動、middleware）。
+- 6b 方向：(1) 查清 getCategoryLabels 為何冷啟動約 1 秒並改善；(2) 商品頁互不相依的查詢改平行（可省約 400–600ms）；(3) middleware 開銷另行量測。
+- 2026-12-02：6b 診斷：getCategoryLabels 為 Worker 實例內 60 秒快取，未命中時約 980ms（推算約 8 次 D1 往返，待看原始碼確認）；Footer、ProductCard、more、商品頁都使用，影響全站。商品頁查詢依賴：product∥categoryLabels → translation∥fallbackEn∥variants∥prices → variantImages；理論 pageTotal 約 730ms→360ms。
+- 2026-12-02：6b 診斷確認：getCategoryLabels 快取未命中時經 ensureCategoryTable 依序跑約 8 次 D1 往返（CREATE、COUNT、多個 UPDATE 補資料、backfill×3）再 SELECT，故約 980ms；顯示用讀取路徑不需要這些。作法：getCategoryLabels 先直接 SELECT，失敗才退回 ensureCategoryTable；後台頁面維持原樣呼叫。風險：自動補回預設描述的行為在顯示路徑不再觸發。商品頁查詢同時改平行。
+- 2026-12-02：6b 本機驗證：/products、/en/products、/ 改前改後內容相同；404 行為正常；三個商品頁在第 8636 行 <header> 有差異（與先前診斷同位置），疑為 astro-island 開發屬性，待逐字元確認。未提交、未部署，檔案已還原。
+- 2026-12-02：6b 本機驗證差異查明：僅為開發模式的 data-astro-source-loc 行號屬性（程式多一行造成整體位移 1 行）與 server-render-time；其餘結構、文字、價格、庫存、SKU 完全相同；比對改為排除這兩種開發屬性後重送。

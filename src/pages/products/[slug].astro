@@ -61,13 +61,18 @@ interface Price {
   amount: number;
 }
 
-const product = env?.DB
-  ? await env.DB.prepare(
+// __parallel：互不相依的查詢同時送出（product 與分類名稱只需要 slug 與 locale）
+const __productQ = env?.DB
+  ? env.DB.prepare(
       "SELECT id, slug, category, status, faq FROM products WHERE slug = ? AND status = ?",
     )
       .bind(slug, "active")
       .first<Product>()
-  : null;
+  : Promise.resolve(null);
+const __labelsQ = env?.DB
+  ? getCategoryLabels(env.DB, locale)
+  : Promise.resolve({} as Record<string, string>);
+const [product, siteLabels] = await Promise.all([__productQ, __labelsQ]);
 
 __mark("product");
 if (!product) {
@@ -97,7 +102,6 @@ if (!product) {
 }
 
 // 分类名称：内建的用语言档，后台新增的（如茶叶）用「分类图片」页设定的标题
-const siteLabels = env?.DB ? await getCategoryLabels(env.DB, locale) : {};
 const categoryName =
   product.category === "jewelry"
     ? t("nav.amber")
@@ -106,24 +110,40 @@ const categoryName =
       : (siteLabels[product.category] ?? product.category);
 
 __mark("categoryLabels");
-const translation = env?.DB
-  ? await env.DB.prepare(
+const __translationQ = env?.DB
+  ? env.DB.prepare(
       "SELECT name, description, short_description, story, meta_title, meta_description FROM product_translations WHERE product_id = ? AND locale = ?",
     )
       .bind(product.id, locale)
       .first<Translation>()
-  : null;
-
-__mark("translation");
-const fallback = env?.DB
-  ? await env.DB.prepare(
+  : Promise.resolve(null);
+const __fallbackQ = env?.DB
+  ? env.DB.prepare(
       "SELECT name, description, short_description, story, meta_title, meta_description FROM product_translations WHERE product_id = ? AND locale = ?",
     )
       .bind(product.id, "en")
       .first<Translation>()
-  : null;
-
-__mark("fallbackEn");
+  : Promise.resolve(null);
+const __variantsQ = env?.DB
+  ? env.DB.prepare(
+      "SELECT id, sku, attributes, stock, weight_grams FROM product_variants WHERE product_id = ? ORDER BY sku",
+    )
+      .bind(product.id)
+      .all<Variant>()
+  : Promise.resolve({ results: [] as Variant[] });
+const __pricesQ = env?.DB
+  ? env.DB.prepare(
+      "SELECT currency, amount FROM product_prices WHERE variant_id IN (SELECT id FROM product_variants WHERE product_id = ?) AND currency = ?",
+    )
+      .bind(product.id, "CNY")
+      .all<Price>()
+  : Promise.resolve({ results: [] as Price[] });
+const [translation, fallback, variants, prices] = await Promise.all([
+  __translationQ,
+  __fallbackQ,
+  __variantsQ,
+  __pricesQ,
+]);
 const tr = translation ??
   fallback ?? {
     name: product.slug,
@@ -141,24 +161,6 @@ const descParas = (tr.description ?? "")
   .filter(Boolean);
 const showDesc = descParas.length > 0 && descParas.join("") !== tr.name.trim();
 
-const variants = env?.DB
-  ? await env.DB.prepare(
-      "SELECT id, sku, attributes, stock, weight_grams FROM product_variants WHERE product_id = ? ORDER BY sku",
-    )
-      .bind(product.id)
-      .all<Variant>()
-  : { results: [] };
-
-__mark("variants");
-const prices = env?.DB
-  ? await env.DB.prepare(
-      "SELECT currency, amount FROM product_prices WHERE variant_id IN (SELECT id FROM product_variants WHERE product_id = ?) AND currency = ?",
-    )
-      .bind(product.id, "CNY")
-      .all<Price>()
-  : { results: [] };
-
-__mark("prices");
 // Wave 36: parse product.faq JSON for per-locale FAQPage
 let productFaqs: { q: string; a: string }[] = [];
 try {
