@@ -117,3 +117,5 @@
 - 2026-12-02：5b 查核：第一版比對腳本解析失敗（描述含換行，INSERT 跨多行），為解析器問題；改用整檔解析重做。
 - 2026-12-02：5b 查核完成（RESULT=PASS）：備份與現在皆 42 列（上架 10 商品×4 語言＋封存 tea 2 列；先前預期 44 為算錯）；42 列 name/description/short_description/story 與備份完全相同；僅 10 筆中文 meta 變動，其他語言 meta 未動。5b 完成。
 - 2026-12-02：5c 開始：部署 5a 並於正式站驗證 10 個商品頁。
+- 2026-12-02：5c 完成：5a 已部署；正式站 10 個商品頁驗證通過（中文 title/description/og:description/JSON-LD/Offer 價格；英文、馬來文、印尼文的 canonical 與 Offer url 帶語言前綴）。部署前版本清單：~/backups/pages-deployments-before-5c-2026-12-02.txt。步驟 5 全部完成。
+- 待辦：JSON-LD availability 固定為 PreOrder，是否改依庫存待決定；英文/馬來文/印尼文商品頁尚未填 meta_title/meta_description（目前用商品名與短描述，已含品類）；玄珀棱光的外語名稱與描述是手鍊，與品類（項鍊）不一致，需在後台更正。
