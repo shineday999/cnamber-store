@@ -159,3 +159,4 @@
 - 2026-12-03：步驟 8 使用者選 B2（寫關於我的商品的文章）。先做 8a 技術面：文章頁讀 meta 欄位、加 BlogPosting 與 BreadcrumbList、og:type=article、硬編碼英文改用語言檔、列表頁 title 改用 blog.meta_title；BlogPosting author 預設為組織名（使用者未指定）；dateModified 取 max(updated_at, published_at)（資料中 updated_at 2023 早於 published_at 2024-12-24）；無封面圖則不輸出 image。8b 文章內容待讀完商品完整資料後起草，由使用者審稿。
 - 2026-12-03：FAQ key 修正腳本第一次失敗：定位 blog 區塊的方式太粗（zh-Hans.json 內另有縮排相同的 "blog" 區塊，如 admin.nav.blog），未改任何檔案；改用 JSON 解析頂層順序重寫頂層 blog 項目，並以全檔 key 比對確認只動三個 key。
 - 2026-12-03：收到 10 件商品的中文完整描述資料（規格與重量皆為空，故新文章不寫尺寸、重量、價格）。新文章 B2 草稿待 FAQ 修正完成後再寫。
+- 2026-12-03：文章頁 FAQ 標題顯示原始 key 的錯誤已修正並部署：四語言檔把 blog.faq_kicker／faq_heading／no_faq_yet 改為真正巢狀；全檔 key 比對確認只動這三個；本機以暫時文章驗證四語言畫面後已刪除測試資料；正式站 3 篇×4 語言皆不再出現原始 key，文章與商品內容未動。部署前版本清單：~/backups/pages-deployments-before-8fix-2026-12-03.txt。
