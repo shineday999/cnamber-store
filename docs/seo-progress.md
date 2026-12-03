@@ -149,3 +149,13 @@
 - 2026-12-02：7a 已提交（31a84ea、119fe98）並於正式站驗證四語言。使用者確認英文用 "Browse all pieces"。「更多」是手機底部導覽的選單頁（內含看看／我們兩區），改名對 SEO 幾乎無影響，純品牌與體驗選擇。提案：A 改「林间」（Trail／Rimba）；B 導覽標籤維持「更多」，頁面標題改「林间」。待使用者決定。
 - 2026-12-03：步驟 7b 開始：使用者選 B。導覽標籤「更多」維持（nav.more），/more 頁標題與 h1 改用新 key nav.more_title（林间／Trail／Rimba／Rimba）。馬來文與印尼文 "Rimba" 請使用者把關語感。
 - 2026-12-03：7b 完成並部署：新增 nav.more_title；/more 頁 Layout 標題與 h1 改用它；本機 10 頁驗證（非 /more 頁完全相同、/more 頁差異只在標題字樣）；正式站四語言驗證通過。部署前版本清單：~/backups/pages-deployments-before-7b-2026-12-03.txt。步驟 7 完成。
+- 2026-12-03：步驟 7 完成（b145257、6b7892a）；/more 頁手機頂部標題隨頁面 title 一起變為「林间」，符合 B 方案預期。步驟 8 開始（盤點現有部落格）。
+- 2026-12-03：步驟 8 盤點：部落格現有 3 篇（forest-stillness-philosophy、fushun-amber-coal-jet、yunnan-agarwood-slow-craft），slug 皆語意化；/blog 列表 title 為「Blog — 牛马得饰」（中文版也是英文）；文章頁 description 用 excerpt，未讀 meta_title/meta_description；疑似無 Article 結構化資料（待確認）。上一輪文章查詢失敗是因欄位名為 body_markdown 非 body（我的疏失）。
+- 2026-12-03：步驟 8 盤點結果：(技術) 文章頁無 Article/BlogPosting 結構化資料、og:type 為 website、未讀 meta_title/meta_description（12 筆皆空）、列表頁 title 與頁內「Blog／Journal／← Blog／← Back to Blog」為硬編碼英文、封面圖 img 有重複 decoding 屬性。(內容) 中文版文章僅 183–383 字元，其他語言 1,050–1,404 字元；「抚顺琥珀与煤精」鑑別段（鹽水浮起、紫外螢光）、「最古老／近枯竭」與「無優化處理」等聲明的事實正確性需使用者自行核對，我不替使用者改動或背書。
+- 8a 計畫：文章頁讀 meta 欄位、加 BlogPosting、og:type=article、硬編碼英文改用語言檔；8b 內容由使用者選 B1（自行補強中文版，我潤稿）或 B2（提供主題與可靠來源，我起草，使用者審稿）。
+- 2026-12-03：步驟 8 使用者選 B2（寫關於我的商品的文章）。先做 8a 技術面：文章頁讀 meta 欄位、加 BlogPosting 與 BreadcrumbList、og:type=article、硬編碼英文改用語言檔、列表頁 title 改用 blog.meta_title；BlogPosting author 預設為組織名（使用者未指定）；dateModified 取 max(updated_at, published_at)（資料中 updated_at 2023 早於 published_at 2024-12-24）；無封面圖則不輸出 image。8b 文章內容待讀完商品完整資料後起草，由使用者審稿。
+- 2026-12-03：使用者說明：現有商品內的文字與已發佈文章要保留不變；新增文章可以。8a 第一次執行在本機驗證前停止（本機資料庫無已發佈文章，無法做改前改後比對），未改任何檔案。發現：正式站 12 個文章頁原始碼皆含 blog.faq_kicker／blog.faq_heading 字樣，疑似翻譯 key 未對上，待確認是否顯示在畫面上。
+- 2026-12-03：發現顯示錯誤：正式站 12 個文章頁（3 篇×4 語言）的「常見問題」區塊標題顯示原始 key（blog.faq_kicker、blog.faq_heading）。原因：語言檔中這些翻譯以帶點號的名稱存在 blog 區塊內（"blog.faq_kicker"），而 t() 依句點拆層查找，找不到而回傳 key。修法：四個語言檔把三個 key 改為真正的巢狀（faq_kicker、faq_heading、no_faq_yet 放在 blog 內），移除中文檔多餘的 blog.blog 巢狀；不動文章與商品內容、不動資料庫。8a 暫緩，先修這個。
+- 2026-12-03：步驟 8 使用者選 B2（寫關於我的商品的文章）。先做 8a 技術面：文章頁讀 meta 欄位、加 BlogPosting 與 BreadcrumbList、og:type=article、硬編碼英文改用語言檔、列表頁 title 改用 blog.meta_title；BlogPosting author 預設為組織名（使用者未指定）；dateModified 取 max(updated_at, published_at)（資料中 updated_at 2023 早於 published_at 2024-12-24）；無封面圖則不輸出 image。8b 文章內容待讀完商品完整資料後起草，由使用者審稿。
+- 2026-12-03：FAQ key 修正腳本第一次失敗：定位 blog 區塊的方式太粗（zh-Hans.json 內另有縮排相同的 "blog" 區塊，如 admin.nav.blog），未改任何檔案；改用 JSON 解析頂層順序重寫頂層 blog 項目，並以全檔 key 比對確認只動三個 key。
+- 2026-12-03：收到 10 件商品的中文完整描述資料（規格與重量皆為空，故新文章不寫尺寸、重量、價格）。新文章 B2 草稿待 FAQ 修正完成後再寫。

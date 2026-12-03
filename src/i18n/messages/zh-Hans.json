@@ -419,12 +419,9 @@
     "intro": "田野笔记、材料研究、与工作室寄出的慢信。",
     "empty": "尚无日志——第一篇正在酝酿。",
     "read_more": "继续阅读",
-    "blog.faq_kicker": "细问慢答",
-    "blog.faq_heading": "读者常问的",
-    "blog.no_faq_yet": "尚无常见问题。",
-    "blog": {
-      "faq_heading": "读者常问的"
-    }
+    "faq_kicker": "细问慢答",
+    "faq_heading": "读者常问的",
+    "no_faq_yet": "尚无常见问题。"
   },
   "admin": {
     "nav": {
