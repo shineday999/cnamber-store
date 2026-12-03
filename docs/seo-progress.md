@@ -148,3 +148,4 @@
 - 2026-12-02：7a 完成並部署：common.view_more、home.hero_cta_shop、home.featured_view_all 四語言值改為帶「所有作品／all pieces／semua karya」；本機 8 頁改前改後差異只在這三個文案；正式站四語言首頁驗證通過。部署前版本清單：~/backups/pages-deployments-before-7a-2026-12-02.txt。
 - 2026-12-02：7a 已提交（31a84ea、119fe98）並於正式站驗證四語言。使用者確認英文用 "Browse all pieces"。「更多」是手機底部導覽的選單頁（內含看看／我們兩區），改名對 SEO 幾乎無影響，純品牌與體驗選擇。提案：A 改「林间」（Trail／Rimba）；B 導覽標籤維持「更多」，頁面標題改「林间」。待使用者決定。
 - 2026-12-03：步驟 7b 開始：使用者選 B。導覽標籤「更多」維持（nav.more），/more 頁標題與 h1 改用新 key nav.more_title（林间／Trail／Rimba／Rimba）。馬來文與印尼文 "Rimba" 請使用者把關語感。
+- 2026-12-03：7b 完成並部署：新增 nav.more_title；/more 頁 Layout 標題與 h1 改用它；本機 10 頁驗證（非 /more 頁完全相同、/more 頁差異只在標題字樣）；正式站四語言驗證通過。部署前版本清單：~/backups/pages-deployments-before-7b-2026-12-03.txt。步驟 7 完成。
