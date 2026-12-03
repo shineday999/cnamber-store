@@ -146,3 +146,5 @@
 - 2026-12-02：步驟 7 盤點：站上多數錨文字已具描述性（導覽、商品卡含品名與價格）；真正籠統的只有 common.view_more（再看看）、home.hero_cta_shop（慢慢看）、home.featured_view_all（再看看）、nav.more（更多）；home.cat_explore（走进去）所在卡片錨文字含分類名稱，可接受。計畫只改語言檔的值（不動 key），先確認四語言現值與各使用處的語境。nav.more 因影響導覽列寬度，暫不動，待使用者決定。
 - 2026-12-02：步驟 7 確認語境：common.view_more、home.hero_cta_shop、home.featured_view_all 皆連到 /products；7a 只改這三個 key 的四語言值（加「所有作品」/ all pieces / semua karya）；home.cat_explore 與 nav.more 維持原樣（nav.more 待使用者決定）。英文暫用 "Browse all pieces"（原 "Look again"），馬來/印尼文用 "karya"，請使用者把關語感。
 - 2026-12-02：7a 完成並部署：common.view_more、home.hero_cta_shop、home.featured_view_all 四語言值改為帶「所有作品／all pieces／semua karya」；本機 8 頁改前改後差異只在這三個文案；正式站四語言首頁驗證通過。部署前版本清單：~/backups/pages-deployments-before-7a-2026-12-02.txt。
+- 2026-12-02：7a 已提交（31a84ea、119fe98）並於正式站驗證四語言。使用者確認英文用 "Browse all pieces"。「更多」是手機底部導覽的選單頁（內含看看／我們兩區），改名對 SEO 幾乎無影響，純品牌與體驗選擇。提案：A 改「林间」（Trail／Rimba）；B 導覽標籤維持「更多」，頁面標題改「林间」。待使用者決定。
+- 2026-12-03：步驟 7b 開始：使用者選 B。導覽標籤「更多」維持（nav.more），/more 頁標題與 h1 改用新 key nav.more_title（林间／Trail／Rimba／Rimba）。馬來文與印尼文 "Rimba" 請使用者把關語感。

@@ -65,7 +65,7 @@ const groups: { title: string; items: Item[] }[] = [
 ];
 ---
 
-<Layout title={t("nav.more")}>
+<Layout title={t("nav.more_title")}>
   <div class="more">
     {
       newsletterNotice && (
@@ -75,7 +75,7 @@ const groups: { title: string; items: Item[] }[] = [
         </p>
       )
     }
-    <h1>{t("nav.more")}</h1>
+    <h1>{t("nav.more_title")}</h1>
     {
       groups.map((g) => (
         <section class="grp">
