@@ -174,3 +174,4 @@
 - 2026-12-04：草稿改為項鍊：移除 fushun-amber-bracelet.md，新增 docs/blog-drafts/fushun-amber-necklace.md（只有中文版）。決定：保留五千万年說法、不用「疗愈」；英文與馬來／印尼文版待中文定稿後再做。
 - 2026-12-04：使用者授權：玄珀棱光中文長描述「腕间这串棱角珠」改為「颈间这串棱角珠」（僅此一處；條件式更新，改後全表比對）。
 - 2026-12-04：玄珀棱光中文長描述「腕间这串棱角珠」已改為「颈间这串棱角珠」（42 列全表比對僅此一處差異；商品頁已顯示新句）。備份：~/backups/cnamber-store-before-necklace-wording-2026-12-04.sql；還原：~/backups/necklace-wording-rollback-2026-12-04.sql。
+- 2026-12-04：更正：上一筆「新增 docs/blog-drafts/fushun-amber-necklace.md」當時並未成功（git rm 刪除最後一個檔案後目錄消失，cp 失敗），該次提交只刪除了舊的手鏈草稿。此筆補上新草稿。舊手鏈草稿仍在 git 歷史（commit 945669a）。
