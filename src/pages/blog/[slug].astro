@@ -1,5 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import BreadcrumbSchema from "@components/BreadcrumbSchema.astro";
+import { SITE_ORIGIN } from "../../lib/site";
 import { env } from "cloudflare:workers";
 import FaqSchema from "@components/FaqSchema.astro";
 import { createT } from "../../i18n/t";
@@ -13,7 +15,7 @@ const slug = Astro.params.slug ?? "";
 
 const post = env?.DB
   ? await env.DB.prepare(
-      `SELECT p.*, pt.locale, pt.title, pt.excerpt, pt.body_markdown
+      `SELECT p.*, pt.locale, pt.title, pt.excerpt, pt.body_markdown, pt.meta_title, pt.meta_description
          FROM posts p
          LEFT JOIN post_translations pt ON pt.post_id = p.id AND pt.locale = ?
          WHERE p.slug = ? AND p.status = 'published'`,
@@ -30,6 +32,9 @@ const post = env?.DB
         excerpt: string | null;
         body_markdown: string | null;
         faq: string | null;
+        updated_at: number | null;
+        meta_title: string | null;
+        meta_description: string | null;
       }>()
   : null;
 
@@ -69,6 +74,44 @@ function renderMarkdown(md: string): string {
 const title = post.title ?? post.slug;
 void locale;
 
+// 步驟 8a：meta 欄位與 BlogPosting 結構化資料
+const __siteName = String(
+  Astro.locals.siteSettings?.siteName?.[locale] ?? t("common.site_name"),
+);
+const postPath = localizedPath(locale, `/blog/${post.slug}`);
+const postUrl = `${SITE_ORIGIN}${postPath}`;
+const metaTitle = (post.meta_title ?? "").trim();
+const metaDescription =
+  (post.meta_description ?? "").trim() || post.excerpt || "";
+const __iso = (s: number | null | undefined) =>
+  s ? new Date(s * 1000).toISOString() : undefined;
+// 資料中 updated_at 可能早於 published_at；dateModified 不得早於 datePublished
+const __modified = Math.max(post.updated_at ?? 0, post.published_at ?? 0);
+const blogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description: metaDescription || undefined,
+  datePublished: __iso(post.published_at),
+  dateModified: __iso(__modified || undefined),
+  inLanguage: locale,
+  url: postUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+  articleSection: post.category ?? undefined,
+  image: post.cover_image_url
+    ? post.cover_image_url.startsWith("http")
+      ? post.cover_image_url
+      : `${SITE_ORIGIN}${post.cover_image_url}`
+    : undefined,
+  author: { "@type": "Organization", name: __siteName },
+  publisher: { "@type": "Organization", name: __siteName },
+};
+const blogBreadcrumbs = [
+  { name: t("nav.home"), url: "/" },
+  { name: t("blog.title"), url: "/blog" },
+  { name: title, url: `/blog/${post.slug}` },
+];
+
 // Wave 37.1: parse per-locale FAQ from posts.faq JSON column
 const postFaqs: { q: string; a: string }[] = (() => {
   if (!post.faq) return [];
@@ -93,21 +136,20 @@ const postFaqs: { q: string; a: string }[] = (() => {
 ---
 
 <Layout
-  title={`${title} — ${t("common.site_name")}`}
-  description={post.excerpt ?? ""}
+  title={`${metaTitle || title} — ${t("common.site_name")}`}
+  description={metaDescription}
+  ogType="article"
 >
-  {
-    postFaqs.length > 0 && (
-      <Fragment slot="head">
-        <FaqSchema items={postFaqs} />
-      </Fragment>
-    )
-  }
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(blogJsonLd)} />
+    <BreadcrumbSchema items={blogBreadcrumbs} />
+    {postFaqs.length > 0 && <FaqSchema items={postFaqs} />}
+  </Fragment>
   <article class="max-w-3xl mx-auto px-6 py-section">
     <a
       href={localizedPath(locale, "/blog")}
       class="text-sm text-text-secondary hover:text-text-primary inline-block mb-6"
-      >← Blog</a
+      >← {t("blog.title")}</a
     >
 
     {
@@ -134,7 +176,6 @@ const postFaqs: { q: string; a: string }[] = (() => {
       post.cover_image_url && (
         <img
           loading="lazy"
-          decoding="async"
           decoding="async"
           src={post.cover_image_url}
           alt={title}
@@ -188,7 +229,8 @@ const postFaqs: { q: string; a: string }[] = (() => {
     <div class="mt-12 pt-6 border-t border-text-muted/20 text-sm">
       <a
         href={localizedPath(locale, "/blog")}
-        class="text-text-secondary hover:text-text-primary">← Back to Blog</a
+        class="text-text-secondary hover:text-text-primary"
+        >← {t("blog.title")}</a
       >
     </div>
   </article>

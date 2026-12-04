@@ -358,6 +358,7 @@
     "newsletter_success": "Thanks for subscribing! We write at our slowest pace."
   },
   "blog": {
+    "meta_title": "Journal | Amber, Agarwood & Handcraft Notes",
     "title": "Journal",
     "intro": "Field notes, material studies, and slow letters from the studio.",
     "empty": "No journal entries yet — the first one is brewing.",
