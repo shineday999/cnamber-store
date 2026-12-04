@@ -170,3 +170,4 @@
 - 2026-12-04：8a 重啟（文章頁技術面）：驗證改用本機暫時文章 zz-8a-test（測完刪除），比對改為正規化後逐字比對；返回連結兩處都改用 blog.title；作者為組織名。草稿五項確認尚未回覆，不影響 8a。
 - 2026-12-04：8a 本機驗證卡在列表頁比對：手機版頂部標題（.m-title）會隨頁面 title 變動（與 /more 頁同樣現象），屬預期但比對規則未涵蓋；其餘頁面、暫時文章四語言、BlogPosting、meta 覆蓋、封面圖皆通過。僅修正比對規則後重跑，程式與文案不變。
 - 2026-12-04：8a 本機驗證全數通過，提交時被 commitlint 擋下（主旨以 BlogPosting 開頭被判為 PascalCase）；失敗流程把工作區還原成舊版，但通過驗證的修改仍在暫存區。改用暫存區內容還原工作區，重新檢查後以合規主旨提交並部署。
+- 2026-12-04：8a 完成並部署：文章頁讀 meta_title/meta_description、BlogPosting 與 BreadcrumbList（FAQPage 保留）、og:type=article、返回連結改用 blog.title、列表頁 title 改用 blog.meta_title；本機以暫時文章驗證（含 meta 覆蓋與封面圖）通過；正式站 3 篇×4 語言通過。部署前版本清單：~/backups/pages-deployments-before-8a-2026-12-04.txt。
