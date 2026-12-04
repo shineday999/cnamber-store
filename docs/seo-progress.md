@@ -165,3 +165,5 @@
 - 2026-12-03：已將俄罗斯碧玉中文短描述由「凝成腕间一抹温润」改為「凝成颈间一抹温润」（僅此一欄位一列；全表 42 列改前改後比對，僅此一處差異；商品頁已顯示新句）。備份：~/backups/cnamber-store-before-jade-wording-2026-12-03.sql；還原：~/backups/jade-wording-rollback-2026-12-03.sql。玄珀棱光的「腕间」未動（未授權）。
 - 2026-12-03：俄罗斯碧玉中文短描述已改為「凝成颈间一抹温润」（DIFF=PASS，42 列僅此一處差異）；還原檔 ~/backups/jade-wording-rollback-2026-12-03.sql。
 - 2026-12-03：步驟 8b 第一篇新文章草稿（抚顺琥珀手链，中英文）放在 docs/blog-drafts/fushun-amber-bracelet.md，尚未寫入資料庫；待使用者確認五項（五千万年說法、不用「疗愈」、手鏈形式、英文品牌語翻譯、馬來／印尼文版何時做）。8a（BlogPosting 與 meta 欄位）仍未做，草稿的 meta 欄位要等 8a 部署才生效。
+- 2026-12-03：俄罗斯碧玉中文短描述已改為「凝成颈间一抹温润」（DIFF=PASS，42 列僅此一處差異）；還原檔 ~/backups/jade-wording-rollback-2026-12-03.sql。
+- 2026-12-03：步驟 8b 第一篇新文章草稿（抚顺琥珀手链，中英文）放在 docs/blog-drafts/fushun-amber-bracelet.md，尚未寫入資料庫；待使用者確認五項（五千万年說法、不用「疗愈」、手鏈形式、英文品牌語翻譯、馬來／印尼文版何時做）。8a（BlogPosting 與 meta 欄位）仍未做，草稿的 meta 欄位要等 8a 部署才生效。
