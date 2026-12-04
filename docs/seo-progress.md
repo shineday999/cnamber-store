@@ -172,3 +172,5 @@
 - 2026-12-04：8a 本機驗證全數通過，提交時被 commitlint 擋下（主旨以 BlogPosting 開頭被判為 PascalCase）；失敗流程把工作區還原成舊版，但通過驗證的修改仍在暫存區。改用暫存區內容還原工作區，重新檢查後以合規主旨提交並部署。
 - 2026-12-04：8a 完成並部署：文章頁讀 meta_title/meta_description、BlogPosting 與 BreadcrumbList（FAQPage 保留）、og:type=article、返回連結改用 blog.title、列表頁 title 改用 blog.meta_title；本機以暫時文章驗證（含 meta 覆蓋與封面圖）通過；正式站 3 篇×4 語言通過。部署前版本清單：~/backups/pages-deployments-before-8a-2026-12-04.txt。
 - 2026-12-04：草稿改為項鍊：移除 fushun-amber-bracelet.md，新增 docs/blog-drafts/fushun-amber-necklace.md（只有中文版）。決定：保留五千万年說法、不用「疗愈」；英文與馬來／印尼文版待中文定稿後再做。
+- 2026-12-04：使用者授權：玄珀棱光中文長描述「腕间这串棱角珠」改為「颈间这串棱角珠」（僅此一處；條件式更新，改後全表比對）。
+- 2026-12-04：玄珀棱光中文長描述「腕间这串棱角珠」已改為「颈间这串棱角珠」（42 列全表比對僅此一處差異；商品頁已顯示新句）。備份：~/backups/cnamber-store-before-necklace-wording-2026-12-04.sql；還原：~/backups/necklace-wording-rollback-2026-12-04.sql。
