@@ -252,7 +252,8 @@
       }
     },
     "next": "Berikutnya",
-    "meta_description": "Temukan keping Anda: lima pertanyaan kecil tentang kategori, anggaran dan cara pemakaian, menyaring pilihan amber handmade dan dupa."
+    "meta_description": "Temukan keping Anda: lima pertanyaan kecil tentang kategori, anggaran dan cara pemakaian, menyaring pilihan amber handmade dan dupa.",
+    "meta_title": "Kuis — Pilih satu untuk Anda"
   },
   "checkout": {
     "success_title": "Terima kasih atas pemesanan Anda",
@@ -330,7 +331,9 @@
     "faq_q4_q": "Berapa lama sampai dibalas?",
     "faq_a4_a": "Satu hingga dua hari kerja. Balasan mungkin tertunda pada akhir pekan dan hari libur.",
     "by_appointment": "Dengan janji temu",
-    "studio_location": "Asia Tenggara"
+    "studio_location": "Asia Tenggara",
+    "meta_title": "Kontak — Kirim Surat ke Studio",
+    "meta_description": "Pesanan, asal amber dan pertanyaan perawatan — kirim surat kepada kami; balasan biasanya dalam dua hari kerja."
   },
   "footer": {
     "tagline": "Kerajinan hutan · surat untuk yang memakai",
@@ -835,7 +838,8 @@
     "faq_q3_q": "Bagaimana Anda melihat kerajinan?",
     "faq_a3_a": "Kerajinan adalah praktik — mengasah, memanas, menunggu. Setelah satu dekade, hanya satu pelajaran tersisa: biarkan ruang putih.",
     "faq_q4_q": "Bagaimana kita bisa bicara?",
-    "faq_a4_a": "Melalui halaman kontak kami. Kami akan membalas dalam satu hingga dua hari kerja."
+    "faq_a4_a": "Melalui halaman kontak kami. Kami akan membalas dalam satu hingga dua hari kerja.",
+    "meta_title": "Tentang Studio — Bengkel Selatan Hutan"
   },
   "product": {
     "zoom_hint": "Ketuk gambar untuk memperbesar",

@@ -252,7 +252,8 @@
       }
     },
     "next": "Seterusnya",
-    "meta_description": "Cari keping anda: lima soalan kecil tentang kategori, bajet dan cara pemakaian, mempersekitkan pilihan ambar buatan tangan dan kemenyan."
+    "meta_description": "Cari keping anda: lima soalan kecil tentang kategori, bajet dan cara pemakaian, mempersekitkan pilihan ambar buatan tangan dan kemenyan.",
+    "meta_title": "Kuiz — Pilih satu untuk anda"
   },
   "checkout": {
     "success_title": "Terima kasih atas tempahan anda",
@@ -330,7 +331,9 @@
     "faq_q4_q": "Berapa lama untuk balasan?",
     "faq_a4_a": "Satu hingga dua hari bekerja. Balasan mungkin lewat pada hujung minggu dan cuti umum.",
     "by_appointment": "Atas janjitemu",
-    "studio_location": "Asia Tenggara"
+    "studio_location": "Asia Tenggara",
+    "meta_title": "Hubungi — Tulis Surat untuk Studio",
+    "meta_description": "Pesanan, asal ambar dan soalan penjagaan — tulis surat kepada kami; balasan biasanya dalam dua hari bekerja."
   },
   "footer": {
     "tagline": "Kraftangan hutan · surat untuk yang memakai",
@@ -835,7 +838,8 @@
     "faq_q3_q": "Bagaimana anda melihat kraftangan?",
     "faq_a3_a": "Kraftangan adalah amalan — mengasah, memanas, menunggu. Selepas sedekad, hanya satu pengajaran tinggal: biar ruang putih.",
     "faq_q4_q": "Bagaimana kita boleh berbual?",
-    "faq_a4_a": "Melalui halaman hubungi kami. Kami akan membalas dalam satu hingga dua hari bekerja."
+    "faq_a4_a": "Melalui halaman hubungi kami. Kami akan membalas dalam satu hingga dua hari bekerja.",
+    "meta_title": "Tentang Kami — Bengkel Selatan Hutan"
   },
   "product": {
     "zoom_hint": "Ketik imej untuk zum",
