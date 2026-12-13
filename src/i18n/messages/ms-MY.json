@@ -58,7 +58,8 @@
     "craft": "Kraftangan",
     "materials": "Bahan",
     "more": "Lagi",
-    "more_title": "Rimba"
+    "more_title": "Rimba",
+    "more_description": "Laman lain: asal bahan, falsafah studio, jurnal, dan kuiz pilih-untuk-anda dalam satu halaman."
   },
   "home": {
     "meta_title": "Perhiasan Ambar Buatan Tangan, Kemenyan & Teh",
@@ -250,7 +251,8 @@
         "any": "Tiada keutamaan"
       }
     },
-    "next": "Seterusnya"
+    "next": "Seterusnya",
+    "meta_description": "Cari keping anda: lima soalan kecil tentang kategori, bajet dan cara pemakaian, mempersekitkan pilihan ambar buatan tangan dan kemenyan."
   },
   "checkout": {
     "success_title": "Terima kasih atas tempahan anda",
@@ -283,7 +285,8 @@
     "p2": "Hutan bukan latar belakang. Ia ialah pelakon utama. Pakai sebiji ambar, nyalakan sebatang kemenyan — hutan hidup.",
     "p3": "Kami tidak mengejar kemewahan. Kami mengejar kejernihan, nafas, dan keheningan Timur. Kraftangan, kelambatan, dan rasa hormat kepada alam — itulah kemewahan yang paling benar.",
     "p4": "Memakai salah satu karya kami ialah mengingati: hutan itu sabar. Kita juga patut begitu.",
-    "pull_quote": "Pakai sebiji ambar, nyalakan sebatang kemenyan — hutan hidup."
+    "pull_quote": "Pakai sebiji ambar, nyalakan sebatang kemenyan — hutan hidup.",
+    "meta_description": "Bagaimana studio ini bermula: ambar dibawa pulang dari Fushun, gaharu dari Yunnan, anyaman dari Semenanjung Melayu — dijahit ke dalam setiap karya."
   },
   "vision": {
     "kicker": "Visi",
@@ -293,7 +296,8 @@
     "p2": "Kami bukan membina jenama fesyen. Kami memupuk hubungan antara Timur dan liar — antara kesabaran pokok dan kesabaran pemakai.",
     "p3": "Lima tahun dari sekarang, kami希望 seratus ribu orang akan memakai hasil kami. Mereka akan perlahan apabila memasang gesper ambar. Mereka akan berhenti apabila menyalakan sebatang kemenyan.",
     "p4": "Apabila anda memakai sebiji ambar, menyalakan sebatang kemenyan — hutan hidup.",
-    "cta": "Baca kisah kami"
+    "cta": "Baca kisah kami",
+    "meta_description": "Hutan yang ikut bersama anda: tiada dua keping yang serupa, setiap satunya membawa memori asal — resin daripada pokok berusia sejuta tahun."
   },
   "contact": {
     "kicker": "Tulis surat",
@@ -365,7 +369,8 @@
     "read_more": "Baca lagi",
     "faq_kicker": "Soalan Lazim",
     "faq_heading": "Apa yang pembaca tanya",
-    "no_faq_yet": "Tiada soalan lazim lagi."
+    "no_faq_yet": "Tiada soalan lazim lagi.",
+    "meta_description": "Jurnal: nota lapangan ambar, kajian kemenyan dan gaharu, serta surat tenang yang dihantar dari studio."
   },
   "amber": {
     "meta_title": "Perhiasan Ambar (Amber) Buatan Tangan",
@@ -385,7 +390,8 @@
     "p1": "Kemenyan berasal dari ritual purba di China dan India. Penyanian boshan dinasti Han, upacara kemenyan dinasti Tang, sarjana Song membakar kemenyan semasa membaca — satu helai asap telah menjelajah seribu tahun dan masih sebahagian daripada kehidupan harian kita.",
     "p2": "Gaharu ialah resin yang dirembeskan oleh pokok yang luka, ditransformasikan oleh masa. Ia digelar 'berlian tumbuh-tumbuhan.' Yunnan, Hainan, Vietnam, Malaysia, Laos — setiap kawasan menghasilkan wangian yang berbeza: sejuk, lembut, manis, atau pahit. Kami memilih mengikut dua piawaian: kejernihan, dan kedalaman.",
     "p3": "Batang, balsem, minyak pati, pembakar — bentuknya berbeza; intinya sama: biar udara mengingati keheningan hutan.",
-    "cta": "Lihat semua kemenyan"
+    "cta": "Lihat semua kemenyan",
+    "meta_description": "Kemenyan Timur diterangkan: gaharu, cendana dan kayu nanmu — dari perapian bosan Dinasti Han hingga sesi pembakaran orang Song, boleh ditelusuri."
   },
   "craft": {
     "kicker": "Kraftangan",
@@ -394,7 +400,8 @@
     "p2": "Pemotongan mengutamakan pemeliharaan kejernihan maksimum. Kami tidak mengejar paling banyak potongan dari satu batu — setiap potongan mesti menghormati berat masa. Pengisaran melalui peringkat kasar, halus, dan penggilap, sentiasa memeriksa butiran di bawah kanta untuk mengelakkan membuang apa yang sepatutnya kekal.",
     "p3": "Lubang digerudi pada kelajuan manual untuk mengelakkan keretakan terma. Simpul antara manik menggunakan ikatan simpulan Cina tradisional — tegangan sekata, jarang longgar.",
     "p4": "Pengadunan kemenyan mengikut resipi klasik: gaharu dan cendana sebagai asas, dengan cengkih, borneol, dan likuoris sebagai pengubah. Nisbah salah, dan wangian kehilangan dalamnya.",
-    "p5": "Kami percaya: kelambatan ialah rasa hormat kepada alam."
+    "p5": "Kami percaya: kelambatan ialah rasa hormat kepada alam.",
+    "meta_description": "Proses penghasilan: ambar diperiksa di bawah cahaya langsung, retakan dibuang, kayu dibentuk mengikut uratnya dengan kerja tangan yang perlahan."
   },
   "materials": {
     "kicker": "Bahan",
@@ -411,7 +418,8 @@
     "amber_sicily_title": "Ambar Sicily",
     "amber_sicily_desc": "Kaya dengan serpihan tumbuh-tumbuhan, warna merah gelap, watak Itali Mediterranean.",
     "agarwood_title": "Gaharu asli",
-    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — wangian setiap kawasan berbeza. Dipilih mengikut kejernihan dan kedalaman."
+    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — wangian setiap kawasan berbeza. Dipilih mengikut kejernihan dan kedalaman.",
+    "meta_description": "Dari mana bahan datang: ambar Baltik, Burma, Fushun, Dominica dan Sicili, plus gaharu dan cendana — enam asal, setiap satunya berbeza."
   },
   "admin": {
     "nav": {
@@ -851,6 +859,7 @@
     "sort_label": "Susun",
     "sort_new": "Terbaru",
     "sort_price_asc": "Harga: rendah ke tinggi",
-    "sort_price_desc": "Harga: tinggi ke rendah"
+    "sort_price_desc": "Harga: tinggi ke rendah",
+    "meta_description": "Semua karya: perhiasan ambar buatan tangan dan kemenyan Timur, dibuat mengikut pesanan, setiap keping dengan nota asal dan usianya."
   }
 }

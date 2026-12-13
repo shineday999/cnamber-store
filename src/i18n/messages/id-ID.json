@@ -58,7 +58,8 @@
     "craft": "Kerajinan",
     "materials": "Bahan",
     "more": "Lainnya",
-    "more_title": "Rimba"
+    "more_title": "Rimba",
+    "more_description": "Halaman lain: asal bahan, filosofi studio, jurnal, dan kuis pilih-untuk-Anda dalam satu halaman."
   },
   "home": {
     "meta_title": "Perhiasan Amber Handmade, Dupa & Teh",
@@ -250,7 +251,8 @@
         "any": "Tiada pilihan"
       }
     },
-    "next": "Berikutnya"
+    "next": "Berikutnya",
+    "meta_description": "Temukan keping Anda: lima pertanyaan kecil tentang kategori, anggaran dan cara pemakaian, menyaring pilihan amber handmade dan dupa."
   },
   "checkout": {
     "success_title": "Terima kasih atas pemesanan Anda",
@@ -283,7 +285,8 @@
     "p2": "Hutan bukan latar. Ia adalah tokoh utama. Kenakan sebutir amber, nyalakan sebatang dupa — hutan hidup.",
     "p3": "Kami tidak mengejar kemewahan. Kami mengejar kejernihan, napas, dan kesunyian Timur. Kerajinan, kelambatan, dan rasa hormat kepada alam — itulah kemewahan yang paling benar.",
     "p4": "Mengenakan salah satu karya kami adalah mengingatkan: hutan itu sabar. Kita juga seharusnya begitu.",
-    "pull_quote": "Kenakan sebutir amber, nyalakan sebatang dupa — hutan hidup."
+    "pull_quote": "Kenakan sebutir amber, nyalakan sebatang dupa — hutan hidup.",
+    "meta_description": "Bagaimana studio ini bermula: amber dibawa pulang dari Fushun, gaharu dari Yunnan, anyaman dari Semenanjung Melayu — dijahit ke dalam setiap karya."
   },
   "vision": {
     "kicker": "Visi",
@@ -293,7 +296,8 @@
     "p2": "Kami bukan membangun merek fesyen. Kami memupuk hubungan antara Timur dan alam liar — antara kesabaran pohon dan kesabaran pemakai.",
     "p3": "Lima tahun dari sekarang, kami berharap seratus ribu orang mengenakan karya kami. Mereka akan melambat saat mengaitkan gesper amber. Mereka akan berhenti saat menyalakan sebatang dupa.",
     "p4": "Ketika Anda mengenakan sebutir amber, menyalakan sebatang dupa — hutan hidup.",
-    "cta": "Baca cerita kami"
+    "cta": "Baca cerita kami",
+    "meta_description": "Hutan yang ikut bersama Anda: tiada dua keping serupa, masing-masing membawa memori asal — resin dari pohon berusia sejuta tahun."
   },
   "contact": {
     "kicker": "Tulis surat",
@@ -365,7 +369,8 @@
     "read_more": "Baca lagi",
     "faq_kicker": "Pertanyaan Umum",
     "faq_heading": "Apa yang pembaca tanyakan",
-    "no_faq_yet": "Belum ada pertanyaan umum."
+    "no_faq_yet": "Belum ada pertanyaan umum.",
+    "meta_description": "Jurnal: catatan lapangan amber, studi kemenyan dan gaharu, serta surat tenang yang dikirim dari studio."
   },
   "amber": {
     "meta_title": "Perhiasan Amber Handmade & Amber Fushun",
@@ -385,7 +390,8 @@
     "p1": "Dupa berasal dari ritual kuno di China dan India. Penyanian boshan dinasti Han, upacara dupa dinasti Tang, sarjana Song membakar dupa saat membaca — sehelai asap telah menjelajah seribu tahun dan masih bagian dari kehidupan harian kita.",
     "p2": "Gaharu adalah resin yang dirembeskan oleh pohon yang terluka, ditransformasikan oleh waktu. Ia disebut 'berlian tumbuh-tumbuhan.' Yunnan, Hainan, Vietnam, Malaysia, Laos — setiap kawasan menghasilkan aroma yang berbeda: sejuk, lembut, manis, atau pahit. Kami memilih dengan dua standar: kejernihan, dan kedalaman.",
     "p3": "Batang, balsem, minyak esensial, pembakar — bentuknya berbeda; intinya sama: biar udara mengingat kesunyian hutan.",
-    "cta": "Lihat semua dupa"
+    "cta": "Lihat semua dupa",
+    "meta_description": "Dupa Timur dijelaskan: gaharu, cendana dan kayu nanmu — dari perapian bosan Dinasti Han hingga sesi pembakaran orang Song, dapat ditelusuri."
   },
   "craft": {
     "kicker": "Kerajinan",
@@ -394,7 +400,8 @@
     "p2": "Pemotongan mengutamakan pemeliharaan kejernihan maksimum. Kami tidak mengejar paling banyak potongan dari satu batu — setiap potongan harus menghormati berat waktu. Penggerindaan melalui tahap kasar, halus, dan pemolesan, berulang kali memeriksa butiran di bawah lensa untuk menghindari menghilangkan apa yang seharusnya tersisa.",
     "p3": "Lubang dibor pada kecepatan manual untuk menghindari retakan termal. Simpul antara manik menggunakan ikatan simpul Cina tradisional — tegangan merata, jarang longgar.",
     "p4": "Pencampuran dupa mengikuti resep klasik: kenai dan cendana sebagai dasar, dengan cengkeh, borneol, dan licorice sebagai pengubah. Rasio salah, dan aroma kehilangan kedalamannya.",
-    "p5": "Kami percaya: kelambatan adalah rasa hormat kepada alam."
+    "p5": "Kami percaya: kelambatan adalah rasa hormat kepada alam.",
+    "meta_description": "Proses pembuatan: amber diperiksa di bawah cahaya langsung, retakan dibuang, kayu dibentuk mengikuti seratnya dengan kerja tangan yang perlahan."
   },
   "materials": {
     "kicker": "Bahan",
@@ -411,7 +418,8 @@
     "amber_sicily_title": "Amber Sisilia",
     "amber_sicily_desc": "Kaya akan serpihan tumbuhan, warna merah gelap, karakter Italia Mediterania.",
     "agarwood_title": "Gaharu alami",
-    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — aroma setiap kawasan berbeda. Dipilih berdasarkan kejernihan dan kedalaman."
+    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — aroma setiap kawasan berbeda. Dipilih berdasarkan kejernihan dan kedalaman.",
+    "meta_description": "Dari mana bahan datang: amber Baltik, Burma, Fushun, Dominika dan Sisilia, plus gaharu dan cendana — enam asal, masing-masing berbeda."
   },
   "admin": {
     "nav": {
@@ -851,6 +859,7 @@
     "sort_label": "Urutkan",
     "sort_new": "Terbaru",
     "sort_price_asc": "Harga: rendah ke tinggi",
-    "sort_price_desc": "Harga: tinggi ke rendah"
+    "sort_price_desc": "Harga: tinggi ke rendah",
+    "meta_description": "Semua karya: perhiasan amber handmade dan dupa Timur, dibuat sesuai pesanan, setiap keping dengan catatan asal dan umurnya."
   }
 }

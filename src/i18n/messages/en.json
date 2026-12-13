@@ -58,7 +58,8 @@
     "craft": "Craft",
     "materials": "Materials",
     "more": "More",
-    "more_title": "Trail"
+    "more_title": "Trail",
+    "more_description": "More pages: material origins, the workshop's philosophy, the journal, and the pick-for-you quiz in one place."
   },
   "home": {
     "meta_title": "Handmade Amber Jewelry, Incense & Tea",
@@ -250,7 +251,8 @@
         "any": "No preference"
       }
     },
-    "next": "Next"
+    "next": "Next",
+    "meta_description": "Find your piece: five small questions on category, budget and how you wear it, narrowing handmade amber jewelry and incense down to one."
   },
   "checkout": {
     "success_title": "Thank you for your reservation",
@@ -283,7 +285,8 @@
     "p2": "The forest is not the backdrop. It is the protagonist. Wear one amber, light one incense — the forest lives.",
     "p3": "We do not chase luxury. We chase translucence, breath, and the stillness of the East. Handcraft, slowness, and respect for nature are the truest form of luxury.",
     "p4": "To wear one of our pieces is to remember: the forest is patient. We should be too.",
-    "pull_quote": "Wear one amber, light one incense — the forest lives."
+    "pull_quote": "Wear one amber, light one incense — the forest lives.",
+    "meta_description": "How the workshop began: amber carried back from Fushun, agarwood from Yunnan, woven crafts from the Malay peninsula — stitched into every handmade piece."
   },
   "vision": {
     "kicker": "Vision",
@@ -293,7 +296,8 @@
     "p2": "We are not building a fashion brand. We are cultivating a relationship between the East and the wild — between the patience of a tree and the patience of a wearer.",
     "p3": "Five years from now, we hope a hundred thousand people will wear our work. That they will slow down when they fasten an amber clasp. That they will pause when they light an incense stick.",
     "p4": "When you wear one amber, light one incense — the forest lives.",
-    "cta": "Read the story"
+    "cta": "Read the story",
+    "meta_description": "A forest that travels with you: no two pieces alike, each carrying the memory of its origin — resin from trees a million years old."
   },
   "contact": {
     "kicker": "Write a letter",
@@ -365,7 +369,8 @@
     "read_more": "Read on",
     "faq_kicker": "Common Questions",
     "faq_heading": "What readers ask",
-    "no_faq_yet": "No common questions yet."
+    "no_faq_yet": "No common questions yet.",
+    "meta_description": "The journal: amber field notes, agarwood and incense studies, and slow letters sent from the workshop."
   },
   "amber": {
     "meta_title": "Handmade Amber Jewelry & Fushun Amber",
@@ -385,7 +390,8 @@
     "p1": "Incense traces back to ancient ritual in China and India. Han dynasty boshan censers, Tang dynasty incense ceremonies, Song scholars burning incense while reading — a thread of smoke has traveled through a thousand years and is still part of our daily life.",
     "p2": "Agarwood is the resin secreted by wounded trees, transformed by time. It is called 'the diamond of plants.' Yunnan, Hainan, Vietnam, Malaysia, Laos — each region produces a different fragrance: cool, mellow, sweet, or bitter. We select by two standards: translucence, and depth of layer.",
     "p3": "Sticks, balms, essential oils, burners — the forms differ; the essence is the same: let the air remember the stillness of the forest.",
-    "cta": "See all incense"
+    "cta": "See all incense",
+    "meta_description": "Eastern incense explained: agarwood, sandalwood and nanmu — from Han-dynasty boshan burners to Song-dynasty reading sessions, a traceable lineage."
   },
   "craft": {
     "kicker": "Craft",
@@ -394,7 +400,8 @@
     "p2": "Cutting prioritizes preserving maximum translucence. We do not chase the most cuts from one stone — every cut must respect the weight of time. Grinding proceeds through coarse, fine, and polishing stages, repeatedly checking grain under a loupe to avoid removing what should remain.",
     "p3": "Holes are drilled at manual speeds to avoid thermal fracturing. Knots between beads use traditional Chinese knotting — even tension, rarely loose.",
     "p4": "Incense blending follows classical recipes: agarwood and sandalwood as base, with clove, borneol, and licorice as modifiers. The wrong ratio, and the fragrance loses its depth.",
-    "p5": "We believe: slowness is respect for nature."
+    "p5": "We believe: slowness is respect for nature.",
+    "meta_description": "How each piece is made: amber inspected under direct light, cracks and inclusions removed, wood shaped along its grain by slow handwork."
   },
   "materials": {
     "kicker": "Materials",
@@ -411,7 +418,8 @@
     "amber_sicily_title": "Sicilian amber",
     "amber_sicily_desc": "Rich in plant debris, dark red tones, Mediterranean Italian character.",
     "agarwood_title": "Natural agarwood",
-    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — each region's fragrance differs. Selected by translucence and depth."
+    "agarwood_desc": "Yunnan, Hainan, Vietnam, Malaysia, Laos — each region's fragrance differs. Selected by translucence and depth.",
+    "meta_description": "Where materials come from: Baltic, Burmese, Fushun, Dominican and Sicilian amber, plus agarwood and sandalwood — six origins, each with its own temperament."
   },
   "admin": {
     "nav": {
@@ -851,6 +859,7 @@
     "sort_label": "Sort",
     "sort_new": "Newest",
     "sort_price_asc": "Price: low to high",
-    "sort_price_desc": "Price: high to low"
+    "sort_price_desc": "Price: high to low",
+    "meta_description": "All works: handmade amber jewelry and Eastern incense, made to order, each piece with origin and age notes."
   }
 }

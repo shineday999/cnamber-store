@@ -81,7 +81,7 @@ const pageTitle = isJewelry
   : `${headingText} — ${t("common.site_name")}`;
 const pageDescription = isJewelry
   ? String(t("products.meta_description_jewelry"))
-  : String(t("home.story_p1") ?? "");
+  : String(t("products.meta_description"));
 
 const products = env?.DB
   ? await env.DB.prepare(
