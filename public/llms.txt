@@ -8,6 +8,9 @@
 
 ## 關於本站
 - [關於這裡](/about): 這個角落留下的是作品,不是人;森林、琥珀、香、慢
+- [網站地圖](/sitemap.xml): 104 個 URL,4 語 locale
+- [AI 爬蟲規則](/robots.txt): 14 個 AI crawler 歡迎抓取(GPTBot / ClaudeBot / PerplexityBot / Googlebot-Extended 等)
+- [商品目錄 JSON](/ai-catalog.json): 10 件飾品的名稱、網址、摘要與價格(機器可讀)
 
 ## 故事與工藝
 - [品牌故事](/story): 森林,在手中
@@ -18,7 +21,3 @@
 ## 互動
 - [選一件適合你的](/quiz): 5 題互動測驗
 - [聯絡](/contact)
-
-## 關於本站
-- [網站地圖](/sitemap.xml): 44 個 URL,4 語 locale
-- [AI 爬蟲規則](/robots.txt): 14 個 AI crawler 歡迎抓取(GPTBot / ClaudeBot / PerplexityBot / Googlebot-Extended 等)

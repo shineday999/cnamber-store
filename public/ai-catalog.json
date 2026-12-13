@@ -1,0 +1,184 @@
+{
+  "name": "牛马得饰 / OxHorseCraft",
+  "description": "森林手作飾品：抚顺琥珀、碧玉与沉香檀香手作项链、手链、戒指与吊坠。Forest handcraft jewelry: Fushun amber, jade, agarwood and sandalwood.",
+  "url": "https://cnamber.ccwu.cc",
+  "updated": "2026-12-13",
+  "languages": {
+    "zh-Hans": "/",
+    "en": "/en",
+    "ms-MY": "/ms-MY",
+    "id-ID": "/id-ID"
+  },
+  "pages": [
+    {
+      "title": "产品 All pieces",
+      "url": "/products"
+    },
+    {
+      "title": "品牌故事 Story",
+      "url": "/story"
+    },
+    {
+      "title": "品牌愿景 Vision",
+      "url": "/vision"
+    },
+    {
+      "title": "手的工 Craft",
+      "url": "/craft"
+    },
+    {
+      "title": "材质来源 Materials",
+      "url": "/materials"
+    },
+    {
+      "title": "琥珀知识 Amber",
+      "url": "/amber"
+    },
+    {
+      "title": "线香 Incense",
+      "url": "/incense"
+    },
+    {
+      "title": "日志 Journal",
+      "url": "/blog"
+    }
+  ],
+  "products": [
+    {
+      "name": "玄珀棱光",
+      "nameEn": "Faceted Dark Amber Bead Bracelet",
+      "url": "/products/amber-necklace-xuan-po-leng-guang",
+      "urlEn": "/en/products/amber-necklace-xuan-po-leng-guang",
+      "category": "jewelry",
+      "summary": "远古的松脂沉入幽暗地层，凝为沉润的墨珀。不拘圆润定式，以棱角直面时光，每一面切面都接住不同方向的光。",
+      "price": {
+        "currency": "CNY",
+        "value": 650.0
+      }
+    },
+    {
+      "name": "秋涧澄光",
+      "nameEn": "Amber Beaded Chain with Wooden Shrine Plaque",
+      "url": "/products/amber-old-mountain-sandalwood",
+      "urlEn": "/en/products/amber-old-mountain-sandalwood",
+      "category": "jewelry",
+      "summary": "拾一捧山野的秋光，凝作串珠链。",
+      "price": {
+        "currency": "CNY",
+        "value": 1500.0
+      },
+      "priceUsd": {
+        "currency": "USD",
+        "value": 208.33
+      }
+    },
+    {
+      "name": "凝曜",
+      "nameEn": "Translucent Bead Silver Ring (Adjustable)",
+      "url": "/products/amber-ring-ning-yao",
+      "urlEn": "/en/products/amber-ring-ning-yao",
+      "category": "jewelry",
+      "summary": "通透的球身封存远古森林的落日余温，银戒托承住厚重时光，可调节圈口适配每一寸指尖。",
+      "price": {
+        "currency": "CNY",
+        "value": 3500.0
+      }
+    },
+    {
+      "name": "抚顺琥珀",
+      "nameEn": "Fushun Amber",
+      "url": "/products/fushun-amber",
+      "urlEn": "/en/products/fushun-amber",
+      "category": "jewelry",
+      "summary": "在快节奏的喧嚣里，为自己留一片可以随身携带的静谧森林。牛马得饰「抚顺琥珀」饰品，延续“森林手作·写给穿戴的人”的品牌初心，以耐心手作封存来自远古松林的时光馈赠。",
+      "price": {
+        "currency": "CNY",
+        "value": 2100.0
+      },
+      "priceUsd": {
+        "currency": "USD",
+        "value": 291.67
+      }
+    },
+    {
+      "name": "赤珀灵蟾",
+      "nameEn": "Fushun amber + 925 silver ring setting",
+      "url": "/products/fushun-amber-925-silver-ring-setting",
+      "urlEn": "/en/products/fushun-amber-925-silver-ring-setting",
+      "category": "jewelry",
+      "summary": "亿万年地底的松脂，凝作这一汪暖赤。灵蟾静卧其间，老银托承住时光，一点金珀如破土微光。",
+      "price": {
+        "currency": "CNY",
+        "value": 1200.0
+      },
+      "priceUsd": {
+        "currency": "USD",
+        "value": 166.67
+      }
+    },
+    {
+      "name": "碧野生花",
+      "nameEn": "Green Jade Flower + Leather Band Bracelet",
+      "url": "/products/jade-bracelet-bi-ye-sheng-hua",
+      "urlEn": "/en/products/jade-bracelet-bi-ye-sheng-hua",
+      "category": "jewelry",
+      "summary": "碧玉琢成花开的模样，沉实的皮带承接草木生机。",
+      "price": {
+        "currency": "CNY",
+        "value": 450.0
+      }
+    },
+    {
+      "name": "墨屿听风",
+      "nameEn": "Ink Jade + Cotton Cord Bracelet",
+      "url": "/products/jade-bracelet-mo-yu-ting-feng",
+      "urlEn": "/en/products/jade-bracelet-mo-yu-ting-feng",
+      "category": "jewelry",
+      "summary": "玉里晕开的墨色，像远山起雾时漫开的云。棉绳揉入暖橙与苍蓝，是暮色山野里，落日与云天的相逢。",
+      "price": {
+        "currency": "CNY",
+        "value": 750.0
+      }
+    },
+    {
+      "name": "野渚拾玉",
+      "nameEn": "Raw River Jade, Hemp Cord & Silver Piece",
+      "url": "/products/jade-necklace-ye-zhu-shi-yu",
+      "urlEn": "/en/products/jade-necklace-ye-zhu-shi-yu",
+      "category": "jewelry",
+      "summary": "像在河滩漫行，随手拾起被流水磨软的各色原石。没有规整划一的珠形，每一块玉都带着水流冲刷出来的独一肌理，粗麻绳保留手工编织的毛边，朴银点缀其间。",
+      "price": {
+        "currency": "CNY",
+        "value": 650.0
+      }
+    },
+    {
+      "name": "云岫",
+      "nameEn": "Taihu-Stone Style Jade Pendant",
+      "url": "/products/jade-pendant-yun-xiu",
+      "urlEn": "/en/products/jade-pendant-yun-xiu",
+      "category": "jewelry",
+      "summary": "取太湖石天然的漏透之态，玉为骨，承山水意趣。",
+      "price": {
+        "currency": "CNY",
+        "value": 550.0
+      }
+    },
+    {
+      "name": "俄罗斯碧玉",
+      "nameEn": "Russian Jade",
+      "url": "/products/russian-jade",
+      "urlEn": "/en/products/russian-jade",
+      "category": "jewelry",
+      "summary": "在喧嚣的日常里，为自己留一片随时可触碰的静谧森林。牛马得饰「俄罗斯碧玉」饰品，延续“森林手作·写给穿戴的人”的品牌初心，以耐心手作将大自然的深邃绿意凝于方寸之间。",
+      "price": {
+        "currency": "CNY",
+        "value": 550.0
+      },
+      "priceUsd": {
+        "currency": "USD",
+        "value": 76.39
+      }
+    }
+  ]
+}
