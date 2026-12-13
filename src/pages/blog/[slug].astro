@@ -53,6 +53,16 @@ function renderMarkdown(md: string): string {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
       const formatted = escaped
+        .replace(
+          /\[([^\]]+)\]\((\/[^)\s]*)\)/g,
+          (_m, text: string, path: string) =>
+            `<a href="${localizedPath(locale, path)}" class="text-forest-700 underline underline-offset-2 hover:text-forest-900 hover:underline decoration-forest-300">${text}</a>`,
+        )
+        .replace(
+          /\[([^\]]+)\]\((https?:\/\/[^)\s]*)\)/g,
+          (_m, text: string, url: string) =>
+            `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-forest-700 underline underline-offset-2 hover:text-forest-900 decoration-forest-300">${text}</a>`,
+        )
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/\*(.+?)\*/g, "<em>$1</em>")
         .replace(
