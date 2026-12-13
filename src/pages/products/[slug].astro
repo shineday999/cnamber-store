@@ -271,7 +271,7 @@ void locale;
       set:html={JSON.stringify(productJsonLd)}
     />
     <BreadcrumbSchema items={breadcrumbItems} />
-    <FaqSchema items={productFaqs} />
+    {productFaqs.length > 0 && <FaqSchema items={productFaqs} />}
   </Fragment>
   <!-- 1. Hero image — full-width 60vh cinematic still-life -->
   <section
@@ -563,39 +563,37 @@ void locale;
       </div>
     </div>
   </section>
-  <section
-    data-pd-faq
-    class="max-w-3xl mx-auto px-6 py-section border-t border-forest-100"
-  >
-    <RevealOnScroll>
-      <p
-        class="text-[10px] uppercase tracking-[0.4em] text-forest-600 font-sans mb-4"
+  {
+    productFaqs.length > 0 && (
+      <section
+        data-pd-faq
+        class="max-w-3xl mx-auto px-6 py-section border-t border-forest-100"
       >
-        {t("product.faq_kicker")}
-      </p>
-      <h2
-        class="text-display-sm md:text-display-md font-serif text-text-primary mb-12 leading-[1.08]"
-      >
-        {t("product.faq_heading")}
-      </h2>
-      <div data-pd-faq-list class="space-y-8">
-        {
-          productFaqs.map((f, i) => (
-            <details data-acc open class="border-l-2 border-terra-500 pl-6">
-              <summary>
-                <h3 class="text-xl font-serif text-forest-700 mb-2 italic">
-                  Q{i + 1}. {f.q}
-                </h3>
-              </summary>
-              <p class="text-text-secondary leading-relaxed font-sans text-base">
-                {f.a}
-              </p>
-            </details>
-          ))
-        }
-      </div>
-    </RevealOnScroll>
-  </section>
+        <RevealOnScroll>
+          <p class="text-[10px] uppercase tracking-[0.4em] text-forest-600 font-sans mb-4">
+            {t("product.faq_kicker")}
+          </p>
+          <h2 class="text-display-sm md:text-display-md font-serif text-text-primary mb-12 leading-[1.08]">
+            {t("product.faq_heading")}
+          </h2>
+          <div data-pd-faq-list class="space-y-8">
+            {productFaqs.map((f, i) => (
+              <details data-acc open class="border-l-2 border-terra-500 pl-6">
+                <summary>
+                  <h3 class="text-xl font-serif text-forest-700 mb-2 italic">
+                    Q{i + 1}. {f.q}
+                  </h3>
+                </summary>
+                <p class="text-text-secondary leading-relaxed font-sans text-base">
+                  {f.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </RevealOnScroll>
+      </section>
+    )
+  }
 
   <script>
     // 數量 −／＋（手機版顯示）；沿用上方 script 對 qty.max 的 stock 限制
