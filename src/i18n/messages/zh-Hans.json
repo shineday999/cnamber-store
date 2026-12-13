@@ -438,7 +438,13 @@
     "no_faq_yet": "尚无常见问题。",
     "meta_description": "日志:琥珀田野笔记、沉香与线香研究,以及工作室寄出的慢信。",
     "related_products": "相关作品",
-    "view_piece": "查看作品"
+    "view_piece": "查看作品",
+    "filter_all": "全部",
+    "filter_amber": "琥珀",
+    "filter_jasper": "碧玉",
+    "filter_inkjade": "墨玉与煤精",
+    "filter_other": "更多",
+    "no_match": "这个分类还没有文章。"
   },
   "admin": {
     "nav": {

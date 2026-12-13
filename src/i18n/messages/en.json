@@ -376,7 +376,13 @@
     "no_faq_yet": "No common questions yet.",
     "meta_description": "The journal: amber field notes, agarwood and incense studies, and slow letters sent from the workshop.",
     "related_products": "Related pieces",
-    "view_piece": "View piece"
+    "view_piece": "View piece",
+    "filter_all": "All",
+    "filter_amber": "Amber",
+    "filter_jasper": "Jasper",
+    "filter_inkjade": "Jet & Black Stone",
+    "filter_other": "More",
+    "no_match": "Nothing here yet."
   },
   "amber": {
     "meta_title": "Handmade Amber Jewelry & Fushun Amber",

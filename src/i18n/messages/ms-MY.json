@@ -376,7 +376,13 @@
     "no_faq_yet": "Tiada soalan lazim lagi.",
     "meta_description": "Jurnal: nota lapangan ambar, kajian kemenyan dan gaharu, serta surat tenang yang dihantar dari studio.",
     "related_products": "Karya berkaitan",
-    "view_piece": "Lihat karya"
+    "view_piece": "Lihat karya",
+    "filter_all": "Semua",
+    "filter_amber": "Ambar",
+    "filter_jasper": "Jasper",
+    "filter_inkjade": "Jet & Batu Hitam",
+    "filter_other": "Lain-lain",
+    "no_match": "Belum ada tulisan dalam kategori ini."
   },
   "amber": {
     "meta_title": "Perhiasan Ambar (Amber) Buatan Tangan",

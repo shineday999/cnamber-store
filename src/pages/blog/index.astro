@@ -19,6 +19,17 @@ interface BlogPost {
   excerpt: string | null;
 }
 
+const TOPIC_RULES: { key: string; test: (slug: string) => boolean }[] = [
+  { key: "amber", test: (s) => s.includes("amber") },
+  { key: "jasper", test: (s) => s.includes("jasper") },
+  {
+    key: "ink-jade",
+    test: (s) => /ink-jade|black-stones|jet|dark-jewelry/.test(s),
+  },
+];
+const topicOf = (slug: string) =>
+  TOPIC_RULES.find((r) => r.test(slug))?.key ?? "other";
+
 const posts = env?.DB
   ? await env.DB.prepare(
       `SELECT p.id, p.slug, p.category, p.cover_image_url, p.published_at,
@@ -26,19 +37,40 @@ const posts = env?.DB
          FROM posts p
          LEFT JOIN post_translations pt ON pt.post_id = p.id AND pt.locale = ?
          WHERE p.status = 'published'
-         ORDER BY p.published_at DESC LIMIT 30`,
+         ORDER BY p.published_at DESC LIMIT 60`,
     )
       .bind(locale)
       .all<BlogPost>()
   : { results: [] as BlogPost[] };
+
+const entries = posts.results.map((p) => ({ ...p, topic: topicOf(p.slug) }));
+const counts: Record<string, number> = {
+  amber: 0,
+  jasper: 0,
+  "ink-jade": 0,
+  other: 0,
+};
+for (const p of entries) counts[p.topic] = (counts[p.topic] ?? 0) + 1;
+
+const FILTERS = [
+  { key: "all", label: t("blog.filter_all"), count: entries.length },
+  { key: "amber", label: t("blog.filter_amber"), count: counts.amber },
+  { key: "jasper", label: t("blog.filter_jasper"), count: counts.jasper },
+  {
+    key: "ink-jade",
+    label: t("blog.filter_inkjade"),
+    count: counts["ink-jade"],
+  },
+  { key: "other", label: t("blog.filter_other"), count: counts.other },
+];
 ---
 
 <Layout
   title={`${t("blog.meta_title")} — ${t("common.site_name")}`}
   description={t("blog.meta_description")}
 >
-  <div class="max-w-4xl mx-auto px-6 py-section">
-    <header class="mb-12 text-center">
+  <div class="max-w-5xl mx-auto px-6 py-section">
+    <header class="mb-10 text-center">
       <p
         class="text-sm uppercase tracking-[0.3em] text-accent-700 font-sans mb-3"
       >
@@ -53,64 +85,245 @@ const posts = env?.DB
     </header>
 
     {
-      posts.results.length === 0 ? (
+      entries.length === 0 ? (
         <p class="text-center text-text-muted py-12">{t("blog.empty")}</p>
       ) : (
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {posts.results.map((p) => (
-            <a
-              href={localizedPath(locale, `/blog/${p.slug}`)}
-              class="group block bg-bg-card border border-text-muted/20 rounded-card overflow-hidden hover:border-forest-500 hover:shadow-lg transition-all duration-300"
-            >
-              <div class="aspect-video bg-forest-100 overflow-hidden relative">
-                {p.cover_image_url ? (
-                  <img
-                    decoding="async"
-                    src={p.cover_image_url}
-                    alt={p.title ?? ""}
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="absolute inset-0 bg-gradient-to-br from-cream-50 via-forest-50 to-forest-100 flex items-center justify-center">
-                    <span class="absolute inset-3 border border-forest-300/40 rounded-sm" />
-                    <span class="font-serif text-5xl text-forest-700/60">
-                      {(p.title ?? p.slug).slice(0, 1)}
+        <>
+          <nav
+            class="flex flex-wrap items-center justify-center gap-2 mb-12"
+            aria-label={t("blog.title")}
+          >
+            {FILTERS.map((f) => (
+              <button
+                type="button"
+                data-filter={f.key}
+                aria-pressed={f.key === "all"}
+                class="chip group"
+              >
+                <span>{f.label}</span>
+                <span class="chip-count">{f.count}</span>
+              </button>
+            ))}
+          </nav>
+
+          <div
+            id="blog-grid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+          >
+            {entries.map((p, i) => (
+              <a
+                href={localizedPath(locale, `/blog/${p.slug}`)}
+                data-topic={p.topic}
+                class="card reveal-on-scroll group block bg-bg-card border border-text-muted/20 rounded-card overflow-hidden hover:border-forest-500 hover:shadow-xl transition-all duration-300"
+                data-reveal-delay={Math.min(i * 70, 420)}
+              >
+                <div class="aspect-video bg-forest-100 overflow-hidden relative">
+                  {p.cover_image_url ? (
+                    <img
+                      decoding="async"
+                      src={p.cover_image_url}
+                      alt={p.title ?? ""}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="absolute inset-0 bg-gradient-to-br from-cream-50 via-forest-50 to-forest-100 flex items-center justify-center">
+                      <span class="absolute inset-3 border border-forest-300/40 rounded-sm" />
+                      <span class="font-serif text-5xl text-forest-700/60">
+                        {(p.title ?? p.slug).slice(0, 1)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div class="p-5 md:p-6">
+                  <div class="flex items-baseline gap-3 mb-3">
+                    <span class="topic-tag">
+                      {t(
+                        `blog.filter_${p.topic === "ink-jade" ? "inkjade" : p.topic}`,
+                      )}
+                    </span>
+                    {p.published_at && (
+                      <span class="text-xs text-text-muted ml-auto tabular-nums">
+                        {new Date(p.published_at * 1000)
+                          .toISOString()
+                          .slice(0, 10)}
+                      </span>
+                    )}
+                  </div>
+                  <h2 class="font-serif text-xl md:text-2xl mb-2 text-text-primary leading-snug group-hover:text-forest-700 transition-colors">
+                    {p.title ?? p.slug}
+                  </h2>
+                  {p.excerpt && (
+                    <p class="text-sm text-text-secondary leading-relaxed line-clamp-3">
+                      {p.excerpt}
+                    </p>
+                  )}
+                  <div class="mt-4 text-[11px] uppercase tracking-[0.2em] text-accent-700 inline-flex items-center gap-1.5">
+                    {t("blog.read_more")}
+                    <span
+                      aria-hidden="true"
+                      class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      →
                     </span>
                   </div>
-                )}
-              </div>
-              <div class="p-5 md:p-6">
-                <div class="flex items-baseline gap-3 mb-3">
-                  {p.category && (
-                    <span class="text-[10px] uppercase tracking-[0.25em] text-accent-700">
-                      {p.category}
-                    </span>
-                  )}
-                  {p.published_at && (
-                    <span class="text-xs text-text-muted ml-auto tabular-nums">
-                      {new Date(p.published_at * 1000)
-                        .toISOString()
-                        .slice(0, 10)}
-                    </span>
-                  )}
                 </div>
-                <h2 class="font-serif text-xl md:text-2xl mb-2 text-text-primary leading-snug group-hover:text-forest-700 transition-colors">
-                  {p.title ?? p.slug}
-                </h2>
-                {p.excerpt && (
-                  <p class="text-sm text-text-secondary leading-relaxed line-clamp-3">
-                    {p.excerpt}
-                  </p>
-                )}
-                <div class="mt-4 text-[11px] uppercase tracking-[0.2em] text-accent-700">
-                  {t("blog.read_more")} →
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+              </a>
+            ))}
+          </div>
+
+          <p
+            id="blog-no-match"
+            class="is-hidden text-center text-text-muted py-12"
+          >
+            {t("blog.no_match")}
+          </p>
+        </>
       )
     }
   </div>
 </Layout>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-muted, #8b8275) 35%, transparent);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary, #4a4538);
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.15s ease;
+  }
+  .chip:hover {
+    border-color: #4f5c36;
+    transform: translateY(-1px);
+  }
+  .chip:focus-visible {
+    outline: 2px solid #4f5c36;
+    outline-offset: 2px;
+  }
+  .chip-count {
+    font-size: 0.65rem;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip-active {
+    background: #2d3520;
+    border-color: #2d3520;
+    color: #faf7ee;
+  }
+  .chip-active .chip-count {
+    opacity: 0.75;
+  }
+  .topic-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: #ddd8c7;
+    color: #3d4828;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .is-hidden {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip,
+    .card {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const TOPICS = ["amber", "jasper", "ink-jade", "other"];
+
+  function initBlogFilter() {
+    const chips = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    );
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>("#blog-grid [data-topic]"),
+    );
+    const noMatch = document.getElementById("blog-no-match");
+    if (chips.length === 0 || cards.length === 0) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const apply = (topic: string, animate: boolean) => {
+      let shown = 0;
+      for (const card of cards) {
+        const match = topic === "all" || card.dataset.topic === topic;
+        if (match) {
+          shown += 1;
+          if (animate && !reduceMotion) {
+            card.classList.remove("is-hidden");
+            card.style.opacity = "0";
+            card.style.transform = "translateY(12px)";
+            const delay = shown * 50;
+            window.setTimeout(() => {
+              card.style.transition =
+                "opacity 0.35s ease, transform 0.35s ease";
+              card.style.opacity = "1";
+              card.style.transform = "translateY(0)";
+            }, delay);
+          } else {
+            card.classList.remove("is-hidden");
+            card.style.opacity = "";
+            card.style.transform = "";
+            card.style.transition = "";
+          }
+        } else {
+          card.classList.add("is-hidden");
+          card.style.opacity = "";
+          card.style.transform = "";
+          card.style.transition = "";
+        }
+      }
+
+      for (const chip of chips) {
+        const active = chip.dataset.filter === topic;
+        chip.classList.toggle("chip-active", active);
+        chip.setAttribute("aria-pressed", String(active));
+      }
+
+      if (noMatch) noMatch.classList.toggle("is-hidden", shown > 0);
+
+      const url = new URL(window.location.href);
+      if (topic === "all") url.searchParams.delete("topic");
+      else url.searchParams.set("topic", topic);
+      window.history.replaceState(null, "", url.toString());
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener("click", () =>
+        apply(chip.dataset.filter ?? "all", true),
+      );
+    }
+
+    const initial = new URL(window.location.href).searchParams.get("topic");
+    const valid = initial && TOPICS.includes(initial) ? initial : "all";
+    apply(valid, false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBlogFilter);
+  } else {
+    initBlogFilter();
+  }
+  document.addEventListener("astro:page-load", initBlogFilter);
+</script>
