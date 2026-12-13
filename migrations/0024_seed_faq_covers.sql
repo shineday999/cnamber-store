@@ -1,0 +1,25 @@
+-- 2026-12-13: 為 24 篇 FAQ 文章補上商品實圖封面（列表頁原本全是空灰塊）
+UPDATE posts SET cover_image_url = '/api/images/products/prod_b9e7e28f5249/img-3-1794761379999.jpg' WHERE slug = 'amber-origin-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_b9e7e28f5249/img-3-1794761379999.jpg' WHERE slug = 'amber-inclusions-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_b9e7e28f5249/img-3-1794761379999.jpg' WHERE slug = 'fushun-amber-guide-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_c95435116b2e/img-1-1794762424857.jpg' WHERE slug = 'amber-beeswax-silver-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_c95435116b2e/img-1-1794762424857.jpg' WHERE slug = 'fushun-jet-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_d4927b273a15/img-1-1795323835641.jpg' WHERE slug = 'amber-blue-amber-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_d4927b273a15/img-1-1795323835641.jpg' WHERE slug = 'amber-warm-styling-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_d4927b273a15/img-1-1795323835641.jpg' WHERE slug = 'dark-amber-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_2f3776562a4e/img-1-1795324028405.jpg' WHERE slug = 'amber-gift-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_b9febb161c68/img-1-1794762271788.jpg' WHERE slug = 'amber-jewelry-care-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_66120f9a971e/img-5-1794762091298.jpg' WHERE slug = 'jasper-color-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_66120f9a971e/img-5-1794762091298.jpg' WHERE slug = 'jasper-raw-stone-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_66120f9a971e/img-5-1794762091298.jpg' WHERE slug = 'russian-jasper-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_a5f925382096/img-1-1795323678506.jpg' WHERE slug = 'jasper-gift-guide-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_a5f925382096/img-1-1795323678506.jpg' WHERE slug = 'jasper-taihu-pendant-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_995b928d6df3/img-1-1795324238593.jpg' WHERE slug = 'jasper-stacking-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_995b928d6df3/img-1-1795324238593.jpg' WHERE slug = 'jasper-vs-greens-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6687b6bf32f7/img-1-1795324354023.jpg' WHERE slug = 'jasper-jewelry-care-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6687b6bf32f7/img-1-1795324354023.jpg' WHERE slug = 'ink-jade-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6b46a65ee0d1/img-1-1795324476683.jpg' WHERE slug = 'ink-jade-cord-bracelet-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6b46a65ee0d1/img-1-1795324476683.jpg' WHERE slug = 'ink-jade-vs-amber-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6b46a65ee0d1/img-1-1795324476683.jpg' WHERE slug = 'knot-cord-meaning-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6b46a65ee0d1/img-1-1795324476683.jpg' WHERE slug = 'black-stones-id-faq';
+UPDATE posts SET cover_image_url = '/api/images/products/prod_6b46a65ee0d1/img-1-1795324476683.jpg' WHERE slug = 'dark-jewelry-styling-faq';

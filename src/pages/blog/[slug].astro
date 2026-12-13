@@ -133,6 +133,57 @@ const postFaqs: { q: string; a: string }[] = (() => {
     return [];
   }
 })();
+
+const RELATED_BY_TOPIC: Array<[RegExp, string[]]> = [
+  [
+    /jasper/,
+    ["russian-jade", "jade-pendant-yun-xiu", "jade-bracelet-bi-ye-sheng-hua"],
+  ],
+  [
+    /ink-jade|black-stones|knot-cord/,
+    [
+      "jade-bracelet-mo-yu-ting-feng",
+      "jade-necklace-ye-zhu-shi-yu",
+      "jade-bracelet-bi-ye-sheng-hua",
+    ],
+  ],
+  [/fushun-jet/, ["fushun-amber", "fushun-amber-925-silver-ring-setting"]],
+  [
+    /dark-jewelry/,
+    ["jade-bracelet-mo-yu-ting-feng", "amber-necklace-xuan-po-leng-guang"],
+  ],
+  [
+    /amber|fushun/,
+    [
+      "fushun-amber",
+      "amber-ring-ning-yao",
+      "amber-necklace-xuan-po-leng-guang",
+    ],
+  ],
+];
+const relatedSlugs =
+  RELATED_BY_TOPIC.find(([re]) => re.test(post.slug))?.[1] ?? [];
+
+interface RelatedProduct {
+  slug: string;
+  image_url: string | null;
+  name: string | null;
+}
+const relatedProducts: RelatedProduct[] =
+  env?.DB && relatedSlugs.length > 0
+    ? (
+        await env.DB.prepare(
+          `SELECT p.slug, p.image_url, pt.name
+             FROM products p
+             LEFT JOIN product_translations pt
+               ON pt.product_id = p.id AND pt.locale = ?
+            WHERE p.status = 'active'
+              AND p.slug IN (${relatedSlugs.map(() => "?").join(",")})`,
+        )
+          .bind(locale, ...relatedSlugs)
+          .all<RelatedProduct>()
+      ).results
+    : [];
 ---
 
 <Layout
@@ -220,6 +271,50 @@ const postFaqs: { q: string; a: string }[] = (() => {
                 </summary>
                 <p class="mt-3 text-text-secondary leading-relaxed">{f.a}</p>
               </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      relatedProducts.length > 0 && (
+        <section class="mt-16 pt-8 border-t border-text-muted/20">
+          <p class="text-[10px] uppercase tracking-[0.4em] text-forest-600 font-sans mb-3">
+            {t("blog.related_products")}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedProducts.map((rp) => (
+              <a
+                href={localizedPath(locale, `/products/${rp.slug}`)}
+                class="group border border-text-muted/20 rounded-card overflow-hidden hover:border-forest-500 transition-colors"
+              >
+                <div class="aspect-square bg-forest-100 overflow-hidden">
+                  {rp.image_url ? (
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={rp.image_url}
+                      alt={rp.name ?? rp.slug}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cream-50 via-forest-50 to-forest-100">
+                      <span class="font-serif text-3xl text-forest-700/60">
+                        {(rp.name ?? rp.slug).slice(0, 1)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div class="p-3">
+                  <div class="font-serif text-sm text-text-primary leading-snug">
+                    {rp.name ?? rp.slug}
+                  </div>
+                  <div class="text-xs text-accent-700 mt-1">
+                    {t("blog.view_piece")} →
+                  </div>
+                </div>
+              </a>
             ))}
           </div>
         </section>
