@@ -28,10 +28,11 @@ function tsToDate(unixSeconds: number): string {
   return new Date(unixSeconds * 1000).toISOString().slice(0, 10);
 }
 
+// 靜態頁內容不随请求日期变，lastmod 固定，避免每日伪称刚更新
+const STATIC_LASTMOD = "2026-12-25";
+
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const GET: APIRoute = async (ctx) => {
-  const today = new Date().toISOString().slice(0, 10);
-
   const urls: {
     loc: string;
     lastmod: string;
@@ -51,7 +52,7 @@ export const GET: APIRoute = async (ctx) => {
       const isAmberOrIncense = path === "/amber" || path === "/incense";
       urls.push({
         loc: `${SITE_URL}${localized}`,
-        lastmod: today,
+        lastmod: STATIC_LASTMOD,
         changefreq: isHome ? "weekly" : isBlog ? "weekly" : "monthly",
         priority: isHome
           ? "1.0"
@@ -71,11 +72,19 @@ export const GET: APIRoute = async (ctx) => {
         "SELECT DISTINCT category FROM products WHERE status = 'active' AND category IS NOT NULL",
       )
       .all<{ category: string }>();
+    const maxRes = await getDB()
+      .prepare(
+        "SELECT MAX(updated_at) AS m FROM products WHERE status = 'active'",
+      )
+      .all<{ m: number | null }>();
+    const catLastmod = maxRes.results[0]?.m
+      ? tsToDate(maxRes.results[0].m)
+      : STATIC_LASTMOD;
     for (const c of catsRes.results) {
       for (const locale of locales) {
         urls.push({
           loc: `${SITE_URL}${localizedPath(locale, "/products")}?cat=${encodeURIComponent(c.category)}`,
-          lastmod: today,
+          lastmod: catLastmod,
           changefreq: "weekly",
           priority: "0.8",
         });
