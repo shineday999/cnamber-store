@@ -252,6 +252,7 @@ const LANG_REDIRECT_TOP = new Set([
   "amber",
   "incense",
   "blog",
+  "faq",
   "quiz",
   "contact",
   "about",
