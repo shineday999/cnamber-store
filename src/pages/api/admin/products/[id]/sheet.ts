@@ -64,7 +64,10 @@ export const GET: APIRoute = async ({ params, locals }) => {
   let text: string;
   let contentType = "";
   try {
-    const res = await fetch(url.toString(), { redirect: "follow" });
+    const res = await fetch(url.toString(), {
+      redirect: "follow",
+      signal: AbortSignal.timeout(8000),
+    });
     contentType = res.headers.get("content-type") ?? "";
     if (!res.ok) {
       return json(

@@ -134,7 +134,7 @@ const nav: Array<{
         url: siteUrl,
         logo: `${siteUrl}/favicon.svg`,
         description: t("common.tagline"),
-      })}
+      }).replace(/</g, "\\u003c")}
     />
     <script
       type="application/ld+json"
@@ -144,7 +144,7 @@ const nav: Array<{
         name: siteName,
         url: siteUrl,
         inLanguage: ["zh-Hans", "en", "ms-MY", "id-ID"],
-      })}
+      }).replace(/</g, "\\u003c")}
     />
 
     <meta property="og:type" content={ogType} />

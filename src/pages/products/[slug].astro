@@ -269,7 +269,7 @@ const breadcrumbItems = [
   <Fragment slot="head">
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(productJsonLd)}
+      set:html={JSON.stringify(productJsonLd).replace(/</g, "\\u003c")}
     />
     <BreadcrumbSchema items={breadcrumbItems} />
     {productFaqs.length > 0 && <FaqSchema items={productFaqs} />}

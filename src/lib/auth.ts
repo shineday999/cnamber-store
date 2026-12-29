@@ -27,6 +27,7 @@ interface AdminRow {
   role: string;
   display_name: string | null;
   password_hash: string | null;
+  password_changed_at: number | null;
 }
 
 async function getSessionKey(): Promise<Uint8Array | null> {
@@ -86,9 +87,11 @@ export async function getAdminFromContext(
   if (!cookie) return null;
 
   let email: string | null = null;
+  let issuedAt = 0;
   try {
     const { payload } = await jwtVerify(cookie, key);
     email = typeof payload.email === "string" ? payload.email : null;
+    issuedAt = payload.iat ?? 0;
   } catch {
     return null;
   }
@@ -99,11 +102,17 @@ export async function getAdminFromContext(
   // F-05: 重新查 D1 確認 email 仍存在 + 有 password_hash(防止 cookie 還有效但 user 已被拔除)
   const row = await db
     .prepare(
-      "SELECT email, role, display_name, password_hash FROM admin_users WHERE email = ?",
+      `SELECT email, role, display_name, password_hash, password_changed_at
+         FROM admin_users WHERE email = ?`,
     )
     .bind(email)
     .first<AdminRow>();
   if (!row || !row.password_hash) return null;
+
+  // 改過密碼之後,签发時間更早的 token 一律作廢
+  if (row.password_changed_at && issuedAt < row.password_changed_at) {
+    return null;
+  }
 
   return {
     email: row.email,

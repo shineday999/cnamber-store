@@ -50,16 +50,16 @@ async function loadSiteSettings(
 // SSR worker responses 必須由 middleware 注入。
 function setSecurityHeaders(response: Response): void {
   response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   response.headers.set(
     "Strict-Transport-Security",
-    "max-age=63072000; includeSubDomains",
+    "max-age=63072000; includeSubDomains; preload",
   );
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=()",
+    "camera=(), microphone=(), geolocation=(), payment=()",
   );
   const ct = response.headers.get("content-type") ?? "";
   if (ct.includes("text/html")) {
@@ -239,7 +239,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     context.locals.admin = admin;
   }
 
-  return withSecurityHeaders(await next());
+  const response = await next();
+  // _headers 只套 static assets，admin 的 no-store 要在這裡補
+  if (url.pathname.startsWith("/admin/")) {
+    response.headers.set("Cache-Control", "no-store");
+  }
+  return withSecurityHeaders(response);
 });
 
 // 可依語言 redirect 的前台頁面（不含 cart / checkout / unsubscribe / api / admin / 靜態檔）

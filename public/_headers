@@ -1,3 +1,4 @@
+# 注意：這些路徑規則只套到 static assets；SSR 回應的標頭由 src/middleware.ts 注入。
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
