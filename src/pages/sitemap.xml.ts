@@ -65,34 +65,6 @@ export const GET: APIRoute = async (ctx) => {
     }
   }
 
-  // (A2) 分類篩選頁（只收有上架商品的分類）× 4 locales
-  try {
-    const catsRes = await getDB()
-      .prepare(
-        "SELECT DISTINCT category FROM products WHERE status = 'active' AND category IS NOT NULL",
-      )
-      .all<{ category: string }>();
-    const maxRes = await getDB()
-      .prepare(
-        "SELECT MAX(updated_at) AS m FROM products WHERE status = 'active'",
-      )
-      .all<{ m: number | null }>();
-    const catLastmod = maxRes.results[0]?.m
-      ? tsToDate(maxRes.results[0].m)
-      : STATIC_LASTMOD;
-    for (const c of catsRes.results) {
-      for (const locale of locales) {
-        urls.push({
-          loc: `${SITE_URL}${localizedPath(locale, "/products")}?cat=${encodeURIComponent(c.category)}`,
-          lastmod: catLastmod,
-          changefreq: "weekly",
-          priority: "0.8",
-        });
-      }
-    }
-  } catch {
-    // DB 不可用時略過分類頁
-  }
   // (B) Wave 37: D1 products (active) × 4 locales
   try {
     const db = getDB();
@@ -151,7 +123,10 @@ ${urls
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      // stale-while-revalidate：GSC 實測讀不到這支（mycafe 同 headers 卻讀成功），
+      // 讓 edge 在 worker/D1 冷掉時也能先回舊檔，而不是讓 Google 拿到錯誤
+      "Cache-Control":
+        "public, max-age=3600, s-maxage=3600, stale-while-revalidate=604800",
     },
   });
 };
