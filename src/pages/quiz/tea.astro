@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { seoTitle, metaDescription } from "../../lib/seo";
 import QuizWizard from "@components/QuizWizard.astro";
 import { createT } from "../../i18n/t";
 import { defaultLocale, localizedPath, type Locale } from "../../i18n/config";
@@ -13,7 +14,10 @@ const t = createT(messages);
 const catParam = Astro.url.searchParams.get("cat") ?? "tea";
 const cat = /^[a-z0-9][a-z0-9-]{0,29}$/.test(catParam) ? catParam : "tea";
 
-const pageTitle = `${t("quiz.tea.title")} — ${t("common.site_name")}`;
+const pageTitle = seoTitle(
+  [t("quiz.tea.title"), t("common.site_name")],
+  locale,
+);
 void locale;
 ---
 

@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { seoTitle, metaDescription } from "../lib/seo";
 import RevealOnScroll from "@components/RevealOnScroll.astro";
 import AccordionInit from "@components/AccordionInit.astro";
 import ContinueReading from "@components/ContinueReading.astro";
@@ -28,8 +29,8 @@ const breadcrumbItems = [
 ---
 
 <Layout
-  title={`${t("materials.meta_title")} — ${t("common.site_name")}`}
-  description={t("materials.meta_description")}
+  title={seoTitle([t("materials.meta_title"), t("common.site_name")], locale)}
+  description={metaDescription([t("materials.meta_description")], locale)}
 >
   <Fragment slot="head">
     <BreadcrumbSchema items={breadcrumbItems} />

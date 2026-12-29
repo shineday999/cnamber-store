@@ -377,12 +377,12 @@
     "meta_description": "The journal: amber field notes, agarwood and incense studies, and slow letters sent from the workshop.",
     "related_products": "Related pieces",
     "view_piece": "View piece",
-    "filter_all": "All",
-    "filter_amber": "Amber",
-    "filter_jasper": "Jasper",
-    "filter_inkjade": "Jet & Black Stone",
-    "filter_other": "More",
-    "no_match": "Nothing here yet."
+    "categories": {
+      "all": "All",
+      "material": "Materials & Craft",
+      "culture": "Culture",
+      "craft": "Handcraft"
+    }
   },
   "amber": {
     "meta_title": "Handmade Amber Jewelry & Fushun Amber",
@@ -876,5 +876,12 @@
     "sort_price_asc": "Price: low to high",
     "sort_price_desc": "Price: high to low",
     "meta_description": "All works: handmade amber jewelry and Eastern incense, made to order, each piece with origin and age notes."
+  },
+  "faq": {
+    "title": "Frequently asked",
+    "kicker": "Slow answers",
+    "intro": "Questions readers asked in the journal, gathered on one page and grouped by article.",
+    "breadcrumb": "Frequently asked",
+    "back": "Back to the journal"
   }
 }

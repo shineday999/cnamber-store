@@ -1,5 +1,6 @@
 ---
 import { XIAOHONGSHU_HANDLE, XIAOHONGSHU_URL } from "../lib/social";
+import { seoTitle, metaDescription } from "../lib/seo";
 import Layout from "@layouts/Layout.astro";
 import RevealOnScroll from "@components/RevealOnScroll.astro";
 import AccordionInit from "@components/AccordionInit.astro";
@@ -49,8 +50,8 @@ const faqs = [
 ---
 
 <Layout
-  title={`${t("contact.meta_title")} — ${t("common.site_name")}`}
-  description={t("contact.meta_description")}
+  title={seoTitle([t("contact.meta_title"), t("common.site_name")], locale)}
+  description={metaDescription([t("contact.meta_description")], locale)}
 >
   <Fragment slot="head">
     <BreadcrumbSchema items={breadcrumbItems} />

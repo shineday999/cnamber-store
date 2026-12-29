@@ -1,5 +1,6 @@
 ---
 import { formatPrice } from "@lib/format";
+import { seoTitle, metaDescription } from "../../lib/seo";
 import Layout from "@layouts/Layout.astro";
 import { env } from "cloudflare:workers";
 import ProductCard from "@components/ProductCard.astro";
@@ -63,7 +64,10 @@ function firstImage(json: string | null | undefined): string | undefined {
   }
 }
 
-const pageTitle = `${t("quiz.result.title")} — ${t("common.site_name")}`;
+const pageTitle = seoTitle(
+  [t("quiz.result.title"), t("common.site_name")],
+  locale,
+);
 void locale;
 ---
 

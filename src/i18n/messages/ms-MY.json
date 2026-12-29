@@ -377,12 +377,12 @@
     "meta_description": "Jurnal: nota lapangan ambar, kajian kemenyan dan gaharu, serta surat tenang yang dihantar dari studio.",
     "related_products": "Karya berkaitan",
     "view_piece": "Lihat karya",
-    "filter_all": "Semua",
-    "filter_amber": "Ambar",
-    "filter_jasper": "Jasper",
-    "filter_inkjade": "Jet & Batu Hitam",
-    "filter_other": "Lain-lain",
-    "no_match": "Belum ada tulisan dalam kategori ini."
+    "categories": {
+      "all": "Semua",
+      "material": "Bahan & Teknik",
+      "culture": "Budaya",
+      "craft": "Kraftangan"
+    }
   },
   "amber": {
     "meta_title": "Perhiasan Ambar (Amber) Buatan Tangan",
@@ -876,5 +876,12 @@
     "sort_price_asc": "Harga: rendah ke tinggi",
     "sort_price_desc": "Harga: tinggi ke rendah",
     "meta_description": "Semua karya: perhiasan ambar buatan tangan dan kemenyan Timur, dibuat mengikut pesanan, setiap keping dengan nota asal dan usianya."
+  },
+  "faq": {
+    "title": "Soalan lazim",
+    "kicker": "Jawapan perlahan",
+    "intro": "Soalan yang pembaca tanya dalam jurnal, dikumpul dalam satu halaman mengikut artikel.",
+    "breadcrumb": "Soalan lazim",
+    "back": "Kembali ke jurnal"
   }
 }

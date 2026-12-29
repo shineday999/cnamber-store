@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { seoTitle, metaDescription } from "../../lib/seo";
 import { env } from "cloudflare:workers";
 import { createT } from "../../i18n/t";
 import { defaultLocale, localizedPath, type Locale } from "../../i18n/config";
@@ -7,7 +8,11 @@ import { defaultLocale, localizedPath, type Locale } from "../../i18n/config";
 const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
-void locale;
+
+const categoryLabels = ((messages.blog as Record<string, unknown> | undefined)
+  ?.categories ?? {}) as Record<string, string>;
+const categoryLabel = (cat: string | null): string =>
+  cat ? (categoryLabels[cat] ?? cat) : "";
 
 interface BlogPost {
   id: string;
@@ -18,17 +23,6 @@ interface BlogPost {
   title: string | null;
   excerpt: string | null;
 }
-
-const TOPIC_RULES: { key: string; test: (slug: string) => boolean }[] = [
-  { key: "amber", test: (s) => s.includes("amber") },
-  { key: "jasper", test: (s) => s.includes("jasper") },
-  {
-    key: "ink-jade",
-    test: (s) => /ink-jade|black-stones|jet|dark-jewelry/.test(s),
-  },
-];
-const topicOf = (slug: string) =>
-  TOPIC_RULES.find((r) => r.test(slug))?.key ?? "other";
 
 const posts = env?.DB
   ? await env.DB.prepare(
@@ -43,31 +37,28 @@ const posts = env?.DB
       .all<BlogPost>()
   : { results: [] as BlogPost[] };
 
-const entries = posts.results.map((p) => ({ ...p, topic: topicOf(p.slug) }));
-const counts: Record<string, number> = {
-  amber: 0,
-  jasper: 0,
-  "ink-jade": 0,
-  other: 0,
-};
-for (const p of entries) counts[p.topic] = (counts[p.topic] ?? 0) + 1;
+const categories = env?.DB
+  ? await env.DB.prepare(
+      `SELECT DISTINCT category FROM posts
+        WHERE status = 'published' AND category IS NOT NULL AND category != ''
+        ORDER BY category`,
+    ).all<{ category: string }>()
+  : { results: [] as { category: string }[] };
 
-const FILTERS = [
-  { key: "all", label: t("blog.filter_all"), count: entries.length },
-  { key: "amber", label: t("blog.filter_amber"), count: counts.amber },
-  { key: "jasper", label: t("blog.filter_jasper"), count: counts.jasper },
-  {
-    key: "ink-jade",
-    label: t("blog.filter_inkjade"),
-    count: counts["ink-jade"],
-  },
-  { key: "other", label: t("blog.filter_other"), count: counts.other },
-];
+const counts: Record<string, number> = {};
+for (const p of posts.results) {
+  if (p.category) counts[p.category] = (counts[p.category] ?? 0) + 1;
+}
+
+const requested = Astro.url.searchParams.get("cat") ?? "all";
+const activeCategory = categories.results.some((c) => c.category === requested)
+  ? requested
+  : "all";
 ---
 
 <Layout
-  title={`${t("blog.meta_title")} — ${t("common.site_name")}`}
-  description={t("blog.meta_description")}
+  title={seoTitle([t("blog.meta_title"), t("common.site_name")], locale)}
+  description={metaDescription([t("blog.meta_description")], locale)}
 >
   <div class="max-w-5xl mx-auto px-6 py-section">
     <header class="mb-10 text-center">
@@ -85,35 +76,53 @@ const FILTERS = [
     </header>
 
     {
-      entries.length === 0 ? (
+      posts.results.length === 0 ? (
         <p class="text-center text-text-muted py-12">{t("blog.empty")}</p>
       ) : (
         <>
-          <nav
-            class="flex flex-wrap items-center justify-center gap-2 mb-12"
-            aria-label={t("blog.title")}
-          >
-            {FILTERS.map((f) => (
+          {categories.results.length > 0 && (
+            <nav
+              class="flex flex-wrap items-center justify-center gap-2 mb-12"
+              aria-label={t("blog.title")}
+            >
               <button
                 type="button"
-                data-filter={f.key}
-                aria-pressed={f.key === "all"}
-                class="chip group"
+                data-filter="all"
+                aria-pressed={activeCategory === "all"}
+                class:list={[
+                  "chip group",
+                  activeCategory === "all" && "chip-active",
+                ]}
               >
-                <span>{f.label}</span>
-                <span class="chip-count">{f.count}</span>
+                <span>{categoryLabels.all ?? "All"}</span>
+                <span class="chip-count">{posts.results.length}</span>
               </button>
-            ))}
-          </nav>
+              {categories.results.map((c) => (
+                <button
+                  type="button"
+                  data-filter={c.category}
+                  aria-pressed={activeCategory === c.category}
+                  class:list={[
+                    "chip group",
+                    activeCategory === c.category && "chip-active",
+                  ]}
+                >
+                  <span>{categoryLabel(c.category)}</span>
+                  <span class="chip-count">{counts[c.category] ?? 0}</span>
+                </button>
+              ))}
+            </nav>
+          )}
 
           <div
             id="blog-grid"
+            data-active={activeCategory}
             class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
           >
-            {entries.map((p, i) => (
+            {posts.results.map((p, i) => (
               <a
                 href={localizedPath(locale, `/blog/${p.slug}`)}
-                data-topic={p.topic}
+                data-category={p.category ?? ""}
                 class="card reveal-on-scroll group block bg-bg-card border border-text-muted/20 rounded-card overflow-hidden hover:border-forest-500 hover:shadow-xl transition-all duration-300"
                 data-reveal-delay={Math.min(i * 70, 420)}
               >
@@ -137,11 +146,9 @@ const FILTERS = [
                 </div>
                 <div class="p-5 md:p-6">
                   <div class="flex items-baseline gap-3 mb-3">
-                    <span class="topic-tag">
-                      {t(
-                        `blog.filter_${p.topic === "ink-jade" ? "inkjade" : p.topic}`,
-                      )}
-                    </span>
+                    {p.category && (
+                      <span class="topic-tag">{categoryLabel(p.category)}</span>
+                    )}
                     {p.published_at && (
                       <span class="text-xs text-text-muted ml-auto tabular-nums">
                         {new Date(p.published_at * 1000)
@@ -171,13 +178,6 @@ const FILTERS = [
               </a>
             ))}
           </div>
-
-          <p
-            id="blog-no-match"
-            class="is-hidden text-center text-text-muted py-12"
-          >
-            {t("blog.no_match")}
-          </p>
         </>
       )
     }
@@ -248,16 +248,13 @@ const FILTERS = [
 </style>
 
 <script>
-  const TOPICS = ["amber", "jasper", "ink-jade", "other"];
-
   function initBlogFilter() {
     const chips = Array.from(
       document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
     );
     const cards = Array.from(
-      document.querySelectorAll<HTMLElement>("#blog-grid [data-topic]"),
+      document.querySelectorAll<HTMLElement>("#blog-grid [data-category]"),
     );
-    const noMatch = document.getElementById("blog-no-match");
     if (chips.length === 0 || cards.length === 0) return;
 
     const reduceMotion = window.matchMedia(
@@ -267,7 +264,7 @@ const FILTERS = [
     const apply = (topic: string, animate: boolean) => {
       let shown = 0;
       for (const card of cards) {
-        const match = topic === "all" || card.dataset.topic === topic;
+        const match = topic === "all" || card.dataset.category === topic;
         if (match) {
           shown += 1;
           if (animate && !reduceMotion) {
@@ -301,11 +298,9 @@ const FILTERS = [
         chip.setAttribute("aria-pressed", String(active));
       }
 
-      if (noMatch) noMatch.classList.toggle("is-hidden", shown > 0);
-
       const url = new URL(window.location.href);
-      if (topic === "all") url.searchParams.delete("topic");
-      else url.searchParams.set("topic", topic);
+      if (topic === "all") url.searchParams.delete("cat");
+      else url.searchParams.set("cat", topic);
       window.history.replaceState(null, "", url.toString());
     };
 
@@ -315,9 +310,9 @@ const FILTERS = [
       );
     }
 
-    const initial = new URL(window.location.href).searchParams.get("topic");
-    const valid = initial && TOPICS.includes(initial) ? initial : "all";
-    apply(valid, false);
+    const active =
+      document.getElementById("blog-grid")?.dataset.active ?? "all";
+    if (active !== "all") apply(active, false);
   }
 
   if (document.readyState === "loading") {

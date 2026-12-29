@@ -1,0 +1,122 @@
+---
+import Layout from "@layouts/Layout.astro";
+import RevealOnScroll from "@components/RevealOnScroll.astro";
+import BreadcrumbSchema from "@components/BreadcrumbSchema.astro";
+import FaqSchema from "@components/FaqSchema.astro";
+import { seoTitle, metaDescription } from "../lib/seo";
+import { env } from "cloudflare:workers";
+import { createT } from "../i18n/t";
+import { defaultLocale, localizedPath, type Locale } from "../i18n/config";
+
+const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
+const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
+const t = createT(messages);
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+const posts = env?.DB
+  ? await env.DB.prepare(
+      `SELECT p.slug, p.faq, pt.title
+         FROM posts p
+         LEFT JOIN post_translations pt ON pt.post_id = p.id AND pt.locale = ?
+        WHERE p.status = 'published' AND p.faq IS NOT NULL AND p.faq != ''
+        ORDER BY p.published_at DESC`,
+    )
+      .bind(locale)
+      .all<{ slug: string; faq: string; title: string | null }>()
+  : { results: [] as { slug: string; faq: string; title: string | null }[] };
+
+// 同一組問答會在多篇文章重複出現，整頁只留一次
+const seen = new Set<string>();
+const groups = posts.results.flatMap((p) => {
+  let parsed: Record<string, FaqItem[]>;
+  try {
+    parsed = JSON.parse(p.faq);
+  } catch {
+    return [];
+  }
+  const items = (parsed[locale] ?? []).filter(
+    (f) => f?.q && f?.a && !seen.has(`${f.q}|${f.a}`),
+  );
+  for (const f of items) seen.add(`${f.q}|${f.a}`);
+  return items.length
+    ? [{ slug: p.slug, title: p.title ?? p.slug, items }]
+    : [];
+});
+
+const all = groups.flatMap((g) => g.items);
+const breadcrumbItems = [
+  { name: t("nav.home"), url: "/" },
+  { name: t("faq.breadcrumb"), url: "/faq" },
+];
+---
+
+<Layout
+  title={seoTitle([t("faq.title"), t("common.site_name")], locale)}
+  description={metaDescription([t("faq.intro")], locale)}
+>
+  <Fragment slot="head">
+    <BreadcrumbSchema items={breadcrumbItems} />
+    <FaqSchema items={all} />
+  </Fragment>
+  <article class="max-w-3xl mx-auto px-6 py-section">
+    <RevealOnScroll>
+      <header class="mb-12 text-center">
+        <p
+          class="text-[10px] uppercase tracking-[0.4em] text-forest-600 font-sans mb-4"
+        >
+          {t("faq.kicker")}
+        </p>
+        <h1
+          class="text-display-sm md:text-display-md font-serif text-text-primary mb-4 leading-[1.08]"
+        >
+          {t("faq.title")}
+        </h1>
+        <p class="text-lg text-text-secondary max-w-xl mx-auto">
+          {t("faq.intro")}
+        </p>
+      </header>
+    </RevealOnScroll>
+
+    {
+      all.length === 0 ? (
+        <p class="text-center text-text-muted py-12">{t("blog.no_faq_yet")}</p>
+      ) : (
+        groups.map((g) => (
+          <section class="mb-12">
+            <h2 class="font-serif text-2xl text-text-primary mb-4">
+              <a
+                href={localizedPath(locale, `/blog/${g.slug}`)}
+                class="hover:text-forest-700 transition-colors"
+              >
+                {g.title}
+              </a>
+            </h2>
+            <div class="divide-y divide-forest-700/20 border-y border-forest-700/20">
+              {g.items.map((it) => (
+                <details class="py-4 group">
+                  <summary class="cursor-pointer font-sans font-medium text-text-primary">
+                    <h3 class="inline">{it.q}</h3>
+                  </summary>
+                  <p class="mt-3 text-text-secondary leading-relaxed">{it.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))
+      )
+    }
+
+    <p class="text-center mt-12">
+      <a
+        href={localizedPath(locale, "/blog")}
+        class="text-sm uppercase tracking-[0.2em] text-accent-700 hover:text-accent-900"
+      >
+        {t("faq.back")}
+      </a>
+    </p>
+  </article>
+</Layout>

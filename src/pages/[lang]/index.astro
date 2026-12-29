@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { seoTitle, metaDescription } from "../../lib/seo";
 import { env } from "cloudflare:workers";
 import HomeContent from "@components/HomeContent.astro";
 import { createT } from "../../i18n/t";
@@ -17,8 +18,11 @@ const locale = lang as Locale;
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
 
-const pageTitle = `${t("common.site_name")} — ${t("home.meta_title")}`;
-const pageDescription = String(t("home.meta_description"));
+const pageTitle = seoTitle(
+  [t("home.meta_title"), t("common.site_name")],
+  locale,
+);
+const pageDescription = metaDescription([t("home.meta_description")], locale);
 void locale;
 // Wave 62: SSR inject 動態 LCP preload (per-locale)
 // try/catch 包 D1 query 防 SSR fail → 15 bytes partial HTML

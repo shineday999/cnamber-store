@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { seoTitle, metaDescription } from "../lib/seo";
 import RevealOnScroll from "@components/RevealOnScroll.astro";
 import ContinueReading from "@components/ContinueReading.astro";
 import BreadcrumbSchema from "@components/BreadcrumbSchema.astro";
@@ -17,8 +18,8 @@ const breadcrumbItems = [
 ---
 
 <Layout
-  title={`${t("incense.title")} — ${t("common.site_name")}`}
-  description={t("incense.meta_description")}
+  title={seoTitle([t("incense.title"), t("common.site_name")], locale)}
+  description={metaDescription([t("incense.meta_description")], locale)}
 >
   <Fragment slot="head">
     <BreadcrumbSchema items={breadcrumbItems} />

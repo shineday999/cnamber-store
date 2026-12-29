@@ -377,12 +377,12 @@
     "meta_description": "Jurnal: catatan lapangan amber, studi kemenyan dan gaharu, serta surat tenang yang dikirim dari studio.",
     "related_products": "Karya terkait",
     "view_piece": "Lihat karya",
-    "filter_all": "Semua",
-    "filter_amber": "Amber",
-    "filter_jasper": "Jasper",
-    "filter_inkjade": "Jet & Batu Hitam",
-    "filter_other": "Lainnya",
-    "no_match": "Belum ada tulisan di kategori ini."
+    "categories": {
+      "all": "Semua",
+      "material": "Bahan & Teknik",
+      "culture": "Budaya",
+      "craft": "Kerajinan"
+    }
   },
   "amber": {
     "meta_title": "Perhiasan Amber Handmade & Amber Fushun",
@@ -876,5 +876,12 @@
     "sort_price_asc": "Harga: rendah ke tinggi",
     "sort_price_desc": "Harga: tinggi ke rendah",
     "meta_description": "Semua karya: perhiasan amber handmade dan dupa Timur, dibuat sesuai pesanan, setiap keping dengan catatan asal dan umurnya."
+  },
+  "faq": {
+    "title": "Pertanyaan umum",
+    "kicker": "Jawaban pelan",
+    "intro": "Pertanyaan yang ditanyakan pembaca di jurnal, dikumpulkan dalam satu halaman per artikel.",
+    "breadcrumb": "Pertanyaan umum",
+    "back": "Kembali ke jurnal"
   }
 }

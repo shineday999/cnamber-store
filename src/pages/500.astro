@@ -1,5 +1,6 @@
 ---
 import { env } from "cloudflare:workers";
+import { seoTitle, metaDescription } from "../lib/seo";
 
 // 500 — Server error (Wave 68)
 // Reuse 404 Morning Mist illustration layout (zen + atmospheric)
@@ -20,7 +21,7 @@ const subtitle = t("500.subtitle");
 const ctaPrimary = t("500.cta_primary");
 const ctaSecondary = t("500.cta_secondary");
 const kicker = t("500.kicker");
-const pageTitle = t("common.site_name") + " — " + title;
+const pageTitle = seoTitle([title, t("common.site_name")], locale);
 
 // Wave 68: 3 active products (latest) for "您或许想看" suggestions
 interface SuggestedProduct {

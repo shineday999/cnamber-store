@@ -19,6 +19,7 @@ const STATIC_PATHS = [
   "/amber",
   "/incense",
   "/blog",
+  "/faq",
   "/quiz",
   "/contact",
   "/about",

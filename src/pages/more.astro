@@ -1,5 +1,6 @@
 ---
 import { getNewsletterNotice } from "../lib/newsletter-notice";
+import { seoTitle, metaDescription } from "../lib/seo";
 import { SOCIAL_LINKS } from "../lib/social";
 import { getDB } from "../lib/db";
 import { getCategoryLabels } from "../lib/category-labels";
@@ -50,6 +51,7 @@ const groups: { title: string; items: Item[] }[] = [
       { label: t("footer.link_craft"), href: p("/craft") },
       { label: t("footer.link_materials"), href: p("/materials") },
       { label: t("footer.link_blog"), href: p("/blog") },
+      { label: t("faq.title"), href: p("/faq") },
       { label: t("footer.link_contact"), href: p("/contact") },
       { label: t("nav.about"), href: p("/about") },
     ],
@@ -65,7 +67,10 @@ const groups: { title: string; items: Item[] }[] = [
 ];
 ---
 
-<Layout title={t("nav.more_title")} description={t("nav.more_description")}>
+<Layout
+  title={seoTitle([t("nav.more_title"), t("common.site_name")], locale)}
+  description={metaDescription([t("nav.more_description")], locale)}
+>
   <div class="more">
     {
       newsletterNotice && (

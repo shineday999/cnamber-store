@@ -48,3 +48,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+
+Sitemap: https://cnamber.ccwu.cc/sitemap.xml

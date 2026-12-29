@@ -1,5 +1,6 @@
 ---
 import { env } from "cloudflare:workers";
+import { seoTitle, metaDescription } from "../../lib/seo";
 
 import Layout from "@layouts/Layout.astro";
 import Card from "@components/Card.astro";
@@ -12,7 +13,10 @@ const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
 const t = createT(messages);
 
-const pageTitle = `${t("quiz.meta_title")} — ${t("common.site_name")}`;
+const pageTitle = seoTitle(
+  [t("quiz.meta_title"), t("common.site_name")],
+  locale,
+);
 
 // 「選一件」卡片：跟首頁一樣讀後台分類（site_categories），有測驗的分類才出現卡片
 // （內建 jewelry / incense，以及茶葉 tea）。後台新增茶葉分類後這裡會自動多一張。

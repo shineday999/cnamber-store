@@ -1,5 +1,6 @@
 ---
 import { env } from "cloudflare:workers";
+import { seoTitle, metaDescription } from "../lib/seo";
 
 // 404 — Morning Mist illustration (Wave 10)
 // Eastern ink wash: dawn gradient + drifting mist + pine branch + falling amber leaf.
@@ -19,7 +20,7 @@ const subtitle = t("404.subtitle");
 const ctaPrimary = t("404.cta_primary");
 const ctaSecondary = t("404.cta_secondary");
 const kicker = t("404.kicker");
-const pageTitle = t("common.site_name") + " — " + title;
+const pageTitle = seoTitle([title, t("common.site_name")], locale);
 
 // Wave 67: 3 active products (popular / latest) for "您或许想看" suggestions
 interface SuggestedProduct {
