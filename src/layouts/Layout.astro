@@ -6,6 +6,7 @@ import "../styles/mobile.css";
 import "../styles/global.css";
 import LocaleSwitcher from "@components/LocaleSwitcher.astro";
 import Footer from "@components/Footer.astro";
+import Analytics from "@components/Analytics.astro";
 import { createT } from "../i18n/t";
 import { readCart } from "../lib/cart";
 import {
@@ -206,27 +207,7 @@ const nav: Array<{
     <meta name="theme-color" content="#ffffff" media="(max-width: 767.98px)" />
     <meta name="theme-color" content="#2d4a3e" media="(min-width: 768px)" />
 
-    <!-- Google tag (gtag.js) -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-YRRTG60R89");
-      // 6.4: gtag.js 等頁面載入完、瀏覽器閒置後才下載,不與首屏搶頻寬
-      window.addEventListener("load", function () {
-        var load = function () {
-          var s = document.createElement("script");
-          s.async = true;
-          s.src = "https://www.googletagmanager.com/gtag/js?id=G-YRRTG60R89";
-          document.head.appendChild(s);
-        };
-        if ("requestIdleCallback" in window)
-          requestIdleCallback(load, { timeout: 3000 });
-        else setTimeout(load, 1500);
-      });
-    </script>
+    <Analytics locale={currentLocale} />
 
     <!-- 6.6: PWA service worker（僅 https / localhost；失敗不影響頁面） -->
     <script is:inline>

@@ -36,5 +36,9 @@
   "vars": {
     "EMAIL_FROM": "OxHorseCraft <oxsupport@0061qwen.cc.cd>",
     "EMAIL_REPLY_TO": "oxsupport@0061qwen.cc.cd",
+    // 網站分析(皆不是機密)。必須是「本站自己的」帳戶,不可使用其他網站的 ID。
+    // 目前:直接使用 GA4,不經過 GTM。改走 GTM 就把下面填成 "GTM-XXXXXXX"(GTM 優先)。
+    "GTM_CONTAINER_ID": "",
+    "GA_MEASUREMENT_ID": "G-YRRTG60R89",
   },
 }

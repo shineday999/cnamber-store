@@ -12,6 +12,7 @@ import { formatPrice } from "@lib/format";
 import { getCategoryLabels } from "@lib/category-labels";
 import BreadcrumbSchema from "@components/BreadcrumbSchema.astro";
 import FaqSchema from "@components/FaqSchema.astro";
+import { seoTitle, metaDescription } from "../../lib/seo";
 import RevealOnScroll from "@components/RevealOnScroll.astro";
 
 const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
@@ -212,20 +213,23 @@ const siteName =
   siteSettings?.siteName?.["zh-Hans"] ??
   t("common.site_name");
 
-// 步驟 5：meta description 優先用後台填的；短描述太短（例如只是品名）時改用長描述
+// 步驟 5：meta 交由 lib/seo 統一截斷，後台填的先進候選清單
 const __clean = (s: string | null | undefined) =>
   (s ?? "").replace(/\s+/g, " ").trim();
 const __clip = (s: string, n: number) =>
   s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
 const shortDesc = __clean(tr.short_description);
 const longDesc = __clean(tr.description);
-const metaTitle = __clean(tr.meta_title);
-const metaDescription =
-  __clean(tr.meta_description) ||
-  __clip(
-    shortDesc.length >= 20 ? shortDesc : longDesc || shortDesc,
-    locale === "zh-Hans" ? 110 : 155,
-  );
+// 商品名過長時只留商品名:站名會把前綴相同的兩個商品名截成同一個標題
+const nameTooLong = tr.name.length > (locale === "zh-Hans" ? 40 : 60);
+const pageTitle = seoTitle(
+  nameTooLong ? [tr.name] : [__clean(tr.meta_title), tr.name, siteName],
+  locale,
+);
+const pageDescription = metaDescription(
+  [__clean(tr.meta_description), shortDesc, longDesc],
+  locale,
+);
 
 // Wave 33 Phase 2.2: Product JSON-LD (per-product structured data)
 const productJsonLd = {
@@ -254,14 +258,11 @@ const breadcrumbItems = [
   { name: t("nav.products"), url: "/products" },
   { name: tr.name, url: Astro.url.pathname },
 ];
-
-const pageTitle = `${metaTitle || tr.name} — ${t("common.site_name")}`;
-void locale;
 ---
 
 <Layout
   title={pageTitle}
-  description={metaDescription}
+  description={pageDescription}
   ogImage={heroImage || undefined}
   ogType="product"
 >

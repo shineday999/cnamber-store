@@ -1,0 +1,38 @@
+---
+// ArticleSchema.astro — JSON-LD Article(SEO / AEO / GEO)
+import { SITE_ORIGIN } from "../lib/site";
+interface Props {
+  headline: string;
+  description?: string | undefined;
+  datePublished?: string | undefined;
+  dateModified?: string | undefined;
+  path: string;
+  image?: string | null | undefined;
+  locale: string;
+  siteName: string;
+}
+const p = Astro.props as Props;
+const org = { "@type": "Organization", name: p.siteName, url: SITE_ORIGIN };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: p.headline,
+  description: p.description,
+  inLanguage: p.locale,
+  mainEntityOfPage: SITE_ORIGIN + p.path,
+  datePublished: p.datePublished,
+  dateModified: p.dateModified,
+  image: p.image
+    ? p.image.startsWith("/")
+      ? SITE_ORIGIN + p.image
+      : p.image
+    : undefined,
+  author: org,
+  publisher: org,
+};
+---
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+/>

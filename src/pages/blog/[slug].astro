@@ -1,11 +1,12 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import ArticleSchema from "@components/ArticleSchema.astro";
 import BreadcrumbSchema from "@components/BreadcrumbSchema.astro";
-import { SITE_ORIGIN } from "../../lib/site";
 import { env } from "cloudflare:workers";
 import FaqSchema from "@components/FaqSchema.astro";
 import { createT } from "../../i18n/t";
 import { defaultLocale, localizedPath, type Locale } from "../../i18n/config";
+import { seoTitle, metaDescription } from "../../lib/seo";
 
 const locale = (Astro.locals.locale ?? defaultLocale) as Locale;
 const messages = (Astro.locals.messages ?? {}) as Record<string, unknown>;
@@ -43,28 +44,58 @@ if (!post) {
   return Astro.rewrite("/404");
 }
 
-// 簡易 markdown 渲染(粗體 + 段落)
+// 簡易 markdown 渲染：粗體、斜體、連結、h1/h2、段落與「- 」清單
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function inlineFormat(raw: string): string {
+  let out = escapeHtml(raw);
+  out = out.replace(
+    /\[([^\]]+)\]\(([^)\s]+)\)/g,
+    (_m: string, label: string, url: string) => {
+      const clean = url.replace(/&quot;/g, "%22");
+      const isExternal = /^https?:\/\//i.test(clean);
+      if (!isExternal && !clean.startsWith("/")) return label;
+      let href: string;
+      let extra = "";
+      if (isExternal) {
+        href = clean;
+        extra = ' target="_blank" rel="noopener"';
+      } else {
+        const [path, query] = clean.split("?");
+        href = localizedPath(locale, path) + (query ? `?${query}` : "");
+      }
+      return `<a href="${href}"${extra} class="text-forest-700 underline underline-offset-2 hover:text-forest-900 decoration-forest-300">${label}</a>`;
+    },
+  );
+  out = out
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+  return out;
+}
+
 function renderMarkdown(md: string): string {
   return md
     .split(/\n\n+/)
     .map((para) => {
-      const escaped = para
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-      const formatted = escaped
-        .replace(
-          /\[([^\]]+)\]\((\/[^)\s]*)\)/g,
-          (_m, text: string, path: string) =>
-            `<a href="${localizedPath(locale, path)}" class="text-forest-700 underline underline-offset-2 hover:text-forest-900 hover:underline decoration-forest-300">${text}</a>`,
-        )
-        .replace(
-          /\[([^\]]+)\]\((https?:\/\/[^)\s]*)\)/g,
-          (_m, text: string, url: string) =>
-            `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-forest-700 underline underline-offset-2 hover:text-forest-900 decoration-forest-300">${text}</a>`,
-        )
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      const lines = para.split("\n");
+      if (lines.length > 0 && lines.every((l) => /^\s*[-*]\s+/.test(l))) {
+        const items = lines
+          .map(
+            (l) =>
+              `<li class="leading-relaxed">${inlineFormat(l.replace(/^\s*[-*]\s+/, ""))}</li>`,
+          )
+          .join("");
+        return `<ul class="list-disc pl-6 mb-4 space-y-2">${items}</ul>`;
+      }
+      const formatted = lines
+        .map(inlineFormat)
+        .join("<br>")
         .replace(
           /^##\s+(.+)$/gm,
           '<h2 class="font-serif text-2xl mt-8 mb-3">$1</h2>',
@@ -72,8 +103,7 @@ function renderMarkdown(md: string): string {
         .replace(
           /^#\s+(.+)$/gm,
           '<h1 class="font-serif text-display-sm mt-8 mb-4">$1</h1>',
-        )
-        .replace(/\n/g, "<br>");
+        );
       return formatted.startsWith("<h")
         ? formatted
         : `<p class="mb-4 leading-relaxed">${formatted}</p>`;
@@ -81,41 +111,32 @@ function renderMarkdown(md: string): string {
     .join("");
 }
 
-const title = post.title ?? post.slug;
-void locale;
+function bodyPlainText(md: string): string {
+  return md
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_]/g, " ")
+    .replace(/^\s*[-*]\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-// 步驟 8a：meta 欄位與 BlogPosting 結構化資料
-const __siteName = String(
+const title = post.title ?? post.slug;
+const bodyText = bodyPlainText(post.body_markdown ?? "");
+
+// 步驟 8a：meta 欄位與 Article 結構化資料
+const siteName = String(
   Astro.locals.siteSettings?.siteName?.[locale] ?? t("common.site_name"),
 );
 const postPath = localizedPath(locale, `/blog/${post.slug}`);
-const postUrl = `${SITE_ORIGIN}${postPath}`;
-const metaTitle = (post.meta_title ?? "").trim();
-const metaDescription =
-  (post.meta_description ?? "").trim() || post.excerpt || "";
+const pageTitle = seoTitle([post.meta_title, title, siteName], locale);
+const pageDescription = metaDescription(
+  [post.meta_description, post.excerpt, bodyText],
+  locale,
+);
 const __iso = (s: number | null | undefined) =>
   s ? new Date(s * 1000).toISOString() : undefined;
 // 資料中 updated_at 可能早於 published_at；dateModified 不得早於 datePublished
 const __modified = Math.max(post.updated_at ?? 0, post.published_at ?? 0);
-const blogJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: title,
-  description: metaDescription || undefined,
-  datePublished: __iso(post.published_at),
-  dateModified: __iso(__modified || undefined),
-  inLanguage: locale,
-  url: postUrl,
-  mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
-  articleSection: post.category ?? undefined,
-  image: post.cover_image_url
-    ? post.cover_image_url.startsWith("http")
-      ? post.cover_image_url
-      : `${SITE_ORIGIN}${post.cover_image_url}`
-    : undefined,
-  author: { "@type": "Organization", name: __siteName },
-  publisher: { "@type": "Organization", name: __siteName },
-};
 const blogBreadcrumbs = [
   { name: t("nav.home"), url: "/" },
   { name: t("blog.title"), url: "/blog" },
@@ -196,13 +217,18 @@ const relatedProducts: RelatedProduct[] =
     : [];
 ---
 
-<Layout
-  title={`${metaTitle || title} — ${t("common.site_name")}`}
-  description={metaDescription}
-  ogType="article"
->
+<Layout title={pageTitle} description={pageDescription} ogType="article">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(blogJsonLd)} />
+    <ArticleSchema
+      headline={title}
+      description={post.excerpt ?? undefined}
+      image={post.cover_image_url}
+      datePublished={__iso(post.published_at)}
+      dateModified={__iso(__modified || undefined)}
+      path={postPath}
+      locale={locale}
+      siteName={siteName}
+    />
     <BreadcrumbSchema items={blogBreadcrumbs} />
     {postFaqs.length > 0 && <FaqSchema items={postFaqs} />}
   </Fragment>

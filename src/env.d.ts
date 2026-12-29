@@ -43,5 +43,9 @@ declare namespace Cloudflare {
     /** 試算表 ⇄ 網站雙向同步：共用密鑰、Apps Script 網頁應用程式網址 */
     SHEET_SYNC_TOKEN?: string;
     SHEET_SCRIPT_URL?: string;
+    /** GTM 容器 ID(GTM-XXXXXXX),優先;留空 = 改用 GA4 */
+    GTM_CONTAINER_ID?: string;
+    /** GA4 衡量 ID(G-XXXXXXXXXX),沒設 GTM 時才使用;空字串 = 關閉 */
+    GA_MEASUREMENT_ID?: string;
   }
 }
