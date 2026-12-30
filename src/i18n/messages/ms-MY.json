@@ -444,7 +444,8 @@
       "reviews": "Reviews",
       "banners": "Banner",
       "settings": "Tetapan",
-      "category_images": "Category images"
+      "category_images": "Category images",
+      "faqs": "FAQ"
     },
     "common": {
       "admin_badge": "Admin",
@@ -551,12 +552,7 @@
       "label_body": "Body (Markdown)",
       "save_translation": "Save {loc}",
       "label_author_email": "E-mel pengarang",
-      "faq_intro": "FAQ untuk pengaki artikel. Sunting setiap locale (4 locale). Biarkan [] jika tidak digunakan.",
-      "hint_faq_json": "Susunan JSON objek { q, a }. Disyorkan 4 Q&A. Gunakan [] jika kosong.",
-      "label_faq_json": "JSON FAQ ({loc})",
-      "save_faq": "Simpan FAQ",
       "tab_core": "Teras",
-      "tab_faq": "FAQ",
       "tab_translations": "Terjemahan"
     },
     "posts_new": {
@@ -613,14 +609,9 @@
       "delete": "Padam produk",
       "delete_confirm": "Padam produk ini? Semua varian, terjemahan dan ulasan akan dipadam.",
       "current_image": "Kulit semasa",
-      "faq_intro": "FAQ untuk pengaki halaman produk. Sunting setiap locale. Biarkan [] jika tidak digunakan.",
-      "hint_faq_json": "Susunan JSON objek { q, a }. Disyorkan 4 Q&A. Gunakan [] jika kosong.",
       "hint_image": "Muat naik imej baru akan menggantikan kulit semasa.",
-      "label_faq_json": "JSON FAQ ({loc})",
       "label_image": "Ganti imej kulit",
       "no_image": "Belum ada imej kulit",
-      "save_faq": "Simpan FAQ",
-      "tab_faq": "FAQ",
       "toggle_to_active": "Aktifkan",
       "toggle_to_archived": "Arkibkan",
       "toggle_to_draft": "Kembalikan kepada draf",
@@ -773,6 +764,42 @@
       "err_decode": "Cannot read this image. Use JPG, PNG or WebP",
       "err_upload": "Upload failed, please retry",
       "nothing": "Choose an image first"
+    },
+    "faqs": {
+      "title": "Penyelenggaraan FAQ",
+      "intro": "Pilih produk untuk menyelenggara FAQ mengikut bahasa.",
+      "label_product": "Produk",
+      "question": "Soalan",
+      "answer": "Jawapan",
+      "add": "Tambah soalan",
+      "remove": "Buang",
+      "save": "Simpan FAQ",
+      "saved": "✓ FAQ disimpan",
+      "empty": "Belum ada soalan. Klik Tambah soalan untuk mula.",
+      "no_products": "Belum ada produk. Tambah dahulu di halaman produk.",
+      "hint": "Selepas disimpan, halaman produk memaparkan blok FAQ bagi bahasa berkenaan; bahasa yang seluruhnya dibiarkan kosong tidak dipaparkan.",
+      "label_type": "Jenis",
+      "type_products": "Produk",
+      "type_posts": "Artikel",
+      "label_post": "Artikel",
+      "no_posts": "Belum ada artikel. Tambah dahulu di halaman blog."
+    },
+    "change_password": {
+      "trigger_label": "Tukar kata laluan",
+      "title": "Tukar kata laluan",
+      "current_password_label": "Kata laluan semasa",
+      "new_password_label": "Kata laluan baharu",
+      "confirm_password_label": "Sahkan kata laluan baharu",
+      "submit": "Sahkan tukaran",
+      "cancel": "Batal",
+      "hint_min_length": "Sekurang-kurangnya 8 aksara, maksimum 128",
+      "saved": "✓ Kata laluan dikemas kini",
+      "error_empty": "Ketiga-tiga medan perlu diisi.",
+      "error_mismatch": "Kata laluan baharu dan pengesahan tidak sama.",
+      "error_too_short": "Kata laluan baharu sekurang-kurangnya 8 aksara.",
+      "error_wrong_current": "Kata laluan semasa tidak betul.",
+      "error_same_as_current": "Kata laluan baharu tidak boleh sama dengan kata laluan semasa.",
+      "error_rate_limited": "Terlalu banyak percubaan. Cuba sebentar lagi."
     }
   },
   "cart": {

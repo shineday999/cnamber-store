@@ -444,7 +444,8 @@
       "reviews": "Reviews",
       "banners": "Banners",
       "settings": "Settings",
-      "category_images": "Category images"
+      "category_images": "Category images",
+      "faqs": "FAQs"
     },
     "common": {
       "admin_badge": "Admin",
@@ -551,12 +552,7 @@
       "label_body": "Body (Markdown)",
       "save_translation": "Save {loc}",
       "label_author_email": "Author email",
-      "faq_intro": "FAQ for the article footer. Edit per locale (4 locales). Leave [] for unused.",
-      "hint_faq_json": "JSON array of { q, a } objects. Recommend 4 Q&A. Use [] if empty.",
-      "label_faq_json": "FAQ JSON ({loc})",
-      "save_faq": "Save FAQ",
       "tab_core": "Core",
-      "tab_faq": "FAQ",
       "tab_translations": "Translations"
     },
     "posts_new": {
@@ -613,14 +609,9 @@
       "delete": "Delete product",
       "delete_confirm": "Delete this product? All variants, translations, and reviews will be removed.",
       "current_image": "Current cover",
-      "faq_intro": "FAQ for the product page footer. Edit per locale. Leave [] for unused.",
-      "hint_faq_json": "JSON array of { q, a } objects. Recommend 4 Q&A. Use [] if empty.",
       "hint_image": "Uploading a new image replaces the current cover.",
-      "label_faq_json": "FAQ JSON ({loc})",
       "label_image": "Replace cover image",
       "no_image": "No cover image yet",
-      "save_faq": "Save FAQ",
-      "tab_faq": "FAQ",
       "toggle_to_active": "Activate",
       "toggle_to_archived": "Archive",
       "toggle_to_draft": "Revert to draft",
@@ -773,6 +764,42 @@
       "err_decode": "Cannot read this image. Use JPG, PNG or WebP",
       "err_upload": "Upload failed, please retry",
       "nothing": "Choose an image first"
+    },
+    "faqs": {
+      "title": "FAQ maintenance",
+      "intro": "Pick a product and maintain its FAQs per language.",
+      "label_product": "Product",
+      "question": "Question",
+      "answer": "Answer",
+      "add": "Add question",
+      "remove": "Remove",
+      "save": "Save FAQs",
+      "saved": "✓ FAQs saved",
+      "empty": "No questions yet. Use Add question to start.",
+      "no_products": "No products yet. Add one on the products page first.",
+      "hint": "After saving, the product page shows the FAQ block for each language; a language left entirely empty is hidden.",
+      "label_type": "Type",
+      "type_products": "Products",
+      "type_posts": "Posts",
+      "label_post": "Post",
+      "no_posts": "No posts yet. Add one on the blog page first."
+    },
+    "change_password": {
+      "trigger_label": "Change password",
+      "title": "Change password",
+      "current_password_label": "Current password",
+      "new_password_label": "New password",
+      "confirm_password_label": "Confirm new password",
+      "submit": "Update password",
+      "cancel": "Cancel",
+      "hint_min_length": "At least 8 characters, up to 128",
+      "saved": "✓ Password updated",
+      "error_empty": "Fill in all three fields.",
+      "error_mismatch": "New password and confirmation differ.",
+      "error_too_short": "New password needs at least 8 characters.",
+      "error_wrong_current": "Current password is incorrect.",
+      "error_same_as_current": "New password must differ from the current one.",
+      "error_rate_limited": "Too many attempts. Try again shortly."
     }
   },
   "cart": {
